@@ -1,4 +1,3 @@
-import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'analytics_service.dart';
 import 'crashlytics_service.dart';
@@ -26,11 +25,6 @@ abstract class IObservabilityService {
 
 /// Standard production implementation of observability service.
 class AppObservabilityService implements IObservabilityService {
-  @override
-  final ICrashlyticsService crashlytics;
-
-  @override
-  final IAnalyticsService analytics;
 
   AppObservabilityService({
     required this.crashlytics,
@@ -52,6 +46,11 @@ class AppObservabilityService implements IObservabilityService {
       analytics: NoOpAnalyticsService(),
     );
   }
+  @override
+  final ICrashlyticsService crashlytics;
+
+  @override
+  final IAnalyticsService analytics;
 
   @override
   Future<void> initialize() async {
@@ -123,10 +122,6 @@ typedef ObservabilityServiceImpl = AppObservabilityService;
 
 /// Breadcrumb item record for testing inspection.
 class BreadcrumbRecord {
-  final String message;
-  final String? category;
-  final Map<String, dynamic>? data;
-  final DateTime timestamp;
 
   BreadcrumbRecord({
     required this.message,
@@ -134,10 +129,20 @@ class BreadcrumbRecord {
     this.data,
     DateTime? timestamp,
   }) : timestamp = timestamp ?? DateTime.now();
+  final String message;
+  final String? category;
+  final Map<String, dynamic>? data;
+  final DateTime timestamp;
 }
 
 /// Fully hermetic in-memory observability service for Unit & Widget test suites.
 class InMemoryObservabilityService implements IObservabilityService {
+
+  InMemoryObservabilityService({
+    InMemoryCrashlyticsService? crashlytics,
+    InMemoryAnalyticsService? analytics,
+  })  : crashlytics = crashlytics ?? InMemoryCrashlyticsService(),
+        analytics = analytics ?? InMemoryAnalyticsService();
   @override
   final InMemoryCrashlyticsService crashlytics;
 
@@ -145,12 +150,6 @@ class InMemoryObservabilityService implements IObservabilityService {
   final InMemoryAnalyticsService analytics;
 
   final List<BreadcrumbRecord> breadcrumbs = [];
-
-  InMemoryObservabilityService({
-    InMemoryCrashlyticsService? crashlytics,
-    InMemoryAnalyticsService? analytics,
-  })  : crashlytics = crashlytics ?? InMemoryCrashlyticsService(),
-        analytics = analytics ?? InMemoryAnalyticsService();
 
   @override
   Future<void> initialize() async {

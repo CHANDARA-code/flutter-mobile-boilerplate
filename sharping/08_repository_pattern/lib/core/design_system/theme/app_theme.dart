@@ -5,7 +5,7 @@ import 'app_theme_extension.dart';
 
 abstract class AppTheme {
   static ThemeData get light {
-    final colorScheme = const ColorScheme.light(
+    const colorScheme = ColorScheme.light(
       primary: AppColors.primary600,
       onPrimary: AppColors.white,
       primaryContainer: AppColors.primary50,
@@ -29,15 +29,15 @@ abstract class AppTheme {
         elevation: 0,
         centerTitle: false,
       ),
-      cardTheme: CardThemeData(
+      cardTheme: const CardThemeData(
         color: AppColors.white,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.radiusMd,
-          side: const BorderSide(color: AppColors.gray200),
+          side: BorderSide(color: AppColors.gray200),
         ),
       ),
-      dialogTheme: DialogThemeData(
+      dialogTheme: const DialogThemeData(
         backgroundColor: AppColors.white,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.radiusLg),
       ),
@@ -48,7 +48,7 @@ abstract class AppTheme {
   }
 
   static ThemeData get dark {
-    final colorScheme = const ColorScheme.dark(
+    const colorScheme = ColorScheme.dark(
       primary: AppColors.primary500,
       onPrimary: AppColors.white,
       primaryContainer: AppColors.primary900,
@@ -72,15 +72,15 @@ abstract class AppTheme {
         elevation: 0,
         centerTitle: false,
       ),
-      cardTheme: CardThemeData(
+      cardTheme: const CardThemeData(
         color: AppColors.gray900,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.radiusMd,
-          side: const BorderSide(color: AppColors.gray800),
+          side: BorderSide(color: AppColors.gray800),
         ),
       ),
-      dialogTheme: DialogThemeData(
+      dialogTheme: const DialogThemeData(
         backgroundColor: AppColors.gray900,
         shape: RoundedRectangleBorder(borderRadius: AppRadius.radiusLg),
       ),

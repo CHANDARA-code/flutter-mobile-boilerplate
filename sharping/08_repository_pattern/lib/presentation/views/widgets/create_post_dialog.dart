@@ -4,9 +4,9 @@ import '../../../core/design_system/components/app_text_field.dart';
 import '../../../core/design_system/tokens/app_spacing.dart';
 
 class CreatePostDialog extends StatefulWidget {
-  final Future<bool> Function(String title, String body, String author) onSubmit;
 
   const CreatePostDialog({super.key, required this.onSubmit});
+  final Future<bool> Function(String title, String body, String author) onSubmit;
 
   static Future<void> show(
     BuildContext context, {

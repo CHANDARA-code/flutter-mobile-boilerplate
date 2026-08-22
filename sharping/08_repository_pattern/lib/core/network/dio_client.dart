@@ -4,7 +4,6 @@ import 'interceptors/error_interceptor.dart';
 import 'interceptors/logging_interceptor.dart';
 
 class DioClient {
-  final Dio dio;
 
   DioClient({
     required String baseUrl,
@@ -24,4 +23,5 @@ class DioClient {
       ErrorInterceptor(),
     ]);
   }
+  final Dio dio;
 }

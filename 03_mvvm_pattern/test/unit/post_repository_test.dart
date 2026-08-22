@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mvvm_pattern/models/post_model.dart';
 import 'package:mvvm_pattern/repositories/post_repository.dart';
 
 void main() {

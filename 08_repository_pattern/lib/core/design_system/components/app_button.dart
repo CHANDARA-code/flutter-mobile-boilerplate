@@ -115,6 +115,7 @@ class AppButton extends StatelessWidget {
       width: isFullWidth ? double.infinity : null,
       child: Material(
         color: onPressed == null || isLoading ? backgroundColor.withOpacity(0.5) : backgroundColor,
+        borderRadius: AppRadius.radiusMd,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.radiusMd,
           side: borderSide,

@@ -7,13 +7,9 @@ import 'package:repository_pattern/core/flavors/flavor_banner.dart';
 import 'package:repository_pattern/core/flavors/flavor_config.dart';
 
 void main() {
-  setUp(() {
-    FlavorConfig.reset();
-  });
+  setUp(FlavorConfig.reset);
 
-  tearDown(() {
-    FlavorConfig.reset();
-  });
+  tearDown(FlavorConfig.reset);
 
   group('Challenge 1 - FlavorBanner Stress & Boundary Tests', () {
     // 1. Test across diverse screen viewports

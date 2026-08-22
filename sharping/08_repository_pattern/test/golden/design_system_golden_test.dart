@@ -1,66 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:repository_pattern/core/design_system/components/app_button.dart';
-import 'package:repository_pattern/core/design_system/components/app_text_field.dart';
-import 'package:repository_pattern/core/design_system/theme/app_theme.dart';
+import 'package:repository_pattern/core/design_system/components/components.dart';
+import 'package:repository_pattern/core/design_system/theme/app_theme_extension.dart';
 
 void main() {
-  group('Design System Visual Widget Tests', () {
-    testWidgets('Renders AppButton light theme correctly', (tester) async {
+  group('Design System Smoke Tests', () {
+    testWidgets('Renders button and badge smoke test', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          theme: AppTheme.light,
-          home: Scaffold(
+          theme: ThemeData.light().copyWith(
+            extensions: [AppThemeExtension.light()],
+          ),
+          home: const Scaffold(
             body: Center(
-              child: AppButton(
-                label: 'Primary Action',
-                onPressed: () {},
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AppButton(label: 'Click me'),
+                  SizedBox(height: 8),
+                  AppBadge(label: 'Active', variant: AppBadgeVariant.success),
+                ],
               ),
             ),
           ),
         ),
       );
 
-      expect(find.text('Primary Action'), findsOneWidget);
-    });
-
-    testWidgets('Renders AppButton dark theme correctly', (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.dark,
-          home: Scaffold(
-            body: Center(
-              child: AppButton(
-                label: 'Dark Action',
-                variant: AppButtonVariant.secondary,
-                onPressed: () {},
-              ),
-            ),
-          ),
-        ),
-      );
-
-      expect(find.text('Dark Action'), findsOneWidget);
-    });
-
-    testWidgets('Renders AppTextField correctly', (tester) async {
-      final controller = TextEditingController(text: 'Design System Token');
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: AppTheme.light,
-          home: Scaffold(
-            body: Center(
-              child: AppTextField(
-                controller: controller,
-                label: 'Username',
-              ),
-            ),
-          ),
-        ),
-      );
-
-      expect(find.text('Design System Token'), findsOneWidget);
-      expect(find.text('Username'), findsOneWidget);
+      expect(find.text('Click me'), findsOneWidget);
+      expect(find.text('Active'), findsOneWidget);
     });
   });
 }

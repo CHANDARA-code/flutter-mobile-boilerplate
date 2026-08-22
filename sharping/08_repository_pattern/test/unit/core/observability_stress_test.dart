@@ -70,7 +70,7 @@ void main() {
           service.trackAction('Action_$id', metadata: {'worker_id': id});
           service.logBreadcrumb('Breadcrumb_$id', category: 'Concurrent');
           service.recordException(Exception('Concurrent exception $id'));
-        }));
+        }),);
       }
 
       await Future.wait(futures);

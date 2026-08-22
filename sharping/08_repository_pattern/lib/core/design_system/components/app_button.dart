@@ -7,14 +7,6 @@ enum AppButtonVariant { primary, secondary, outline, ghost, danger }
 enum AppButtonSize { sm, md, lg }
 
 class AppButton extends StatelessWidget {
-  final String label;
-  final VoidCallback? onPressed;
-  final AppButtonVariant variant;
-  final AppButtonSize size;
-  final Widget? icon;
-  final bool isLoading;
-  final bool isFullWidth;
-
   const AppButton({
     super.key,
     required this.label,
@@ -25,6 +17,14 @@ class AppButton extends StatelessWidget {
     this.isLoading = false,
     this.isFullWidth = false,
   });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final AppButtonVariant variant;
+  final AppButtonSize size;
+  final Widget? icon;
+  final bool isLoading;
+  final bool isFullWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -81,16 +81,16 @@ class AppButton extends StatelessWidget {
         break;
     }
 
-    Widget content = Row(
+    final Widget content = Row(
       mainAxisSize: isFullWidth ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         if (isLoading) ...[
           SizedBox(
-            width: 18,
-            height: 18,
+            width: 18.0,
+            height: 18.0,
             child: CircularProgressIndicator(
-              strokeWidth: 2,
+              strokeWidth: 2.0,
               valueColor: AlwaysStoppedAnimation<Color>(foregroundColor),
             ),
           ),
@@ -114,7 +114,7 @@ class AppButton extends StatelessWidget {
       height: height,
       width: isFullWidth ? double.infinity : null,
       child: Material(
-        color: onPressed == null || isLoading ? backgroundColor.withOpacity(0.5) : backgroundColor,
+        color: onPressed == null || isLoading ? backgroundColor.withValues(alpha: 0.5) : backgroundColor,
         shape: RoundedRectangleBorder(
           borderRadius: AppRadius.radiusMd,
           side: borderSide,

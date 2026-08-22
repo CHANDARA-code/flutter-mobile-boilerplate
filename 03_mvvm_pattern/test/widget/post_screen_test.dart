@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mvvm_pattern/models/post_model.dart';
+import 'package:mvvm_pattern/l10n/app_localizations.dart';
 import 'package:mvvm_pattern/repositories/post_repository.dart';
 import 'package:mvvm_pattern/view_models/post_view_model.dart';
 import 'package:mvvm_pattern/views/post_screen.dart';
@@ -21,6 +21,9 @@ void main() {
 
     Widget createTestableWidget() {
       return MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
         home: PostScreen(viewModel: viewModel),
       );
     }
@@ -31,12 +34,14 @@ void main() {
 
       expect(find.byKey(const Key('loading_indicator')), findsOneWidget);
 
+      await tester.pumpAndSettle();
       await tester.pump(const Duration(milliseconds: 50));
       expect(find.byKey(const Key('loading_indicator')), findsNothing);
     });
 
     testWidgets('renders post cards with title, author, body, origin badge, and buttons', (tester) async {
       await tester.pumpWidget(createTestableWidget());
+      await tester.pumpAndSettle();
       await tester.pump(const Duration(milliseconds: 50));
 
       expect(find.byKey(const Key('posts_list_view')), findsOneWidget);
@@ -49,9 +54,11 @@ void main() {
 
     testWidgets('filters posts via search input and clears filter with clear button', (tester) async {
       await tester.pumpWidget(createTestableWidget());
+      await tester.pumpAndSettle();
       await tester.pump(const Duration(milliseconds: 50));
 
       await tester.enterText(find.byKey(const Key('search_field')), 'Dependency');
+      await tester.pumpAndSettle();
       await tester.pump();
 
       expect(find.text('Repository Pattern & Dependency Inversion'), findsOneWidget);
@@ -59,6 +66,7 @@ void main() {
 
       // Clear button
       await tester.tap(find.byKey(const Key('clear_search_button')));
+      await tester.pumpAndSettle();
       await tester.pump();
 
       expect(find.text('Reactive Architecture with MVVM'), findsOneWidget);
@@ -67,20 +75,22 @@ void main() {
 
     testWidgets('renders empty state when search produces no matches', (tester) async {
       await tester.pumpWidget(createTestableWidget());
+      await tester.pumpAndSettle();
       await tester.pump(const Duration(milliseconds: 50));
 
       await tester.enterText(find.byKey(const Key('search_field')), 'unknown_query_404');
+      await tester.pumpAndSettle();
       await tester.pump();
 
       expect(find.byKey(const Key('empty_state')), findsOneWidget);
-      expect(find.text('No posts matching "unknown_query_404"'), findsOneWidget);
+      expect(find.text('No posts found matching "unknown_query_404"'), findsOneWidget);
     });
 
     testWidgets('renders error banner and recovers on retry', (tester) async {
       repository.shouldSimulateError = true;
 
       await tester.pumpWidget(createTestableWidget());
-      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('error_banner')), findsOneWidget);
       expect(find.byKey(const Key('retry_button')), findsOneWidget);
@@ -88,7 +98,7 @@ void main() {
       // Fix error and tap retry
       repository.shouldSimulateError = false;
       await tester.tap(find.byKey(const Key('retry_button')));
-      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('error_banner')), findsNothing);
       expect(find.byKey(const Key('posts_list_view')), findsOneWidget);
@@ -96,37 +106,37 @@ void main() {
 
     testWidgets('toggles favorite on post card', (tester) async {
       await tester.pumpWidget(createTestableWidget());
-      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pumpAndSettle();
 
       final post2 = viewModel.posts[1];
       expect(post2.isFavorite, isFalse);
 
       final favBtn = find.byKey(Key('favorite_button_${post2.id}'));
       await tester.tap(favBtn);
-      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pumpAndSettle();
 
       expect(viewModel.posts[1].isFavorite, isTrue);
     });
 
     testWidgets('deletes post from card button', (tester) async {
       await tester.pumpWidget(createTestableWidget());
-      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pumpAndSettle();
 
       final initialCount = viewModel.posts.length;
       final targetId = viewModel.posts.first.id;
 
       await tester.tap(find.byKey(Key('delete_button_$targetId')));
-      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pumpAndSettle();
 
       expect(viewModel.posts.length, initialCount - 1);
     });
 
     testWidgets('opens create post dialog modal, enters data, and saves post', (tester) async {
       await tester.pumpWidget(createTestableWidget());
-      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const Key('create_post_fab')));
-      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('create_post_dialog')), findsOneWidget);
 
@@ -135,7 +145,7 @@ void main() {
       await tester.enterText(find.byKey(const Key('post_body_input')), 'Body of MVVM post');
 
       await tester.tap(find.byKey(const Key('dialog_save_button')));
-      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('create_post_dialog')), findsNothing);
       expect(find.text('MVVM Created Post'), findsOneWidget);

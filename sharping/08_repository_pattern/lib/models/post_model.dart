@@ -1,12 +1,5 @@
 /// Data Model with source tracking indicator
-class PostModel {
-  final String id;
-  final String title;
-  final String body;
-  final String author;
-  final bool isFavorite;
-  final DateTime createdAt;
-  final String dataSourceOrigin; // E.g., "Remote API", "Local Disk", "Memory Cache"
+class PostModel { // E.g., "Remote API", "Local Disk", "Memory Cache"
 
   const PostModel({
     required this.id,
@@ -17,6 +10,25 @@ class PostModel {
     required this.createdAt,
     this.dataSourceOrigin = 'Unknown',
   });
+
+  factory PostModel.fromJson(Map<String, dynamic> json, {String origin = 'Remote API'}) {
+    return PostModel(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      body: json['body'] as String,
+      author: json['author'] as String,
+      isFavorite: json['isFavorite'] as bool? ?? false,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+      dataSourceOrigin: origin,
+    );
+  }
+  final String id;
+  final String title;
+  final String body;
+  final String author;
+  final bool isFavorite;
+  final DateTime createdAt;
+  final String dataSourceOrigin;
 
   PostModel copyWith({
     String? id,
@@ -35,18 +47,6 @@ class PostModel {
       isFavorite: isFavorite ?? this.isFavorite,
       createdAt: createdAt ?? this.createdAt,
       dataSourceOrigin: dataSourceOrigin ?? this.dataSourceOrigin,
-    );
-  }
-
-  factory PostModel.fromJson(Map<String, dynamic> json, {String origin = 'Remote API'}) {
-    return PostModel(
-      id: json['id'] as String,
-      title: json['title'] as String,
-      body: json['body'] as String,
-      author: json['author'] as String,
-      isFavorite: json['isFavorite'] as bool? ?? false,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      dataSourceOrigin: origin,
     );
   }
 

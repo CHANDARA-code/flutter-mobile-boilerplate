@@ -4,11 +4,6 @@ import '../tokens/app_spacing.dart';
 import 'app_button.dart';
 
 class AppErrorView extends StatelessWidget {
-  final String title;
-  final String message;
-  final VoidCallback? onRetry;
-  final IconData icon;
-
   const AppErrorView({
     super.key,
     this.title = 'Something went wrong',
@@ -16,6 +11,11 @@ class AppErrorView extends StatelessWidget {
     this.onRetry,
     this.icon = Icons.cloud_off_rounded,
   });
+
+  final String title;
+  final String message;
+  final VoidCallback? onRetry;
+  final IconData icon;
 
   @override
   Widget build(BuildContext context) {

@@ -5,11 +5,6 @@ import '../tokens/app_shadows.dart';
 import '../tokens/app_spacing.dart';
 
 class AppCard extends StatelessWidget {
-  final Widget child;
-  final EdgeInsetsGeometry padding;
-  final VoidCallback? onTap;
-  final bool hasShadow;
-
   const AppCard({
     super.key,
     required this.child,
@@ -18,11 +13,16 @@ class AppCard extends StatelessWidget {
     this.hasShadow = true,
   });
 
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final VoidCallback? onTap;
+  final bool hasShadow;
+
   @override
   Widget build(BuildContext context) {
     final theme = context.appTheme;
 
-    Widget cardContent = Container(
+    final Widget cardContent = Container(
       padding: padding,
       decoration: BoxDecoration(
         color: theme.cardBackground,

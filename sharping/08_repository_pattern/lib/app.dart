@@ -15,10 +15,6 @@ import 'package:repository_pattern/repositories/post_repository_impl.dart';
 
 /// Root enterprise application widget wired with Provider & Design System
 class RepositoryApp extends StatelessWidget {
-  final FlavorConfig? flavorConfig;
-  final IObservabilityService? observabilityService;
-  final PostRepository? repository;
-  final Widget? home;
 
   const RepositoryApp({
     super.key,
@@ -27,6 +23,10 @@ class RepositoryApp extends StatelessWidget {
     this.repository,
     this.home,
   });
+  final FlavorConfig? flavorConfig;
+  final IObservabilityService? observabilityService;
+  final PostRepository? repository;
+  final Widget? home;
 
   @override
   Widget build(BuildContext context) {

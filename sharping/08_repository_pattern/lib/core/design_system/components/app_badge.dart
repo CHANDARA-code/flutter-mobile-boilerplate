@@ -6,16 +6,16 @@ import '../tokens/app_spacing.dart';
 enum AppBadgeVariant { neutral, success, warning, error, info, ram, disk, cloud }
 
 class AppBadge extends StatelessWidget {
-  final String label;
-  final AppBadgeVariant variant;
-  final Widget? icon;
-
   const AppBadge({
     super.key,
     required this.label,
     this.variant = AppBadgeVariant.neutral,
     this.icon,
   });
+
+  final String label;
+  final AppBadgeVariant variant;
+  final Widget? icon;
 
   @override
   Widget build(BuildContext context) {

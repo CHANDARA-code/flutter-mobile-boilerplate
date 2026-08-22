@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 
 class AuthInterceptor extends Interceptor {
-  final String Function()? tokenProvider;
 
   AuthInterceptor({this.tokenProvider});
+  final String Function()? tokenProvider;
 
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {

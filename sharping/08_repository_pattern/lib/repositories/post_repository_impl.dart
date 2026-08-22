@@ -6,17 +6,17 @@ import 'post_repository.dart';
 
 /// Concrete Repository Implementation: Orchestrates L1, L2, L3 data flows
 class PostRepositoryImpl implements PostRepository {
-  final PostRemoteDataSource remoteDataSource;
-  final PostLocalDataSource localDataSource;
-  final PostMemoryCache memoryCache;
-
-  bool _isOnline = true;
 
   PostRepositoryImpl({
     required this.remoteDataSource,
     required this.localDataSource,
     required this.memoryCache,
   });
+  final PostRemoteDataSource remoteDataSource;
+  final PostLocalDataSource localDataSource;
+  final PostMemoryCache memoryCache;
+
+  bool _isOnline = true;
 
   @override
   bool get isOnline => _isOnline;

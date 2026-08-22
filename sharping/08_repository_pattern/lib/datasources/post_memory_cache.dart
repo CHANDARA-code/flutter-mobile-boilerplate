@@ -3,11 +3,11 @@ import '../models/post_model.dart';
 
 /// L1 Cache: Fast in-memory storage (RAM) with TTL expiration
 class PostMemoryCache {
+
+  PostMemoryCache({this.ttl = const Duration(seconds: 30)});
   List<PostModel>? _cachedPosts;
   DateTime? _lastCachedTime;
   final Duration ttl;
-
-  PostMemoryCache({this.ttl = const Duration(seconds: 30)});
 
   bool get isValid {
     if (_cachedPosts == null || _lastCachedTime == null) return false;

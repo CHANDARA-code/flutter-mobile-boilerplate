@@ -3,9 +3,9 @@ import '../models/post_model.dart';
 import '../repositories/post_repository.dart';
 
 class RepositoryDemoScreen extends StatefulWidget {
-  final PostRepository repository;
 
   const RepositoryDemoScreen({super.key, required this.repository});
+  final PostRepository repository;
 
   @override
   State<RepositoryDemoScreen> createState() => _RepositoryDemoScreenState();
@@ -148,7 +148,7 @@ class _RepositoryDemoScreenState extends State<RepositoryDemoScreen> {
                 ),
                 Switch(
                   value: _isOnline,
-                  activeColor: Colors.green,
+                  activeThumbColor: Colors.green,
                   onChanged: (val) {
                     setState(() {
                       _isOnline = val;

@@ -2,28 +2,28 @@ import 'dart:developer' as developer;
 
 /// Record of an analytics event for inspection and assertions.
 class AnalyticsEventRecord {
-  final String name;
-  final Map<String, dynamic>? parameters;
-  final DateTime timestamp;
 
   AnalyticsEventRecord({
     required this.name,
     this.parameters,
     DateTime? timestamp,
   }) : timestamp = timestamp ?? DateTime.now();
+  final String name;
+  final Map<String, dynamic>? parameters;
+  final DateTime timestamp;
 }
 
 /// Record of a screen view event.
 class ScreenViewRecord {
-  final String screenName;
-  final String? screenClass;
-  final DateTime timestamp;
 
   ScreenViewRecord({
     required this.screenName,
     this.screenClass,
     DateTime? timestamp,
   }) : timestamp = timestamp ?? DateTime.now();
+  final String screenName;
+  final String? screenClass;
+  final DateTime timestamp;
 }
 
 /// Abstract contract for Analytics event and screen telemetry.

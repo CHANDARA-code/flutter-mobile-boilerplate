@@ -3,14 +3,14 @@ import '../tokens/app_colors.dart';
 import '../tokens/app_spacing.dart';
 
 class AppLoader extends StatelessWidget {
-  final String? message;
-  final double size;
-
   const AppLoader({
     super.key,
     this.message,
     this.size = 32.0,
   });
+
+  final String? message;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class AppLoader extends StatelessWidget {
             width: size,
             height: size,
             child: const CircularProgressIndicator(
-              strokeWidth: 3,
+              strokeWidth: 3.0,
               valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary600),
             ),
           ),
@@ -32,7 +32,7 @@ class AppLoader extends StatelessWidget {
               message!,
               style: TextStyle(
                 color: Colors.grey.shade600,
-                fontSize: 14,
+                fontSize: 14.0,
                 fontWeight: FontWeight.w500,
               ),
             ),

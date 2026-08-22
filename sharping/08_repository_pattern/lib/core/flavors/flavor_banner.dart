@@ -3,10 +3,6 @@ import 'flavor_config.dart';
 
 /// A widget that overlays an environment banner in non-production builds.
 class FlavorBanner extends StatelessWidget {
-  final Widget child;
-  final bool? overrideShow;
-  final AppFlavor? overrideFlavor;
-  final BannerLocation? overrideLocation;
 
   const FlavorBanner({
     super.key,
@@ -15,6 +11,10 @@ class FlavorBanner extends StatelessWidget {
     this.overrideFlavor,
     this.overrideLocation,
   });
+  final Widget child;
+  final bool? overrideShow;
+  final AppFlavor? overrideFlavor;
+  final BannerLocation? overrideLocation;
 
   /// Factory helper for use in [MaterialApp.builder].
   static TransitionBuilder builder({

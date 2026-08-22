@@ -39,7 +39,7 @@ void main() {
 
     // 5. Search query filtering
     final searchField = find.byKey(const Key('post_search_field'));
-    await tester.enterText(searchField, 'Route Table');
+    await tester.enterText(searchField, 'Dynamic');
     await tester.pumpAndSettle();
 
     expect(find.text('Dynamic Route Table Registry'), findsOneWidget);

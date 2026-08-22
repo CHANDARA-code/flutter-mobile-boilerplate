@@ -4,14 +4,6 @@ import '../tokens/app_spacing.dart';
 import 'app_button.dart';
 
 class AppDialog extends StatelessWidget {
-  final String title;
-  final Widget content;
-  final String confirmLabel;
-  final VoidCallback? onConfirm;
-  final String cancelLabel;
-  final VoidCallback? onCancel;
-  final bool isConfirmLoading;
-
   const AppDialog({
     super.key,
     required this.title,
@@ -23,10 +15,18 @@ class AppDialog extends StatelessWidget {
     this.isConfirmLoading = false,
   });
 
+  final String title;
+  final Widget content;
+  final String confirmLabel;
+  final VoidCallback? onConfirm;
+  final String cancelLabel;
+  final VoidCallback? onCancel;
+  final bool isConfirmLoading;
+
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: AppRadius.radiusLg),
+      shape: const RoundedRectangleBorder(borderRadius: AppRadius.radiusLg),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.xl),
         child: Column(

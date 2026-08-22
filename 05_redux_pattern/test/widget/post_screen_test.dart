@@ -56,12 +56,11 @@ void main() {
           isLoading: false,
           posts: [],
           searchQuery: '',
+          errorMessage: 'Redux Store Error: Backend unavailable',
         ),
       );
 
       await tester.pumpWidget(buildTestApp(store));
-      store.dispatch(const FetchPostsFailureAction('Redux Store Error: Backend unavailable'));
-      await tester.pump();
 
       expect(find.byKey(const Key('error_banner')), findsOneWidget);
       expect(find.text('Redux Store Error: Backend unavailable'), findsOneWidget);

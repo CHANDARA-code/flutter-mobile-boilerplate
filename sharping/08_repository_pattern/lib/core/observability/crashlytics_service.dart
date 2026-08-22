@@ -2,12 +2,6 @@ import 'dart:developer' as developer;
 
 /// Crash error entity recorded in memory or sent to crashlytics backend.
 class RecordedCrashError {
-  final dynamic exception;
-  final StackTrace? stackTrace;
-  final dynamic reason;
-  final Iterable<Object> information;
-  final bool fatal;
-  final DateTime timestamp;
 
   RecordedCrashError({
     required this.exception,
@@ -17,6 +11,12 @@ class RecordedCrashError {
     this.fatal = false,
     DateTime? timestamp,
   }) : timestamp = timestamp ?? DateTime.now();
+  final dynamic exception;
+  final StackTrace? stackTrace;
+  final dynamic reason;
+  final Iterable<Object> information;
+  final bool fatal;
+  final DateTime timestamp;
 }
 
 /// Abstract contract for Crashlytics error reporting.

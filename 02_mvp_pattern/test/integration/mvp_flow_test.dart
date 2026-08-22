@@ -53,7 +53,8 @@ void main() {
       expect(find.text('By Tester MVP'), findsOneWidget);
 
       // Step 5: Error recovery flow
-      await presenter.loadPosts(simulateError: true);
+      presenter.loadPosts(simulateError: true);
+      await tester.pump(const Duration(milliseconds: 50));
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('error_banner')), findsOneWidget);
@@ -61,6 +62,7 @@ void main() {
 
       // Tap retry button to recover
       await tester.tap(find.byKey(const Key('retry_button')));
+      await tester.pump(const Duration(milliseconds: 50));
       await tester.pumpAndSettle();
 
       expect(find.byKey(const Key('error_banner')), findsNothing);

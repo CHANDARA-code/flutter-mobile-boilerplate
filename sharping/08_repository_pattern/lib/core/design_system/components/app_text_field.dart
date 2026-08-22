@@ -4,17 +4,6 @@ import '../tokens/app_radius.dart';
 import '../tokens/app_spacing.dart';
 
 class AppTextField extends StatelessWidget {
-  final TextEditingController? controller;
-  final String? label;
-  final String? hintText;
-  final String? errorText;
-  final Widget? prefixIcon;
-  final Widget? suffixIcon;
-  final bool obscureText;
-  final int maxLines;
-  final ValueChanged<String>? onChanged;
-  final VoidCallback? onEditingComplete;
-
   const AppTextField({
     super.key,
     this.controller,
@@ -28,6 +17,17 @@ class AppTextField extends StatelessWidget {
     this.onChanged,
     this.onEditingComplete,
   });
+
+  final TextEditingController? controller;
+  final String? label;
+  final String? hintText;
+  final String? errorText;
+  final Widget? prefixIcon;
+  final Widget? suffixIcon;
+  final bool obscureText;
+  final int maxLines;
+  final ValueChanged<String>? onChanged;
+  final VoidCallback? onEditingComplete;
 
   @override
   Widget build(BuildContext context) {

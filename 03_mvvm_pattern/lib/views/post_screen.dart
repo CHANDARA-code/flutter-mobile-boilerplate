@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 import '../models/post_model.dart';
 import '../view_models/post_view_model.dart';
 
@@ -30,6 +31,8 @@ class _PostScreenState extends State<PostScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return ListenableBuilder(
       listenable: widget.viewModel,
       builder: (context, _) {
@@ -37,12 +40,12 @@ class _PostScreenState extends State<PostScreen> {
 
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Posts Feed (MVVM)'),
+            title: Text(l10n.postsFeedTitle),
             actions: [
               IconButton(
                 key: const Key('refresh_button'),
                 icon: const Icon(Icons.refresh),
-                tooltip: 'Refresh',
+                tooltip: l10n.refresh,
                 onPressed: () => vm.loadPosts(forceRefresh: true),
               ),
             ],
@@ -56,12 +59,13 @@ class _PostScreenState extends State<PostScreen> {
                   key: const Key('search_field'),
                   controller: _searchController,
                   decoration: InputDecoration(
-                    hintText: 'Search posts in MVVM...',
+                    hintText: l10n.searchHint,
                     prefixIcon: const Icon(Icons.search),
                     suffixIcon: _searchController.text.isNotEmpty
                         ? IconButton(
                             key: const Key('clear_search_button'),
                             icon: const Icon(Icons.clear),
+                            tooltip: l10n.clearSearch,
                             onPressed: () {
                               _searchController.clear();
                               vm.setSearchQuery('');
@@ -104,7 +108,7 @@ class _PostScreenState extends State<PostScreen> {
                       TextButton(
                         key: const Key('retry_button'),
                         onPressed: () => vm.retry(),
-                        child: const Text('Retry'),
+                        child: Text(l10n.retry),
                       ),
                     ],
                   ),
@@ -112,14 +116,14 @@ class _PostScreenState extends State<PostScreen> {
 
               // Main Feed Body
               Expanded(
-                child: _buildFeedBody(vm),
+                child: _buildFeedBody(vm, l10n),
               ),
             ],
           ),
           floatingActionButton: FloatingActionButton(
             key: const Key('create_post_fab'),
-            tooltip: 'Create Post',
-            onPressed: () => _showCreatePostDialog(context, vm),
+            tooltip: l10n.createPost,
+            onPressed: () => _showCreatePostDialog(context, vm, l10n),
             child: const Icon(Icons.add),
           ),
         );
@@ -127,7 +131,7 @@ class _PostScreenState extends State<PostScreen> {
     );
   }
 
-  Widget _buildFeedBody(PostViewModel vm) {
+  Widget _buildFeedBody(PostViewModel vm, AppLocalizations l10n) {
     if (vm.isLoading && vm.posts.isEmpty) {
       return const Center(
         child: CircularProgressIndicator(
@@ -145,8 +149,8 @@ class _PostScreenState extends State<PostScreen> {
             const SizedBox(height: 12.0),
             Text(
               vm.searchQuery.isNotEmpty
-                  ? 'No posts matching "${vm.searchQuery}"'
-                  : 'No posts found.',
+                  ? l10n.noPostsFoundMatching(vm.searchQuery)
+                  : l10n.noPostsFound,
               key: const Key('empty_state'),
               style: const TextStyle(fontSize: 16.0, color: Colors.grey),
             ),
@@ -161,7 +165,7 @@ class _PostScreenState extends State<PostScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
       itemBuilder: (context, index) {
         final post = vm.filteredPosts[index];
-        return _buildPostCard(context, post, vm);
+        return _buildPostCard(context, post, vm, l10n);
       },
     );
   }
@@ -170,6 +174,7 @@ class _PostScreenState extends State<PostScreen> {
     BuildContext context,
     PostModel post,
     PostViewModel vm,
+    AppLocalizations l10n,
   ) {
     return Card(
       key: Key('post_card_${post.id}'),
@@ -222,7 +227,7 @@ class _PostScreenState extends State<PostScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'By ${post.author}',
+                  l10n.byAuthor(post.author),
                   key: Key('post_author_${post.id}'),
                   style: TextStyle(
                     fontSize: 12.0,
@@ -253,7 +258,7 @@ class _PostScreenState extends State<PostScreen> {
     );
   }
 
-  void _showCreatePostDialog(BuildContext context, PostViewModel vm) {
+  void _showCreatePostDialog(BuildContext context, PostViewModel vm, AppLocalizations l10n) {
     final titleCtrl = TextEditingController();
     final authorCtrl = TextEditingController();
     final bodyCtrl = TextEditingController();
@@ -262,7 +267,7 @@ class _PostScreenState extends State<PostScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         key: const Key('create_post_dialog'),
-        title: const Text('Create Post (MVVM)'),
+        title: Text(l10n.createPostTitle),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -270,18 +275,18 @@ class _PostScreenState extends State<PostScreen> {
               TextField(
                 key: const Key('post_title_input'),
                 controller: titleCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Title',
-                  hintText: 'Enter title',
+                decoration: InputDecoration(
+                  labelText: l10n.titleFieldLabel,
+                  hintText: l10n.titleFieldHint,
                 ),
               ),
               const SizedBox(height: 8.0),
               TextField(
                 key: const Key('post_author_input'),
                 controller: authorCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Author',
-                  hintText: 'Enter author',
+                decoration: InputDecoration(
+                  labelText: l10n.authorFieldLabel,
+                  hintText: l10n.authorFieldHint,
                 ),
               ),
               const SizedBox(height: 8.0),
@@ -289,9 +294,9 @@ class _PostScreenState extends State<PostScreen> {
                 key: const Key('post_body_input'),
                 controller: bodyCtrl,
                 maxLines: 3,
-                decoration: const InputDecoration(
-                  labelText: 'Body',
-                  hintText: 'Enter body',
+                decoration: InputDecoration(
+                  labelText: l10n.contentFieldLabel,
+                  hintText: l10n.contentFieldHint,
                 ),
               ),
             ],
@@ -301,7 +306,7 @@ class _PostScreenState extends State<PostScreen> {
           TextButton(
             key: const Key('dialog_cancel_button'),
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           ElevatedButton(
             key: const Key('dialog_save_button'),
@@ -319,7 +324,7 @@ class _PostScreenState extends State<PostScreen> {
                 Navigator.of(dialogContext).pop();
               }
             },
-            child: const Text('Save'),
+            child: Text(l10n.save),
           ),
         ],
       ),

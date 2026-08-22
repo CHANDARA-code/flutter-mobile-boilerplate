@@ -31,6 +31,7 @@ dependencies:
   # Metadata Annotations
   meta: ^1.12.0
 
+  clock: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

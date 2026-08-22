@@ -7,13 +7,9 @@ import 'package:repository_pattern/core/flavors/flavor_banner.dart';
 import 'package:repository_pattern/core/flavors/flavor_config.dart';
 
 void main() {
-  setUp(() {
-    FlavorConfig.reset();
-  });
+  setUp(FlavorConfig.reset);
 
-  tearDown(() {
-    FlavorConfig.reset();
-  });
+  tearDown(FlavorConfig.reset);
 
   group('FlavorBanner Widget Tests', () {
     testWidgets('renders DEV banner when configured for dev', (tester) async {

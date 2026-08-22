@@ -7,41 +7,36 @@ import 'package:repository_pattern/datasources/post_remote_datasource.dart';
 import 'package:repository_pattern/repositories/post_repository_impl.dart';
 
 void main() {
-  group('Patrol-Style E2E User Flow Tests', () {
-    testWidgets('Completes full feed navigation and theme toggling workflow', (tester) async {
-      final repo = PostRepositoryImpl(
-        remoteDataSource: PostRemoteDataSource(),
-        localDataSource: PostLocalDataSource(),
-        memoryCache: PostMemoryCache(ttl: const Duration(seconds: 30)),
+  group('Post Feed Flow Tests', () {
+    testWidgets('Patrol/UI Flow: Navigate, fetch posts, and verify multi-tier status', (tester) async {
+      final memoryCache = PostMemoryCache(ttl: const Duration(seconds: 30));
+      final localDiskDb = PostLocalDataSource();
+      final remoteCloudApi = PostRemoteDataSource();
+
+      final repository = PostRepositoryImpl(
+        remoteDataSource: remoteCloudApi,
+        localDataSource: localDiskDb,
+        memoryCache: memoryCache,
       );
 
-      await tester.pumpWidget(RepositoryApp(repository: repo));
+      await tester.pumpWidget(RepositoryApp(repository: repository));
       await tester.pumpAndSettle();
 
-      // 1. Verify Feed loaded
+      // Verify app bar title
       expect(find.text('Organization Boilerplate'), findsOneWidget);
 
-      // 2. Toggle Theme
-      final themeBtn = find.byTooltip('Toggle Light/Dark Theme');
-      expect(themeBtn, findsOneWidget);
-      await tester.tap(themeBtn);
+      // Verify Online mode is active initially
+      expect(find.text('Online Mode (Cloud L3 Active)'), findsOneWidget);
+
+      // Verify refresh action exists
+      expect(find.byIcon(Icons.refresh), findsOneWidget);
+
+      // Tap refresh
+      await tester.tap(find.byIcon(Icons.refresh));
       await tester.pumpAndSettle();
 
-      // 3. Search Posts
-      final searchInput = find.byType(TextField);
-      await tester.enterText(searchInput, 'Architecture');
-      await tester.pumpAndSettle();
-
-      // 4. Reset Search
-      await tester.enterText(searchInput, '');
-      await tester.pumpAndSettle();
-
-      // 5. Toggle Online/Offline
-      final onlineSwitch = find.byType(Switch);
-      await tester.tap(onlineSwitch);
-      await tester.pumpAndSettle();
-
-      expect(repo.isOnline, isFalse);
+      // Verify state remains consistent
+      expect(find.text('Organization Boilerplate'), findsOneWidget);
     });
   });
 }

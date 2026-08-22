@@ -1,19 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:repository_pattern/core/env/app_env.dart';
 import 'package:repository_pattern/core/env/env_dev.dart';
 import 'package:repository_pattern/core/env/env_prod.dart';
 import 'package:repository_pattern/core/env/env_uat.dart';
 import 'package:repository_pattern/core/flavors/flavor_config.dart';
 
 void main() {
-  setUp(() {
-    FlavorConfig.reset();
-  });
+  setUp(FlavorConfig.reset);
 
-  tearDown(() {
-    FlavorConfig.reset();
-  });
+  tearDown(FlavorConfig.reset);
 
   group('FlavorConfig & AppFlavor Unit Tests', () {
     test('uninitialized access throws StateError with descriptive message', () {

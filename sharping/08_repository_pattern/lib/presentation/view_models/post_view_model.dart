@@ -3,11 +3,11 @@ import '../../models/post_model.dart';
 import '../../repositories/post_repository.dart';
 
 class PostViewModel extends ChangeNotifier {
-  final PostRepository _repository;
 
   PostViewModel({required PostRepository repository}) : _repository = repository {
     _isOnline = _repository.isOnline;
   }
+  final PostRepository _repository;
 
   List<PostModel> _allPosts = [];
   bool _isLoading = false;
@@ -28,7 +28,7 @@ class PostViewModel extends ChangeNotifier {
         .where((p) =>
             p.title.toLowerCase().contains(_searchQuery.toLowerCase()) ||
             p.body.toLowerCase().contains(_searchQuery.toLowerCase()) ||
-            p.author.toLowerCase().contains(_searchQuery.toLowerCase()))
+            p.author.toLowerCase().contains(_searchQuery.toLowerCase()),)
         .toList();
   }
 

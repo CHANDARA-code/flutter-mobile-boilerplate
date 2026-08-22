@@ -6,9 +6,7 @@ import 'package:repository_pattern/core/flavors/flavor_config.dart';
 
 void main() {
   group('Challenge 2 - Singleton & State Isolation Stress Tests', () {
-    tearDown(() {
-      FlavorConfig.reset();
-    });
+    tearDown(FlavorConfig.reset);
 
     test('Test A: Initializes dev flavor', () {
       FlavorConfig.initialize(flavor: AppFlavor.dev, env: const EnvDev());

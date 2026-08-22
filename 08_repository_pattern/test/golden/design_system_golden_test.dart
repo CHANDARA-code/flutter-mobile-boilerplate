@@ -52,7 +52,7 @@ void main() {
             body: Center(
               child: AppTextField(
                 controller: controller,
-                label: 'Username',
+                labelText: 'Username',
               ),
             ),
           ),

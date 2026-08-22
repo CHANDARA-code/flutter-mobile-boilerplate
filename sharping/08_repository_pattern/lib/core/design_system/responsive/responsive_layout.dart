@@ -6,16 +6,16 @@ abstract class AppBreakpoints {
 }
 
 class ResponsiveLayout extends StatelessWidget {
-  final Widget mobile;
-  final Widget? tablet;
-  final Widget? desktop;
-
   const ResponsiveLayout({
     super.key,
     required this.mobile,
     this.tablet,
     this.desktop,
   });
+
+  final Widget mobile;
+  final Widget? tablet;
+  final Widget? desktop;
 
   static bool isMobile(BuildContext context) =>
       MediaQuery.sizeOf(context).width < AppBreakpoints.mobileMax;

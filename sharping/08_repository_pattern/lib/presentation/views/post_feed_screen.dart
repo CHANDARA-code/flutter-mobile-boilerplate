@@ -126,7 +126,7 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
                 Switch.adaptive(
                   value: postVm.isOnline,
                   activeColor: AppColors.success,
-                  onChanged: (val) => postVm.setOnlineMode(val),
+                  onChanged: postVm.setOnlineMode,
                 ),
               ],
             ),

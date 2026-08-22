@@ -1,9 +1,9 @@
 /// Base Failure class for domain & data layer errors
 abstract class Failure {
-  final String message;
-  final int? statusCode;
 
   const Failure(this.message, {this.statusCode});
+  final String message;
+  final int? statusCode;
 
   @override
   String toString() => message;
@@ -22,35 +22,35 @@ abstract class Failure {
 
 class ServerFailure extends Failure {
   const ServerFailure([
-    String message = 'A server error occurred. Please try again.',
+    super.message = 'A server error occurred. Please try again.',
     int? statusCode = 500,
-  ]) : super(message, statusCode: statusCode);
+  ]) : super(statusCode: statusCode);
 }
 
 class NetworkFailure extends Failure {
   const NetworkFailure([
-    String message = 'No internet connection detected. Operating in offline mode.',
+    super.message = 'No internet connection detected. Operating in offline mode.',
     int? statusCode,
-  ]) : super(message, statusCode: statusCode);
+  ]) : super(statusCode: statusCode);
 }
 
 class CacheFailure extends Failure {
   const CacheFailure([
-    String message = 'Unable to read or write from local cache.',
+    super.message = 'Unable to read or write from local cache.',
     int? statusCode,
-  ]) : super(message, statusCode: statusCode);
+  ]) : super(statusCode: statusCode);
 }
 
 class UnauthorizedFailure extends Failure {
   const UnauthorizedFailure([
-    String message = 'Authentication token expired or unauthorized.',
+    super.message = 'Authentication token expired or unauthorized.',
     int? statusCode = 401,
-  ]) : super(message, statusCode: statusCode);
+  ]) : super(statusCode: statusCode);
 }
 
 class ValidationFailure extends Failure {
   const ValidationFailure(
-    String message, {
-    int? statusCode = 422,
-  }) : super(message, statusCode: statusCode);
+    super.message, {
+    super.statusCode = 422,
+  });
 }

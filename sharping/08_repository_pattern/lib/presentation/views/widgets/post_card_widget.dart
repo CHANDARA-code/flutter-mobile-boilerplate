@@ -6,9 +6,6 @@ import '../../../core/design_system/tokens/app_spacing.dart';
 import '../../../models/post_model.dart';
 
 class PostCardWidget extends StatelessWidget {
-  final PostModel post;
-  final VoidCallback onToggleFavorite;
-  final VoidCallback onDelete;
 
   const PostCardWidget({
     super.key,
@@ -16,6 +13,9 @@ class PostCardWidget extends StatelessWidget {
     required this.onToggleFavorite,
     required this.onDelete,
   });
+  final PostModel post;
+  final VoidCallback onToggleFavorite;
+  final VoidCallback onDelete;
 
   AppBadgeVariant _getOriginBadgeVariant(String origin) {
     if (origin.contains('RAM') || origin.contains('L1')) {

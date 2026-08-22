@@ -63,12 +63,6 @@ enum AppFlavor {
 
 /// Global configuration singleton holding active flavor and environment secrets.
 class FlavorConfig {
-  final AppFlavor flavor;
-  final AppEnv env;
-  final bool? customShowBanner;
-  final BannerLocation bannerLocation;
-  final Map<String, dynamic> customValues;
-  final DateTime initializedAt;
 
   FlavorConfig._({
     required this.flavor,
@@ -78,6 +72,12 @@ class FlavorConfig {
     this.customValues = const {},
     DateTime? initializedAt,
   }) : initializedAt = initializedAt ?? DateTime.now();
+  final AppFlavor flavor;
+  final AppEnv env;
+  final bool? customShowBanner;
+  final BannerLocation bannerLocation;
+  final Map<String, dynamic> customValues;
+  final DateTime initializedAt;
 
   static FlavorConfig? _instance;
 
