@@ -142,6 +142,19 @@ void main() {
       expect(result, isNotNull);
     });
 
+    testWidgets('onChanged fires when tapping label text or row space (opaque hit testing)', (tester) async {
+      bool? result;
+      await tester.pumpWidget(buildWidget(
+        AppCheckbox(
+          value: false,
+          onChanged: (v) => result = v,
+          label: 'Agree to terms and conditions',
+        ),
+      ),);
+      await tester.tap(find.text('Agree to terms and conditions'));
+      expect(result, isTrue);
+    });
+
     testWidgets('disabled checkbox does not fire', (tester) async {
       bool called = false;
       await tester.pumpWidget(buildWidget(
@@ -227,6 +240,15 @@ void main() {
         AppSwitch(value: false, onChanged: (v) => toggled = v, label: 'Toggle'),
       ),);
       await tester.tap(find.byType(Switch));
+      expect(toggled, isTrue);
+    });
+
+    testWidgets('onChanged fires when tapping label text or row space (opaque hit testing)', (tester) async {
+      bool? toggled;
+      await tester.pumpWidget(buildWidget(
+        AppSwitch(value: false, onChanged: (v) => toggled = v, label: 'Dark mode option'),
+      ),);
+      await tester.tap(find.text('Dark mode option'));
       expect(toggled, isTrue);
     });
   });

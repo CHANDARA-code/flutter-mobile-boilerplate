@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import '../models/post_model.dart';
 import '../repositories/post_repository.dart';
@@ -49,7 +50,7 @@ class _RepositoryDemoScreenState extends State<RepositoryDemoScreen> {
     final bodyController = TextEditingController();
     final authorController = TextEditingController();
 
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('New Post (Repository)'),
@@ -68,14 +69,15 @@ class _RepositoryDemoScreenState extends State<RepositoryDemoScreen> {
           ElevatedButton(
             onPressed: () async {
               if (titleController.text.isNotEmpty && bodyController.text.isNotEmpty) {
+                final navigator = Navigator.of(ctx);
                 await widget.repository.createPost(
                   titleController.text,
                   bodyController.text,
                   authorController.text.isEmpty ? 'Anonymous' : authorController.text,
                 );
+                navigator.pop();
                 if (mounted) {
-                  Navigator.pop(ctx);
-                  _fetchPosts();
+                  unawaited(_fetchPosts());
                 }
               }
             },
@@ -226,7 +228,9 @@ class _RepositoryDemoScreenState extends State<RepositoryDemoScreen> {
                       ),
                       onPressed: () async {
                         await widget.repository.toggleFavorite(post.id);
-                        _fetchPosts();
+                        if (mounted) {
+                          unawaited(_fetchPosts());
+                        }
                       },
                     ),
                   ],

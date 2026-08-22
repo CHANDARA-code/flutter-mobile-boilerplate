@@ -11,7 +11,7 @@ class LoggingInterceptor extends Interceptor {
   }
 
   @override
-  void onResponse(Response response, ResponseInterceptorHandler handler) {
+  void onResponse(Response<dynamic> response, ResponseInterceptorHandler handler) {
     if (kDebugMode) {
       debugPrint('⬅️ [HTTP ${response.statusCode}] ${response.requestOptions.uri}');
     }

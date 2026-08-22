@@ -16,7 +16,7 @@ void main() {
           parameters: {
             'index': i,
             'batch': i ~/ 100,
-            'isEven': i % 2 == 0,
+            'isEven': i.isEven,
           },
         );
       }

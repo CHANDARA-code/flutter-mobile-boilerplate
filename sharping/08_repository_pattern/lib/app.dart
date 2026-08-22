@@ -9,6 +9,7 @@ import 'package:repository_pattern/datasources/post_memory_cache.dart';
 import 'package:repository_pattern/datasources/post_remote_datasource.dart';
 import 'package:repository_pattern/presentation/view_models/post_view_model.dart';
 import 'package:repository_pattern/presentation/view_models/theme_view_model.dart';
+import 'package:repository_pattern/presentation/views/design_system_showcase_screen.dart';
 import 'package:repository_pattern/presentation/views/post_feed_screen.dart';
 import 'package:repository_pattern/repositories/post_repository.dart';
 import 'package:repository_pattern/repositories/post_repository_impl.dart';
@@ -61,6 +62,9 @@ class RepositoryApp extends StatelessWidget {
             darkTheme: AppTheme.dark,
             themeMode: themeVm.themeMode,
             home: home ?? const PostFeedScreen(),
+            routes: {
+              DesignSystemShowcaseScreen.routeName: (context) => const DesignSystemShowcaseScreen(),
+            },
           );
         },
       ),

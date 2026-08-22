@@ -9,6 +9,7 @@ import '../../core/design_system/tokens/app_colors.dart';
 import '../../core/design_system/tokens/app_spacing.dart';
 import '../view_models/post_view_model.dart';
 import '../view_models/theme_view_model.dart';
+import 'design_system_showcase_screen.dart';
 import 'widgets/create_post_dialog.dart';
 import 'widgets/post_card_widget.dart';
 
@@ -62,6 +63,20 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
       appBar: AppBar(
         title: const Text('Organization Boilerplate'),
         actions: [
+          IconButton(
+            key: const Key('btn_open_showcase'),
+            icon: const Icon(Icons.palette_outlined),
+            tooltip: 'Design System Showcase',
+            onPressed: () {
+              Navigator.push<void>(
+                context,
+                MaterialPageRoute<void>(
+                  settings: const RouteSettings(name: DesignSystemShowcaseScreen.routeName),
+                  builder: (_) => const DesignSystemShowcaseScreen(),
+                ),
+              );
+            },
+          ),
           IconButton(
             icon: Icon(themeVm.isDarkMode ? Icons.light_mode : Icons.dark_mode),
             tooltip: 'Toggle Light/Dark Theme',
@@ -125,7 +140,7 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
                 ),
                 Switch.adaptive(
                   value: postVm.isOnline,
-                  activeColor: AppColors.success,
+                  activeTrackColor: AppColors.success,
                   onChanged: postVm.setOnlineMode,
                 ),
               ],

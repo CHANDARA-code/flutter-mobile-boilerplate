@@ -54,7 +54,9 @@ class AppRadioGroup<T> extends StatelessWidget {
                 height: 24,
                 child: Radio<T>(
                   value: opt.value,
+                  // ignore: deprecated_member_use
                   groupValue: groupValue,
+                  // ignore: deprecated_member_use
                   onChanged: enabled ? onChanged : null,
                   activeColor: appTheme.primary,
                 ),

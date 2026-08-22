@@ -3,7 +3,7 @@ import '../models/post_model.dart';
 /// L3 Cache: Remote Cloud Network (simulating REST API / Dio)
 class PostRemoteDataSource {
   Future<List<PostModel>> fetchFromApi() async {
-    await Future.delayed(const Duration(milliseconds: 700)); // Network latency
+    await Future<void>.delayed(const Duration(milliseconds: 700)); // Network latency
 
     return [
       PostModel(
@@ -35,7 +35,7 @@ class PostRemoteDataSource {
   }
 
   Future<PostModel> createOnApi(String title, String body, String author) async {
-    await Future.delayed(const Duration(milliseconds: 300));
+    await Future<void>.delayed(const Duration(milliseconds: 300));
     return PostModel(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       title: title,

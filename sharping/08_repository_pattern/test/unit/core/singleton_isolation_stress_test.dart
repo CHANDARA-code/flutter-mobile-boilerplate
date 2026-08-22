@@ -50,7 +50,7 @@ void main() {
         expect(() => FlavorConfig.instance, throwsA(isA<StateError>()));
 
         // Random initialize
-        if (step % 2 == 0) {
+        if (step.isEven) {
           FlavorConfig.initialize(flavor: AppFlavor.uat, env: const EnvUat());
           expect(FlavorConfig.isUat, isTrue);
         } else {

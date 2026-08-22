@@ -90,7 +90,7 @@ class AppDataTable<T> extends StatelessWidget {
             else
               ...List.generate(rows.length, (ri) {
                 final row = rows[ri];
-                final isEven = ri % 2 == 0;
+                final isEven = ri.isEven;
                 return GestureDetector(
                   onTap: onRowTap != null ? () => onRowTap!(row) : null,
                   child: Container(
@@ -134,7 +134,7 @@ class AppDataTable<T> extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            label,
+            Flexible(child: label),
             if (isSorted)
               Icon(
                 sortAscending ? Icons.arrow_upward : Icons.arrow_downward,

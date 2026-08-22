@@ -29,6 +29,7 @@ class AppSwitch extends StatelessWidget {
       label: label,
       enabled: enabled,
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: enabled ? () => onChanged?.call(!value) : null,
         child: Row(
           children: [

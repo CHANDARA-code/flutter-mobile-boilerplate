@@ -5,14 +5,14 @@ class PostLocalDataSource {
   final List<PostModel> _persistedDiskStorage = [];
 
   Future<List<PostModel>> readFromDisk() async {
-    await Future.delayed(const Duration(milliseconds: 150)); // Simulating disk I/O
+    await Future<void>.delayed(const Duration(milliseconds: 150)); // Simulating disk I/O
     return _persistedDiskStorage
         .map((p) => p.copyWith(dataSourceOrigin: '💾 Local Disk DB (L2)'))
         .toList();
   }
 
   Future<void> saveToDisk(List<PostModel> posts) async {
-    await Future.delayed(const Duration(milliseconds: 100));
+    await Future<void>.delayed(const Duration(milliseconds: 100));
     _persistedDiskStorage.clear();
     _persistedDiskStorage.addAll(posts);
   }

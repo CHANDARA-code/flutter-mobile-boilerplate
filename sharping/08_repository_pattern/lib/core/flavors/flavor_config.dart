@@ -28,13 +28,6 @@ enum AppFlavor {
     showBanner: false,
   );
 
-  final String name;
-  final String displayName;
-  final String bannerName;
-  final Color bannerColor;
-  final Color bannerTextColor;
-  final bool showBanner;
-
   const AppFlavor({
     required this.name,
     required this.displayName,
@@ -43,6 +36,13 @@ enum AppFlavor {
     required this.bannerTextColor,
     required this.showBanner,
   });
+
+  final String name;
+  final String displayName;
+  final String bannerName;
+  final Color bannerColor;
+  final Color bannerTextColor;
+  final bool showBanner;
 
   bool get isDev => this == AppFlavor.dev;
   bool get isUat => this == AppFlavor.uat;

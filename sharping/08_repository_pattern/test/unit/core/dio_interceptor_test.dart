@@ -19,7 +19,7 @@ void main() {
     test('ErrorInterceptor maps 401 response to UnauthorizedFailure', () {
       final interceptor = ErrorInterceptor();
       final requestOptions = RequestOptions(path: '/api/v1/posts');
-      final response = Response(requestOptions: requestOptions, statusCode: 401);
+      final response = Response<dynamic>(requestOptions: requestOptions, statusCode: 401);
       final dioException = DioException(
         requestOptions: requestOptions,
         response: response,

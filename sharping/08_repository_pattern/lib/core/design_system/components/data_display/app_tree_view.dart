@@ -50,25 +50,50 @@ class AppTreeView<T> extends StatefulWidget {
 }
 
 class _AppTreeViewState<T> extends State<AppTreeView<T>> {
-  late List<AppTreeNode<T>> _nodes;
+  final Set<T> _expandedValues = <T>{};
 
   @override
   void initState() {
     super.initState();
-    _nodes = List.from(widget.nodes);
+    _collectInitialExpanded(widget.nodes);
   }
 
-  void _toggleNode(int index, List<AppTreeNode<T>> nodes) {
+  @override
+  void didUpdateWidget(covariant AppTreeView<T> oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.nodes != oldWidget.nodes) {
+      _collectInitialExpanded(widget.nodes);
+    }
+  }
+
+  void _collectInitialExpanded(List<AppTreeNode<T>> nodes) {
+    for (final node in nodes) {
+      if (node.isExpanded) {
+        _expandedValues.add(node.value);
+      }
+      if (node.hasChildren) {
+        _collectInitialExpanded(node.children);
+      }
+    }
+  }
+
+  void _toggleNode(AppTreeNode<T> node) {
     setState(() {
-      nodes[index] = nodes[index].copyWith(isExpanded: !nodes[index].isExpanded);
+      if (_expandedValues.contains(node.value)) {
+        _expandedValues.remove(node.value);
+      } else {
+        _expandedValues.add(node.value);
+      }
     });
   }
+
+  bool _isExpanded(AppTreeNode<T> node) => _expandedValues.contains(node.value);
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: _buildNodes(_nodes, 0),
+      children: _buildNodes(widget.nodes, 0),
     );
   }
 
@@ -76,20 +101,27 @@ class _AppTreeViewState<T> extends State<AppTreeView<T>> {
     final appTheme = context.appTheme;
     final widgets = <Widget>[];
 
-    for (int i = 0; i < nodes.length; i++) {
-      final node = nodes[i];
+    for (final node in nodes) {
       final isSelected = node.value == widget.selectedValue;
+      final isExpanded = _isExpanded(node);
 
       widgets.add(
         Semantics(
           selected: isSelected,
-          expanded: node.isExpanded,
+          expanded: isExpanded,
           label: node.label,
           button: true,
           child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: () {
-              if (node.hasChildren) _toggleNode(i, nodes);
-              widget.onNodeTap?.call(node);
+              if (node.hasChildren) {
+                _toggleNode(node);
+              }
+              widget.onNodeTap?.call(
+                node.isExpanded == isExpanded
+                    ? node
+                    : node.copyWith(isExpanded: isExpanded),
+              );
             },
             child: Container(
               padding: EdgeInsets.only(
@@ -108,7 +140,7 @@ class _AppTreeViewState<T> extends State<AppTreeView<T>> {
                 children: [
                   if (node.hasChildren)
                     AnimatedRotation(
-                      turns: node.isExpanded ? 0.25 : 0.0,
+                      turns: isExpanded ? 0.25 : 0.0,
                       duration: const Duration(milliseconds: 200),
                       child: Icon(
                         Icons.chevron_right,
@@ -140,7 +172,7 @@ class _AppTreeViewState<T> extends State<AppTreeView<T>> {
         ),
       );
 
-      if (node.hasChildren && node.isExpanded) {
+      if (node.hasChildren && isExpanded) {
         widgets.addAll(_buildNodes(node.children, depth + 1));
       }
     }

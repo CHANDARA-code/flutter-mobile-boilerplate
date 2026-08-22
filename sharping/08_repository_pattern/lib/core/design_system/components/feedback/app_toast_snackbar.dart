@@ -18,7 +18,6 @@ class AppToastSnackbar {
     VoidCallback? onAction,
   }) {
     final colors = _colorsForType(type);
-    final icon = _iconForType(type);
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -48,19 +47,6 @@ class AppToastSnackbar {
         return const _ToastColors(bg: AppColors.warningBg, fg: AppColors.warning);
       case AppToastType.info:
         return const _ToastColors(bg: AppColors.infoBg, fg: AppColors.info);
-    }
-  }
-
-  static IconData _iconForType(AppToastType type) {
-    switch (type) {
-      case AppToastType.success:
-        return Icons.check_circle_outline;
-      case AppToastType.error:
-        return Icons.error_outline;
-      case AppToastType.warning:
-        return Icons.warning_amber_outlined;
-      case AppToastType.info:
-        return Icons.info_outline;
     }
   }
 }
