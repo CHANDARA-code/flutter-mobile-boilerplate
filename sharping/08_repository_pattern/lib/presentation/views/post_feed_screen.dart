@@ -7,7 +7,6 @@ import '../../core/design_system/components/app_text_field.dart';
 import '../../core/design_system/responsive/responsive_layout.dart';
 import '../../core/design_system/tokens/app_colors.dart';
 import '../../core/design_system/tokens/app_spacing.dart';
-import '../../core/flavors/flavor_banner.dart';
 import '../view_models/post_view_model.dart';
 import '../view_models/theme_view_model.dart';
 import 'widgets/create_post_dialog.dart';
@@ -61,101 +60,101 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
 
     return Scaffold(
       appBar: AppBar(
-          title: const Text('Organization Boilerplate'),
-          actions: [
-            IconButton(
-              icon: Icon(themeVm.isDarkMode ? Icons.light_mode : Icons.dark_mode),
-              tooltip: 'Toggle Light/Dark Theme',
-              onPressed: themeVm.toggleTheme,
-            ),
-            IconButton(
-              icon: const Icon(Icons.cleaning_services_outlined),
-              tooltip: 'Clear L1 RAM Cache',
-              onPressed: postVm.clearMemoryCache,
-            ),
-            IconButton(
-              icon: const Icon(Icons.refresh),
-              tooltip: 'Force Cloud Refresh',
-              onPressed: () => postVm.fetchPosts(forceRefresh: true),
-            ),
-          ],
-        ),
-        floatingActionButton: FloatingActionButton.extended(
-          onPressed: () => CreatePostDialog.show(
-            context,
-            onSubmit: postVm.createPost,
+        title: const Text('Organization Boilerplate'),
+        actions: [
+          IconButton(
+            icon: Icon(themeVm.isDarkMode ? Icons.light_mode : Icons.dark_mode),
+            tooltip: 'Toggle Light/Dark Theme',
+            onPressed: themeVm.toggleTheme,
           ),
-          icon: const Icon(Icons.add),
-          label: const Text('New Post'),
+          IconButton(
+            icon: const Icon(Icons.cleaning_services_outlined),
+            tooltip: 'Clear L1 RAM Cache',
+            onPressed: postVm.clearMemoryCache,
+          ),
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            tooltip: 'Force Cloud Refresh',
+            onPressed: () => postVm.fetchPosts(forceRefresh: true),
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => CreatePostDialog.show(
+          context,
+          onSubmit: postVm.createPost,
         ),
-        body: Column(
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
-              color: postVm.isOnline
-                  ? (themeVm.isDarkMode ? Colors.green.shade900 : Colors.green.shade50)
-                  : (themeVm.isDarkMode ? Colors.deepOrange.shade900 : Colors.orange.shade50),
-              child: Row(
-                children: [
-                  Icon(
-                    postVm.isOnline ? Icons.cloud_done : Icons.cloud_off,
-                    color: postVm.isOnline ? AppColors.success : AppColors.error,
-                    size: 20,
-                  ),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          postVm.isOnline ? 'Online Mode (Cloud L3 Active)' : 'Offline Mode (Local L2 Disk Fallback)',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                            color: postVm.isOnline ? AppColors.success : AppColors.error,
-                          ),
+        icon: const Icon(Icons.add),
+        label: const Text('New Post'),
+      ),
+      body: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
+            color: postVm.isOnline
+                ? (themeVm.isDarkMode ? Colors.green.shade900 : Colors.green.shade50)
+                : (themeVm.isDarkMode ? Colors.deepOrange.shade900 : Colors.orange.shade50),
+            child: Row(
+              children: [
+                Icon(
+                  postVm.isOnline ? Icons.cloud_done : Icons.cloud_off,
+                  color: postVm.isOnline ? AppColors.success : AppColors.error,
+                  size: 20,
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        postVm.isOnline ? 'Online Mode (Cloud L3 Active)' : 'Offline Mode (Local L2 Disk Fallback)',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: postVm.isOnline ? AppColors.success : AppColors.error,
                         ),
-                        Text(
-                          postVm.isOnline
-                              ? 'Multi-tier cache active: L1 RAM ➔ L2 Disk ➔ L3 Cloud'
-                              : 'Repository automatically serves requests from local persistence',
-                          style: const TextStyle(fontSize: 11, color: AppColors.gray500),
-                        ),
-                      ],
-                    ),
+                      ),
+                      Text(
+                        postVm.isOnline
+                            ? 'Multi-tier cache active: L1 RAM ➔ L2 Disk ➔ L3 Cloud'
+                            : 'Repository automatically serves requests from local persistence',
+                        style: const TextStyle(fontSize: 11, color: AppColors.gray500),
+                      ),
+                    ],
                   ),
-                  Switch.adaptive(
-                    value: postVm.isOnline,
-                    activeColor: AppColors.success,
-                    onChanged: (val) => postVm.setOnlineMode(val),
-                  ),
-                ],
-              ),
+                ),
+                Switch.adaptive(
+                  value: postVm.isOnline,
+                  activeColor: AppColors.success,
+                  onChanged: (val) => postVm.setOnlineMode(val),
+                ),
+              ],
             ),
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: AppTextField(
-                controller: _searchController,
-                hintText: 'Search posts by title, body, or author...',
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: _searchController.text.isNotEmpty
-                    ? IconButton(
-                        icon: const Icon(Icons.clear, size: 18),
-                        onPressed: () {
-                          _searchController.clear();
-                          postVm.setSearchQuery('');
-                        },
-                      )
-                    : null,
-                onChanged: postVm.setSearchQuery,
-              ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: AppTextField(
+              controller: _searchController,
+              hintText: 'Search posts by title, body, or author...',
+              prefixIcon: const Icon(Icons.search),
+              suffixIcon: _searchController.text.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(Icons.clear, size: 18),
+                      onPressed: () {
+                        _searchController.clear();
+                        postVm.setSearchQuery('');
+                      },
+                    )
+                  : null,
+              onChanged: postVm.setSearchQuery,
             ),
-            Expanded(
-              child: _buildBody(postVm),
-            ),
-          ],
-        ),
-      );
+          ),
+          Expanded(
+            child: _buildBody(postVm),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildBody(PostViewModel vm) {
@@ -240,7 +239,6 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
           crossAxisCount: 3,
           crossAxisSpacing: AppSpacing.xl,
           mainAxisSpacing: AppSpacing.xl,
-          childAspectRatio: 1.35,
         ),
         itemCount: posts.length,
         itemBuilder: (context, index) {
