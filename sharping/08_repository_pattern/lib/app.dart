@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'core/design_system/theme/app_theme.dart';
-import 'core/flavors/flavor_banner.dart';
-import 'core/flavors/flavor_config.dart';
-import 'core/observability/observability_service.dart';
-import 'datasources/post_local_datasource.dart';
-import 'datasources/post_memory_cache.dart';
-import 'datasources/post_remote_datasource.dart';
-import 'presentation/view_models/post_view_model.dart';
-import 'presentation/view_models/theme_view_model.dart';
-import 'presentation/views/post_feed_screen.dart';
-import 'repositories/post_repository.dart';
-import 'repositories/post_repository_impl.dart';
+import 'package:repository_pattern/core/design_system/theme/app_theme.dart';
+import 'package:repository_pattern/core/flavors/flavor_banner.dart';
+import 'package:repository_pattern/core/flavors/flavor_config.dart';
+import 'package:repository_pattern/core/observability/observability_service.dart';
+import 'package:repository_pattern/datasources/post_local_datasource.dart';
+import 'package:repository_pattern/datasources/post_memory_cache.dart';
+import 'package:repository_pattern/datasources/post_remote_datasource.dart';
+import 'package:repository_pattern/presentation/view_models/post_view_model.dart';
+import 'package:repository_pattern/presentation/view_models/theme_view_model.dart';
+import 'package:repository_pattern/presentation/views/post_feed_screen.dart';
+import 'package:repository_pattern/repositories/post_repository.dart';
+import 'package:repository_pattern/repositories/post_repository_impl.dart';
 
 /// Root enterprise application widget wired with Provider & Design System
 class RepositoryApp extends StatelessWidget {

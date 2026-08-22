@@ -9,8 +9,13 @@ import 'package:repository_pattern/repositories/post_repository_impl.dart';
 class MockRemoteDataSource extends Mock implements PostRemoteDataSource {}
 class MockLocalDataSource extends Mock implements PostLocalDataSource {}
 class MockMemoryCache extends Mock implements PostMemoryCache {}
+class FakePostModel extends Fake implements PostModel {}
 
 void main() {
+  setUpAll(() {
+    registerFallbackValue(FakePostModel());
+  });
+
   late PostRepositoryImpl repository;
   late MockRemoteDataSource mockRemoteDataSource;
   late MockLocalDataSource mockLocalDataSource;

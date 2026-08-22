@@ -24,19 +24,19 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
+          debugShowCheckedModeBanner: false,
           home: FlavorBanner(
             child: Text('App Content'),
           ),
         ),
       );
 
-      expect(find.byType(Banner), findsOneWidget);
-      expect(find.text('DEV'), findsOneWidget);
-      expect(find.text('App Content'), findsOneWidget);
-
       final bannerFinder = find.byType(Banner);
+      expect(bannerFinder, findsOneWidget);
       final bannerWidget = tester.widget<Banner>(bannerFinder);
+      expect(bannerWidget.message, 'DEV');
       expect(bannerWidget.color, const Color(0xFFE53935));
+      expect(find.text('App Content'), findsOneWidget);
     });
 
     testWidgets('renders UAT banner when configured for uat', (tester) async {
@@ -47,16 +47,17 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
+          debugShowCheckedModeBanner: false,
           home: FlavorBanner(
             child: Text('App Content'),
           ),
         ),
       );
 
-      expect(find.byType(Banner), findsOneWidget);
-      expect(find.text('UAT'), findsOneWidget);
-
-      final bannerWidget = tester.widget<Banner>(find.byType(Banner));
+      final bannerFinder = find.byType(Banner);
+      expect(bannerFinder, findsOneWidget);
+      final bannerWidget = tester.widget<Banner>(bannerFinder);
+      expect(bannerWidget.message, 'UAT');
       expect(bannerWidget.color, const Color(0xFFFB8C00));
     });
 
@@ -68,6 +69,7 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
+          debugShowCheckedModeBanner: false,
           home: FlavorBanner(
             child: Text('App Content'),
           ),
@@ -81,6 +83,7 @@ void main() {
     testWidgets('does not render banner when uninitialized', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
+          debugShowCheckedModeBanner: false,
           home: FlavorBanner(
             child: Text('App Content'),
           ),
@@ -94,6 +97,7 @@ void main() {
     testWidgets('overrideShow and overrideFlavor work as expected', (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
+          debugShowCheckedModeBanner: false,
           home: FlavorBanner(
             overrideShow: true,
             overrideFlavor: AppFlavor.uat,
@@ -102,8 +106,10 @@ void main() {
         ),
       );
 
-      expect(find.byType(Banner), findsOneWidget);
-      expect(find.text('UAT'), findsOneWidget);
+      final bannerFinder = find.byType(Banner);
+      expect(bannerFinder, findsOneWidget);
+      final bannerWidget = tester.widget<Banner>(bannerFinder);
+      expect(bannerWidget.message, 'UAT');
       expect(find.text('Override Content'), findsOneWidget);
     });
 
@@ -115,6 +121,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          debugShowCheckedModeBanner: false,
           builder: FlavorBanner.builder(),
           home: const Scaffold(
             body: Text('Home Screen'),
@@ -122,8 +129,10 @@ void main() {
         ),
       );
 
-      expect(find.byType(Banner), findsOneWidget);
-      expect(find.text('DEV'), findsOneWidget);
+      final bannerFinder = find.byType(Banner);
+      expect(bannerFinder, findsOneWidget);
+      final bannerWidget = tester.widget<Banner>(bannerFinder);
+      expect(bannerWidget.message, 'DEV');
       expect(find.text('Home Screen'), findsOneWidget);
     });
   });

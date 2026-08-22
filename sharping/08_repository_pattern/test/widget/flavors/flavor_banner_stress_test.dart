@@ -38,6 +38,7 @@ void main() {
 
         await tester.pumpWidget(
           MaterialApp(
+            debugShowCheckedModeBanner: false,
             builder: FlavorBanner.builder(),
             home: Scaffold(
               body: Center(
@@ -48,8 +49,10 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        expect(find.byType(Banner), findsOneWidget);
-        expect(find.text('DEV'), findsOneWidget);
+        final bannerFinder = find.byType(Banner);
+        expect(bannerFinder, findsOneWidget);
+        final bannerWidget = tester.widget<Banner>(bannerFinder);
+        expect(bannerWidget.message, 'DEV');
         expect(tester.takeException(), isNull);
       });
     }
@@ -71,8 +74,9 @@ void main() {
           ),
         ),
       );
-      expect(find.byType(Banner), findsOneWidget);
-      expect(find.text('DEV'), findsOneWidget);
+      final bannerFinder = find.byType(Banner);
+      expect(bannerFinder, findsOneWidget);
+      expect(tester.widget<Banner>(bannerFinder).message, 'DEV');
 
       // Test RTL
       await tester.pumpWidget(
@@ -84,7 +88,7 @@ void main() {
         ),
       );
       expect(find.byType(Banner), findsOneWidget);
-      expect(find.text('DEV'), findsOneWidget);
+      expect(tester.widget<Banner>(find.byType(Banner)).message, 'DEV');
       expect(tester.takeException(), isNull);
     });
 
@@ -99,6 +103,7 @@ void main() {
 
         await tester.pumpWidget(
           MaterialApp(
+            debugShowCheckedModeBanner: false,
             builder: FlavorBanner.builder(),
             home: const Scaffold(
               body: Text('Location Test'),
@@ -127,8 +132,9 @@ void main() {
         ),
       );
 
-      expect(find.byType(Banner), findsOneWidget);
-      expect(find.text('DEV'), findsOneWidget);
+      final bannerFinder = find.byType(Banner);
+      expect(bannerFinder, findsOneWidget);
+      expect(tester.widget<Banner>(bannerFinder).message, 'DEV');
       expect(tester.takeException(), isNull);
     });
 
@@ -139,13 +145,15 @@ void main() {
         env: const EnvDev(),
       );
 
-      final builderFunc = FlavorBanner.builder();
-      final element = builderFunc(
-        tester.element(find.byType(Container).firstOrNull ?? find.byWidgetPredicate((_) => true).first),
-        null,
+      await tester.pumpWidget(
+        MaterialApp(
+          debugShowCheckedModeBanner: false,
+          builder: FlavorBanner.builder(),
+          home: const SizedBox.shrink(),
+        ),
       );
 
-      expect(element, isA<FlavorBanner>());
+      expect(find.byType(FlavorBanner), findsOneWidget);
     });
 
     // 6. Test all bootstrapping entrypoints configuration equivalence
