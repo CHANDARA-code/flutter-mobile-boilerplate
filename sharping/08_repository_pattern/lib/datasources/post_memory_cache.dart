@@ -1,0 +1,31 @@
+import '../models/post_model.dart';
+
+/// L1 Cache: Fast in-memory storage (RAM) with TTL expiration
+class PostMemoryCache {
+  List<PostModel>? _cachedPosts;
+  DateTime? _lastCachedTime;
+  final Duration ttl;
+
+  PostMemoryCache({this.ttl = const Duration(seconds: 30)});
+
+  bool get isValid {
+    if (_cachedPosts == null || _lastCachedTime == null) return false;
+    return DateTime.now().difference(_lastCachedTime!) < ttl;
+  }
+
+  List<PostModel>? get() {
+    if (!isValid) return null;
+    return _cachedPosts?.map((e) => e.copyWith(dataSourceOrigin: '⚡ RAM Cache (L1)')).toList();
+  }
+
+  void put(List<PostModel> posts) {
+    _cachedPosts = List.from(posts);
+    _lastCachedTime = DateTime.now();
+  }
+
+  void invalidate() {
+    _cachedPosts = null;
+    _lastCachedTime = null;
+  }
+}
+

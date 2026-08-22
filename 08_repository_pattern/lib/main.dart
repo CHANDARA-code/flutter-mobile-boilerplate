@@ -1,41 +1,18 @@
-import 'package:flutter/material.dart';
-import 'datasources/post_local_datasource.dart';
-import 'datasources/post_memory_cache.dart';
-import 'datasources/post_remote_datasource.dart';
-import 'repositories/post_repository_impl.dart';
-import 'views/repository_demo_screen.dart';
+import 'app.dart';
+import 'bootstrap.dart';
+import 'core/env/app_env.dart';
+import 'core/flavors/flavor_config.dart';
 
-void main() {
-  // Wire up multi-tier repository dependencies
-  final memoryCache = PostMemoryCache(ttl: const Duration(seconds: 20));
-  final localDiskDb = PostLocalDataSource();
-  final remoteCloudApi = PostRemoteDataSource();
+/// Universal entrypoint.
+/// Resolves compile-time `--dart-define=FLAVOR=prod/uat/dev` or safely falls back to `dev`.
+void main() async {
+  const flavorArg = String.fromEnvironment('FLAVOR', defaultValue: 'dev');
+  final flavor = AppFlavor.fromString(flavorArg);
+  final env = AppEnv.forFlavor(flavor);
 
-  final repository = PostRepositoryImpl(
-    remoteDataSource: remoteCloudApi,
-    localDataSource: localDiskDb,
-    memoryCache: memoryCache,
+  await bootstrap(
+    () => const RepositoryApp(),
+    flavor: flavor,
+    env: env,
   );
-
-  runApp(RepositoryApp(repository: repository));
 }
-
-class RepositoryApp extends StatelessWidget {
-  final PostRepositoryImpl repository;
-
-  const RepositoryApp({super.key, required this.repository});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Repository Pattern',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-        useMaterial3: true,
-      ),
-      home: RepositoryDemoScreen(repository: repository),
-    );
-  }
-}
-
