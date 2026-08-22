@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_haptics.dart';
 import 'app_navigation_bar.dart';
 
 class AppNavigationRail extends StatelessWidget {
@@ -26,7 +27,10 @@ class AppNavigationRail extends StatelessWidget {
 
     return NavigationRail(
       selectedIndex: selectedIndex,
-      onDestinationSelected: onDestinationSelected,
+      onDestinationSelected: (idx) {
+        AppHaptics.selection();
+        onDestinationSelected(idx);
+      },
       extended: extended,
       leading: leading,
       trailing: trailing,

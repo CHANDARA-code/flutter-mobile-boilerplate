@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
@@ -67,7 +68,10 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
             ),
             tooltip: _obscure ? 'Show password' : 'Hide password',
             onPressed: widget.enabled
-                ? () => setState(() => _obscure = !_obscure)
+                ? () {
+                    AppHaptics.light();
+                    setState(() => _obscure = !_obscure);
+                  }
                 : null,
           ),
           border: OutlineInputBorder(

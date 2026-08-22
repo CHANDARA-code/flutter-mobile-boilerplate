@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
@@ -46,7 +47,12 @@ class AppDropdownSelect<T> extends StatelessWidget {
       enabled: enabled,
       child: DropdownButtonFormField<T>(
         initialValue: value,
-        onChanged: enabled ? onChanged : null,
+        onChanged: enabled
+            ? (v) {
+                AppHaptics.selection();
+                onChanged?.call(v);
+              }
+            : null,
         style: AppTypography.bodyMedium.copyWith(color: appTheme.text),
         decoration: InputDecoration(
           labelText: label,

@@ -5,6 +5,7 @@ import '../../../../core/design_system/tokens/app_colors.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../data/component_snippets.dart';
 import '../widgets/component_preview_card.dart';
 
 /// Layer 1 Showcase: Foundations & Layout primitives (8 components).
@@ -53,6 +54,7 @@ class _FoundationsSectionState extends State<FoundationsSection> {
           title: 'AppResponsiveLayout',
           badgeText: 'Adaptive',
           description: 'Renders distinct layouts across Mobile (<768px), Tablet (768–1200px), and Desktop (>=1200px) breakpoints.',
+          codeSnippet: ComponentSnippets.appResponsiveLayout,
           child: Container(
             padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
@@ -73,6 +75,7 @@ class _FoundationsSectionState extends State<FoundationsSection> {
           title: 'AppGrid',
           badgeText: 'Grid Layout',
           description: 'Responsive multi-column grid with configurable column counts, spacing, and child aspect ratio.',
+          codeSnippet: ComponentSnippets.appGrid,
           actions: Wrap(
             spacing: AppSpacing.xs,
             children: [1, 2, 3, 4].map((col) {
@@ -113,20 +116,21 @@ class _FoundationsSectionState extends State<FoundationsSection> {
         ),
 
         // 3. AppSpacer
-        ComponentPreviewCard(
+        const ComponentPreviewCard(
           title: 'AppSpacer',
           badgeText: 'Spacing Tokens',
           description: 'Token-bound vertical and horizontal spacing primitives wrapped with ExcludeSemantics.',
+          codeSnippet: ComponentSnippets.appSpacer,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _buildSpacingRow('xxs (2px)', const AppSpacer.xxs()),
-              _buildSpacingRow('xs (4px)', const AppSpacer.xs()),
-              _buildSpacingRow('sm (8px)', const AppSpacer.sm()),
-              _buildSpacingRow('md (12px)', const AppSpacer.md()),
-              _buildSpacingRow('lg (16px)', const AppSpacer.lg()),
-              _buildSpacingRow('xl (24px)', const AppSpacer.xl()),
-              _buildSpacingRow('xxl (32px)', const AppSpacer.xxl()),
+              _SpacingRow(label: 'xxs (2px)', spacer: AppSpacer.xxs()),
+              _SpacingRow(label: 'xs (4px)', spacer: AppSpacer.xs()),
+              _SpacingRow(label: 'sm (8px)', spacer: AppSpacer.sm()),
+              _SpacingRow(label: 'md (12px)', spacer: AppSpacer.md()),
+              _SpacingRow(label: 'lg (16px)', spacer: AppSpacer.lg()),
+              _SpacingRow(label: 'xl (24px)', spacer: AppSpacer.xl()),
+              _SpacingRow(label: 'xxl (32px)', spacer: AppSpacer.xxl()),
             ],
           ),
         ),
@@ -136,6 +140,7 @@ class _FoundationsSectionState extends State<FoundationsSection> {
           title: 'AppDivider',
           badgeText: 'Rule & Separator',
           description: 'Horizontal and vertical dividers with optional centered semantic text labels.',
+          codeSnippet: ComponentSnippets.appDivider,
           child: Column(
             children: [
               const Text('Standard Horizontal Divider:'),
@@ -168,6 +173,7 @@ class _FoundationsSectionState extends State<FoundationsSection> {
           title: 'AppSafeAreaWrapper',
           badgeText: 'Notch Safe',
           description: 'Selective edge system intrusion avoidance with background color fill support.',
+          codeSnippet: ComponentSnippets.appSafeAreaWrapper,
           child: Container(
             height: 100,
             decoration: BoxDecoration(
@@ -195,6 +201,7 @@ class _FoundationsSectionState extends State<FoundationsSection> {
           title: 'AppAspectRatioContainer',
           badgeText: 'Clamped Ratio',
           description: 'Constrains child widget to strict aspect ratios with min/max clamping and border clipping.',
+          codeSnippet: ComponentSnippets.appAspectRatioContainer,
           actions: Wrap(
             spacing: AppSpacing.xs,
             children: [
@@ -230,6 +237,7 @@ class _FoundationsSectionState extends State<FoundationsSection> {
           title: 'AppStackBox',
           badgeText: 'Glass & Overlay',
           description: 'Stack container supporting frosted glass aesthetics, tinted scrims, and backdrop blur filters.',
+          codeSnippet: ComponentSnippets.appStackBox,
           child: SizedBox(
             height: 120,
             child: AppStackBox(
@@ -270,6 +278,7 @@ class _FoundationsSectionState extends State<FoundationsSection> {
           title: 'AppSection',
           badgeText: 'Semantic Block',
           description: 'Semantic content section block with header title, subtitle, trailing action, and card variant.',
+          codeSnippet: ComponentSnippets.appSection,
           child: AppSection.card(
             title: 'Repository Configuration',
             subtitle: 'Manage local caching and multi-tier network synchronization policies.',
@@ -307,7 +316,25 @@ class _FoundationsSectionState extends State<FoundationsSection> {
     );
   }
 
-  Widget _buildSpacingRow(String label, Widget spacer) {
+  Widget _ratioButton(String label, double ratio) {
+    return Padding(
+      padding: const EdgeInsets.only(left: AppSpacing.xs),
+      child: ChoiceChip(
+        label: Text(label),
+        selected: _aspectRatio == ratio,
+        onSelected: (_) => setState(() => _aspectRatio = ratio),
+      ),
+    );
+  }
+}
+
+class _SpacingRow extends StatelessWidget {
+  const _SpacingRow({required this.label, required this.spacer});
+  final String label;
+  final Widget spacer;
+
+  @override
+  Widget build(BuildContext context) {
     final theme = context.appTheme;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxs),
@@ -333,17 +360,6 @@ class _FoundationsSectionState extends State<FoundationsSection> {
             child: spacer,
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _ratioButton(String label, double ratio) {
-    return Padding(
-      padding: const EdgeInsets.only(left: AppSpacing.xs),
-      child: ChoiceChip(
-        label: Text(label),
-        selected: _aspectRatio == ratio,
-        onSelected: (_) => setState(() => _aspectRatio = ratio),
       ),
     );
   }

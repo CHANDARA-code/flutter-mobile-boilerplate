@@ -5,6 +5,7 @@ import '../../../../core/design_system/tokens/app_colors.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../data/component_snippets.dart';
 import '../widgets/component_preview_card.dart';
 
 /// Layer 5 Showcase: Feedback & Status indicators (8 components).
@@ -55,6 +56,7 @@ class _FeedbackSectionState extends State<FeedbackSection> {
           title: 'AppToastSnackbar',
           badgeText: 'Floating Toasts',
           description: 'Triggerable toast notifications supporting success, error, warning, and info types with action callbacks.',
+          codeSnippet: ComponentSnippets.appToastSnackbar,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -134,6 +136,7 @@ class _FeedbackSectionState extends State<FeedbackSection> {
           title: 'AppProgressBar',
           badgeText: 'Progress Bar',
           description: 'Linear progress bar supporting determinate values with percentage label, or animated indeterminate loading.',
+          codeSnippet: ComponentSnippets.appProgressBar,
           actions: ChoiceChip(
             label: const Text('Indeterminate'),
             selected: _indeterminate,
@@ -164,6 +167,7 @@ class _FeedbackSectionState extends State<FeedbackSection> {
           title: 'AppSpinner',
           badgeText: 'Loading Spinners',
           description: 'Circular animated activity indicators across small (16px), medium (32px), and large (48px) dimensions.',
+          codeSnippet: ComponentSnippets.appSpinner,
           child: Wrap(
             spacing: AppSpacing.xl,
             runSpacing: AppSpacing.md,
@@ -202,6 +206,7 @@ class _FeedbackSectionState extends State<FeedbackSection> {
           title: 'AppAlertBanner',
           badgeText: 'Alert Banners',
           description: 'Alert container cards with colored accent border stripes, type icons, description text, and dismiss actions.',
+          codeSnippet: ComponentSnippets.appAlertBanner,
           actions: _alertDismissed
               ? TextButton(
                   onPressed: () => setState(() => _alertDismissed = false),
@@ -238,6 +243,7 @@ class _FeedbackSectionState extends State<FeedbackSection> {
           title: 'AppSkeletonLoader',
           badgeText: 'Shimmer Skeletons',
           description: 'Smooth shimmer skeleton loaders for cards, multiline text blocks, and user avatar placeholders.',
+          codeSnippet: ComponentSnippets.appSkeletonLoader,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -260,6 +266,7 @@ class _FeedbackSectionState extends State<FeedbackSection> {
           title: 'AppPulseIndicator',
           badgeText: 'Radar Dot',
           description: 'Live radar pulsing dot with animated scaling and opacity fade ring effects.',
+          codeSnippet: ComponentSnippets.appPulseIndicator,
           child: Wrap(
             spacing: AppSpacing.xxl,
             runSpacing: AppSpacing.md,
@@ -290,6 +297,7 @@ class _FeedbackSectionState extends State<FeedbackSection> {
           title: 'AppEmptyStateView',
           badgeText: 'Empty State',
           description: 'Centered empty view with illustration icon, title, description, and primary CTA action button.',
+          codeSnippet: ComponentSnippets.appEmptyStateView,
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: theme.inputBackground,
@@ -314,6 +322,7 @@ class _FeedbackSectionState extends State<FeedbackSection> {
           title: 'AppErrorStateView',
           badgeText: 'Error View',
           description: 'Error feedback layout with icon, descriptive message, debug snippet box, and retry button.',
+          codeSnippet: ComponentSnippets.appErrorStateView,
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: theme.inputBackground,

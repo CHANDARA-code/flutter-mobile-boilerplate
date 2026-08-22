@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../tokens/app_colors.dart';
+import '../../tokens/app_curves.dart';
 import '../../tokens/app_radius.dart';
 
 class AppSkeletonLoader extends StatefulWidget {
@@ -34,7 +35,7 @@ class _AppSkeletonLoaderState extends State<AppSkeletonLoader>
     )..repeat();
 
     _animation = Tween<double>(begin: -2, end: 2).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
+      CurvedAnimation(parent: _controller, curve: AppCurves.standard),
     );
   }
 

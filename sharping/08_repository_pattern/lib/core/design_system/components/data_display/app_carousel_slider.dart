@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
 import '../../tokens/app_colors.dart';
+import '../../tokens/app_curves.dart';
+import '../../tokens/app_durations.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 
 class AppCarouselSlider extends StatefulWidget {
@@ -49,8 +52,8 @@ class _AppCarouselSliderState extends State<AppCarouselSlider> {
       final next = (_currentPage + 1) % widget.items.length;
       _controller.animateToPage(
         next,
-        duration: const Duration(milliseconds: 400),
-        curve: Curves.easeInOut,
+        duration: AppDurations.slow,
+        curve: AppCurves.standard,
       );
       _startAutoPlay();
     });
@@ -91,9 +94,10 @@ class _AppCarouselSliderState extends State<AppCarouselSlider> {
                     child: GestureDetector(
                       onTap: () {
                         if (_currentPage > 0) {
+                          AppHaptics.light();
                           _controller.previousPage(
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.easeInOut,
+                            duration: AppDurations.normal,
+                            curve: AppCurves.standard,
                           );
                         }
                       },
@@ -117,9 +121,10 @@ class _AppCarouselSliderState extends State<AppCarouselSlider> {
                     child: GestureDetector(
                       onTap: () {
                         if (_currentPage < widget.items.length - 1) {
+                          AppHaptics.light();
                           _controller.nextPage(
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.easeInOut,
+                            duration: AppDurations.normal,
+                            curve: AppCurves.standard,
                           );
                         }
                       },
@@ -146,13 +151,17 @@ class _AppCarouselSliderState extends State<AppCarouselSlider> {
             children: List.generate(widget.items.length, (i) {
               final isSelected = i == _currentPage;
               return GestureDetector(
-                onTap: () => _controller.animateToPage(
-                  i,
-                  duration: const Duration(milliseconds: 300),
-                  curve: Curves.easeInOut,
-                ),
+                onTap: () {
+                  AppHaptics.selection();
+                  _controller.animateToPage(
+                    i,
+                    duration: AppDurations.normal,
+                    curve: AppCurves.standard,
+                  );
+                },
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
+                  duration: AppDurations.fast,
+                  curve: AppCurves.standard,
                   width: isSelected ? 20 : 8,
                   height: 8,
                   margin: const EdgeInsets.symmetric(horizontal: 3),

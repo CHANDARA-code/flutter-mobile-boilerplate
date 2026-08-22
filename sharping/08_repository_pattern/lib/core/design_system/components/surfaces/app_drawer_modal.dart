@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_curves.dart';
+import '../../tokens/app_durations.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
 
@@ -41,7 +44,7 @@ class AppDrawerModal extends StatelessWidget {
       barrierDismissible: true,
       barrierLabel: 'Dismiss drawer',
       barrierColor: Colors.black54,
-      transitionDuration: const Duration(milliseconds: 250),
+      transitionDuration: AppDurations.normal,
       pageBuilder: (ctx, _, __) => AppDrawerModal(
         title: title,
         width: width,
@@ -58,7 +61,7 @@ class AppDrawerModal extends StatelessWidget {
           position: Tween<Offset>(
             begin: Offset(dx, 0),
             end: Offset.zero,
-          ).animate(CurvedAnimation(parent: anim, curve: Curves.easeOut)),
+          ).animate(CurvedAnimation(parent: anim, curve: AppCurves.decelerate)),
           child: child,
         );
       },
@@ -104,7 +107,10 @@ class AppDrawerModal extends StatelessWidget {
                         IconButton(
                           icon: const Icon(Icons.close),
                           color: appTheme.subtleText,
-                          onPressed: () => Navigator.of(context).pop(),
+                          onPressed: () {
+                            AppHaptics.light();
+                            Navigator.of(context).pop();
+                          },
                           tooltip: 'Close',
                         ),
                     ],

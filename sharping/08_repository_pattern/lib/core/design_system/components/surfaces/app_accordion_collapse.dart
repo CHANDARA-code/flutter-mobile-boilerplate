@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_curves.dart';
+import '../../tokens/app_durations.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
@@ -41,10 +44,10 @@ class _AppAccordionCollapseState extends State<AppAccordionCollapse>
     _expanded = widget.initiallyExpanded;
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 250),
+      duration: AppDurations.normal,
       value: _expanded ? 1.0 : 0.0,
     );
-    _heightFactor = _controller.drive(CurveTween(curve: Curves.easeInOut));
+    _heightFactor = _controller.drive(CurveTween(curve: AppCurves.emphasized));
   }
 
   @override
@@ -54,6 +57,7 @@ class _AppAccordionCollapseState extends State<AppAccordionCollapse>
   }
 
   void _toggle() {
+    AppHaptics.selection();
     setState(() => _expanded = !_expanded);
     if (_expanded) {
       _controller.forward();
@@ -117,7 +121,8 @@ class _AppAccordionCollapseState extends State<AppAccordionCollapse>
                     widget.trailing ??
                         AnimatedRotation(
                           turns: _expanded ? 0.5 : 0.0,
-                          duration: const Duration(milliseconds: 250),
+                          duration: AppDurations.normal,
+                          curve: AppCurves.emphasized,
                           child: Icon(
                             Icons.keyboard_arrow_down,
                             color: appTheme.subtleText,

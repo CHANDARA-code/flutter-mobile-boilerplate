@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
 
@@ -30,7 +31,12 @@ class AppCheckbox extends StatelessWidget {
       enabled: enabled,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: enabled ? () => onChanged?.call(!value) : null,
+        onTap: enabled
+            ? () {
+                AppHaptics.selection();
+                onChanged?.call(!value);
+              }
+            : null,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -39,7 +45,12 @@ class AppCheckbox extends StatelessWidget {
               height: 24,
               child: Checkbox(
                 value: value,
-                onChanged: enabled ? onChanged : null,
+                onChanged: enabled
+                    ? (v) {
+                        AppHaptics.selection();
+                        onChanged?.call(v);
+                      }
+                    : null,
                 activeColor: appTheme.primary,
               ),
             ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_haptics.dart';
 
 class AppTab {
   const AppTab({required this.label, this.icon});
@@ -28,7 +29,10 @@ class AppTabs extends StatelessWidget {
 
     return TabBar(
       controller: controller,
-      onTap: onTap,
+      onTap: (idx) {
+        AppHaptics.selection();
+        onTap?.call(idx);
+      },
       isScrollable: isScrollable,
       indicatorColor: appTheme.primary,
       labelColor: appTheme.primary,

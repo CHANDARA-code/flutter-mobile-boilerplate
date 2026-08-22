@@ -1,49 +1,70 @@
 import 'package:flutter/services.dart';
 
-/// Centralized haptic feedback tokens for the design system.
-///
-/// All interactive components should trigger haptics via this class
-/// to ensure a consistent, platform-native tactile feel across the app.
-///
-/// Usage:
-/// ```dart
-/// AppHaptics.selection(); // on tab/segment/chip switch
-/// AppHaptics.light();     // on button press
-/// AppHaptics.success();   // on form submit success
-/// AppHaptics.error();     // on validation failure
-/// ```
 abstract class AppHaptics {
-  /// Light selection click — tabs, segmented controls, chips, radio buttons.
-  static Future<void> selection() =>
-      HapticFeedback.selectionClick();
+  /// Global master switch to toggle haptic feedback across the application.
+  static bool enabled = true;
 
-  /// Light impact — standard button presses, icon buttons, toggles.
-  static Future<void> light() =>
-      HapticFeedback.lightImpact();
+  /// Selection click for discrete controls (switches, checkboxes, radios, tabs, segments).
+  static Future<void> selection() async {
+    if (!enabled) return;
+    try {
+      await HapticFeedback.selectionClick();
+    } catch (_) {}
+  }
 
-  /// Medium impact — FAB press, primary CTA, pull-to-refresh release.
-  static Future<void> medium() =>
-      HapticFeedback.mediumImpact();
+  /// Light impact for standard button presses, sliders, dismiss actions, icons.
+  static Future<void> light() async {
+    if (!enabled) return;
+    try {
+      await HapticFeedback.lightImpact();
+    } catch (_) {}
+  }
 
-  /// Heavy impact — destructive action confirmation, hard error.
-  static Future<void> heavy() =>
-      HapticFeedback.heavyImpact();
+  /// Medium impact for confirmations, destructive modal triggers, important actions.
+  static Future<void> medium() async {
+    if (!enabled) return;
+    try {
+      await HapticFeedback.mediumImpact();
+    } catch (_) {}
+  }
 
-  /// Success feedback — form submit success, post created, cache cleared.
-  /// Maps to light impact (platform haptics don't have a dedicated "success").
-  static Future<void> success() =>
-      HapticFeedback.lightImpact();
+  /// Heavy impact for error states, critical warnings, swipe-to-delete.
+  static Future<void> heavy() async {
+    if (!enabled) return;
+    try {
+      await HapticFeedback.heavyImpact();
+    } catch (_) {}
+  }
 
-  /// Error feedback — form validation failure, network error.
-  /// Maps to heavy impact for a noticeable error signal.
-  static Future<void> error() =>
-      HapticFeedback.heavyImpact();
+  /// Composite feedback for success confirmations.
+  static Future<void> success() async {
+    if (!enabled) return;
+    try {
+      await HapticFeedback.mediumImpact();
+    } catch (_) {}
+  }
 
-  /// Warning feedback — cautionary action, info alert dismissal.
-  static Future<void> warning() =>
-      HapticFeedback.mediumImpact();
+  /// Composite feedback for warning alerts.
+  static Future<void> warning() async {
+    if (!enabled) return;
+    try {
+      await HapticFeedback.mediumImpact();
+    } catch (_) {}
+  }
 
-  /// Vibrate — long press, context menu open.
-  static Future<void> longPress() =>
-      HapticFeedback.vibrate();
+  /// Composite feedback for error alerts.
+  static Future<void> error() async {
+    if (!enabled) return;
+    try {
+      await HapticFeedback.heavyImpact();
+    } catch (_) {}
+  }
+
+  /// Generic device vibration pattern.
+  static Future<void> vibrate() async {
+    if (!enabled) return;
+    try {
+      await HapticFeedback.vibrate();
+    } catch (_) {}
+  }
 }

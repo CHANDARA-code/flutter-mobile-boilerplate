@@ -3,6 +3,7 @@ import '../../../core/design_system/components/app_badge.dart';
 import '../../../core/design_system/components/app_card.dart';
 import '../../../core/design_system/tokens/app_colors.dart';
 import '../../../core/design_system/tokens/app_spacing.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../models/post_model.dart';
 
 class PostCardWidget extends StatelessWidget {
@@ -28,6 +29,7 @@ class PostCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,6 +64,7 @@ class PostCardWidget extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 icon: Icon(Icons.delete_outline, color: Colors.grey.shade400, size: 20),
+                tooltip: l10n?.delete ?? 'Delete',
                 onPressed: onDelete,
               ),
             ],

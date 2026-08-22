@@ -6,6 +6,7 @@ import '../../../../core/design_system/tokens/app_colors.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../data/component_snippets.dart';
 import '../widgets/component_preview_card.dart';
 
 class _SamplePostRow {
@@ -105,6 +106,7 @@ class _DataDisplaySectionState extends State<DataDisplaySection> {
           title: 'AppStatTile',
           badgeText: 'KPI Metrics',
           description: 'Key performance metric cards with value, trend indicators (up, down, neutral), subtitle, and badge icons.',
+          codeSnippet: ComponentSnippets.appStatTile,
           child: Wrap(
             spacing: AppSpacing.md,
             runSpacing: AppSpacing.md,
@@ -157,6 +159,7 @@ class _DataDisplaySectionState extends State<DataDisplaySection> {
           title: 'AppDataTable',
           badgeText: 'Sortable Table',
           description: 'Data table supporting sortable column headers, custom cell builders, alternating row striping, and row tap handlers.',
+          codeSnippet: ComponentSnippets.appDataTable,
           child: AppDataTable<_SamplePostRow>(
             sortColumnIndex: _sortColIndex,
             sortAscending: _sortAscending,
@@ -216,6 +219,7 @@ class _DataDisplaySectionState extends State<DataDisplaySection> {
           title: 'AppCarouselSlider',
           badgeText: 'Interactive Slider',
           description: 'Swipeable card carousel with left/right overlay buttons and animated bottom page indicator pills.',
+          codeSnippet: ComponentSnippets.appCarouselSlider,
           child: AppCarouselSlider(
             height: 140,
             showIndicators: true,
@@ -234,6 +238,7 @@ class _DataDisplaySectionState extends State<DataDisplaySection> {
           title: 'AppTreeView',
           badgeText: 'Hierarchical Tree',
           description: 'Expandable hierarchical tree widget with rotating chevrons, nested folder nodes, and node selection.',
+          codeSnippet: ComponentSnippets.appTreeView,
           child: Container(
             decoration: BoxDecoration(
               color: theme.inputBackground,
@@ -285,6 +290,7 @@ class _DataDisplaySectionState extends State<DataDisplaySection> {
           title: 'AppTooltip',
           badgeText: 'Contextual Tooltip',
           description: 'Themed popup tooltip providing auxiliary context on mouse hover, tap, or long-press.',
+          codeSnippet: ComponentSnippets.appTooltip,
           child: Wrap(
             spacing: AppSpacing.lg,
             children: [
@@ -313,6 +319,7 @@ class _DataDisplaySectionState extends State<DataDisplaySection> {
           title: 'AppVirtualList',
           badgeText: 'Virtualized List',
           description: 'High-performance lazy-loading builder list capable of smoothly handling thousands of items.',
+          codeSnippet: ComponentSnippets.appVirtualList,
           child: Container(
             height: 160,
             decoration: BoxDecoration(

@@ -1,239 +1,56 @@
 {
   "@@locale": "zh",
   "appTitle": "Flutter 架构样板",
-  "@appTitle": {
-    "description": "Main application title"
-  },
-  "postsFeedTitle": "帖子列表",
-  "@postsFeedTitle": {
-    "description": "Title displayed on the posts feed screen"
-  },
-  "postDetailTitle": "帖子详情",
-  "@postDetailTitle": {
-    "description": "Title displayed on the post detail screen"
-  },
+  "postsFeedTitle": "文章列表",
+  "postDetailTitle": "文章详情",
   "refresh": "刷新",
-  "@refresh": {
-    "description": "Tooltip and action label for refreshing data"
-  },
-  "searchHint": "按标题、内容、作者搜索...",
-  "@searchHint": {
-    "description": "Placeholder text inside the search bar"
-  },
+  "searchHint": "按标题、内容、作者搜索文章...",
   "clearSearch": "清除搜索",
-  "@clearSearch": {
-    "description": "Tooltip and action label for clearing search input"
-  },
   "retry": "重试",
-  "@retry": {
-    "description": "Button label to retry a failed operation"
-  },
-  "tryAgain": "再试一次",
-  "@tryAgain": {
-    "description": "Alternative button label to retry an operation"
-  },
-  "createPost": "创建帖子",
-  "@createPost": {
-    "description": "Action label for creating a post"
-  },
-  "newPost": "新帖子",
-  "@newPost": {
-    "description": "Label for new post"
-  },
-  "createPostTitle": "创建新帖子",
-  "@createPostTitle": {
-    "description": "Dialog title for creating a post"
-  },
-  "noPostsAvailable": "暂无帖子。",
-  "@noPostsAvailable": {
-    "description": "Message shown when the post list is empty"
-  },
-  "noPostsFound": "未找到帖子。",
-  "@noPostsFound": {
-    "description": "Message shown when search returns no matching posts"
-  },
-  "noPostsFoundMatching": "未找到匹配"{query}"的帖子",
-  "@noPostsFoundMatching": {
-    "description": "Message shown when search query produces no matches",
-    "placeholders": {
-      "query": {
-        "type": "String",
-        "example": "Flutter"
-      }
-    }
-  },
+  "tryAgain": "重试",
+  "createPost": "创建文章",
+  "newPost": "新建文章",
+  "createPostTitle": "创建新文章",
+  "noPostsAvailable": "暂无可用文章。",
+  "noPostsFound": "未找到文章。",
+  "noPostsFoundMatching": "未找到与 \"{query}\" 匹配的文章",
   "byAuthor": "作者：{author}",
-  "@byAuthor": {
-    "description": "Author attribution prefix",
-    "placeholders": {
-      "author": {
-        "type": "String",
-        "example": "Alice Johnson"
-      }
-    }
-  },
   "anonymous": "匿名",
-  "@anonymous": {
-    "description": "Fallback author name when author is unknown"
-  },
-  "createdDate": "创建时间：{date}",
-  "@createdDate": {
-    "description": "Timestamp indicating when the post was created",
-    "placeholders": {
-      "date": {
-        "type": "String",
-        "example": "2026-01-15 10:30"
-      }
-    }
-  },
-  "deletePostTitle": "删除帖子",
-  "@deletePostTitle": {
-    "description": "Title of delete confirmation dialog"
-  },
-  "deletePostConfirm": "确定要删除这篇帖子吗？",
-  "@deletePostConfirm": {
-    "description": "Content of delete confirmation dialog"
-  },
+  "createdDate": "创建于：{date}",
+  "deletePostTitle": "删除文章",
+  "deletePostConfirm": "确定要删除此文章吗？",
   "cancel": "取消",
-  "@cancel": {
-    "description": "Button label to cancel a dialog or action"
-  },
   "save": "保存",
-  "@save": {
-    "description": "Button label to save a created or edited item"
-  },
   "delete": "删除",
-  "@delete": {
-    "description": "Button label to confirm deletion"
-  },
   "publish": "发布",
-  "@publish": {
-    "description": "Button label to publish an item"
-  },
-  "publishPost": "发布帖子",
-  "@publishPost": {
-    "description": "Action label to publish a new post"
-  },
-  "createFirstPost": "创建您的第一篇帖子",
-  "@createFirstPost": {
-    "description": "Prompt encouraging the user to create their first post"
-  },
+  "publishPost": "发布文章",
+  "createFirstPost": "创建您的第一篇文章",
   "titleFieldLabel": "标题",
-  "@titleFieldLabel": {
-    "description": "Label for the post title input field"
-  },
-  "titleFieldHint": "输入帖子标题",
-  "@titleFieldHint": {
-    "description": "Placeholder for the post title input field"
-  },
+  "titleFieldHint": "输入文章标题",
   "authorFieldLabel": "作者",
-  "@authorFieldLabel": {
-    "description": "Label for the post author input field"
-  },
-  "authorFieldHint": "输入您的姓名",
-  "@authorFieldHint": {
-    "description": "Placeholder for the post author input field"
-  },
+  "authorFieldHint": "输入您的名字",
   "contentFieldLabel": "内容",
-  "@contentFieldLabel": {
-    "description": "Label for the post body/content input field"
-  },
-  "contentFieldHint": "输入帖子内容",
-  "@contentFieldHint": {
-    "description": "Placeholder for the post body/content input field"
-  },
-  "validationError": "请填写所有必填字段",
-  "@validationError": {
-    "description": "Validation error shown when required inputs are empty"
-  },
+  "contentFieldHint": "输入文章内容",
+  "validationError": "请填写所有必填项",
   "postCreatedSuccess": "已创建：{title}",
-  "@postCreatedSuccess": {
-    "description": "Snackbar message indicating post was successfully created",
-    "placeholders": {
-      "title": {
-        "type": "String",
-        "example": "Mastering Flutter"
-      }
-    }
-  },
-  "postDeletedSuccess": "帖子已成功删除",
-  "@postDeletedSuccess": {
-    "description": "Snackbar message indicating post was deleted"
-  },
-  "errorLoadingPosts": "加载帖子失败，请重试。",
-  "@errorLoadingPosts": {
-    "description": "Error banner message when fetching posts fails"
-  },
-  "somethingWentWrong": "出现问题",
-  "@somethingWentWrong": {
-    "description": "Generic error description"
-  },
+  "postDeletedSuccess": "文章删除成功",
+  "errorLoadingPosts": "加载文章失败，请重试。",
+  "somethingWentWrong": "出错了",
   "toggleTheme": "切换主题",
-  "@toggleTheme": {
-    "description": "Tooltip and label for toggling dark/light theme"
-  },
   "clearCache": "清除缓存",
-  "@clearCache": {
-    "description": "Button label to clear local cache"
-  },
   "cacheClearedSuccess": "缓存已成功清除",
-  "@cacheClearedSuccess": {
-    "description": "Snackbar message when local cache is cleared"
-  },
   "onlineStatus": "在线",
-  "@onlineStatus": {
-    "description": "Badge text indicating network is connected"
-  },
   "offlineStatus": "离线",
-  "@offlineStatus": {
-    "description": "Badge text indicating offline cache mode"
-  },
   "onlineDescription": "已连接到实时网络 API",
-  "@onlineDescription": {
-    "description": "Description of online network connectivity"
-  },
   "offlineDescription": "正在离线本地缓存模式下运行",
-  "@offlineDescription": {
-    "description": "Description of offline storage status"
-  },
   "loginTitle": "登录",
-  "@loginTitle": {
-    "description": "Title for sign in screen"
-  },
   "loginButton": "登录",
-  "@loginButton": {
-    "description": "Button text to submit credentials"
-  },
-  "emailLabel": "邮箱",
-  "@emailLabel": {
-    "description": "Label for email field"
-  },
+  "emailLabel": "电子邮件",
   "passwordLabel": "密码",
-  "@passwordLabel": {
-    "description": "Label for password field"
-  },
   "profileTitle": "用户资料",
-  "@profileTitle": {
-    "description": "Title for profile screen"
-  },
   "logout": "退出登录",
-  "@logout": {
-    "description": "Action label to log out"
-  },
   "moduleIsolationStatus": "模块隔离状态",
-  "@moduleIsolationStatus": {
-    "description": "Status title for modular isolation verification"
-  },
   "moduleIsolationSubtitle": "动态加载的模块化包",
-  "@moduleIsolationSubtitle": {
-    "description": "Subtitle describing modular dynamic loading"
-  },
   "loadedModules": "已加载模块",
-  "@loadedModules": {
-    "description": "Section header for loaded architecture modules"
-  },
-  "loadedModulesList": "活跃架构模块",
-  "@loadedModulesList": {
-    "description": "Description of active modular architecture list"
-  }
+  "loadedModulesList": "活动架构模块"
 }

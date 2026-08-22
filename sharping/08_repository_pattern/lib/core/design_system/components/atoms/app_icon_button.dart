@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
 import '../../tokens/app_colors.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 
 enum AppIconButtonVariant { filled, ghost, outline }
@@ -78,7 +79,12 @@ class AppIconButton extends StatelessWidget {
             side: borderSide,
           ),
           child: InkWell(
-            onTap: onPressed,
+            onTap: disabled
+                ? null
+                : () {
+                    AppHaptics.light();
+                    onPressed!();
+                  },
             borderRadius: AppRadius.radiusMd,
             child: Center(
               child: IconTheme(

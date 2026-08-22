@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
 
@@ -44,7 +45,12 @@ class AppRadioGroup<T> extends StatelessWidget {
         label: opt.label,
         enabled: enabled,
         child: GestureDetector(
-          onTap: enabled ? () => onChanged?.call(opt.value) : null,
+          onTap: enabled
+              ? () {
+                  AppHaptics.selection();
+                  onChanged?.call(opt.value);
+                }
+              : null,
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -57,7 +63,12 @@ class AppRadioGroup<T> extends StatelessWidget {
                   // ignore: deprecated_member_use
                   groupValue: groupValue,
                   // ignore: deprecated_member_use
-                  onChanged: enabled ? onChanged : null,
+                  onChanged: enabled
+                      ? (v) {
+                          AppHaptics.selection();
+                          onChanged?.call(v);
+                        }
+                      : null,
                   activeColor: appTheme.primary,
                 ),
               ),

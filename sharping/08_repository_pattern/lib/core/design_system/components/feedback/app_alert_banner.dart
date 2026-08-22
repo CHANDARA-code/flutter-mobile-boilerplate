@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../tokens/app_colors.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
@@ -114,7 +115,10 @@ class AppAlertBanner extends StatelessWidget {
             ),
             if (onDismiss != null)
               GestureDetector(
-                onTap: onDismiss,
+                onTap: () {
+                  AppHaptics.light();
+                  onDismiss!();
+                },
                 child: Semantics(
                   button: true,
                   label: 'Dismiss',

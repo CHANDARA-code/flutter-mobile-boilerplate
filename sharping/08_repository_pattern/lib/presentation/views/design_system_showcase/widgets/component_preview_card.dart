@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../../../core/design_system/theme/app_theme_extension.dart';
+import '../../../../core/design_system/tokens/app_haptics.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_shadows.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../../../../core/services/app_toast_service.dart';
 
 /// Reusable presentation container card for showcasing design system components.
 class ComponentPreviewCard extends StatelessWidget {
-
   const ComponentPreviewCard({
     super.key,
     required this.title,
@@ -16,17 +18,52 @@ class ComponentPreviewCard extends StatelessWidget {
     this.badgeText,
     this.badgeColor,
     this.actions,
+    this.codeSnippet,
   });
+
   final String title;
   final String description;
   final Widget child;
   final String? badgeText;
   final Color? badgeColor;
   final Widget? actions;
+  final String? codeSnippet;
 
   @override
   Widget build(BuildContext context) {
     final theme = context.appTheme;
+
+    final copyButton = (codeSnippet != null && codeSnippet!.isNotEmpty)
+        ? IconButton(
+            key: Key('btn_copy_${title.toLowerCase().replaceAll(RegExp('[^a-z0-9_]'), '_')}'),
+            icon: Icon(
+              Icons.copy_rounded,
+              size: 18,
+              color: theme.primary,
+            ),
+            tooltip: 'Copy Dart Code',
+            splashRadius: 18,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+            onPressed: () async {
+              await AppHaptics.light();
+              await Clipboard.setData(ClipboardData(text: codeSnippet!));
+              AppToastService.showSuccess('Copied to clipboard!');
+            },
+          )
+        : null;
+
+    final trailingActions = (actions != null || copyButton != null)
+        ? Wrap(
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              if (actions != null) actions!,
+              if (copyButton != null) copyButton,
+            ],
+          )
+        : null;
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.lg),
@@ -62,8 +99,9 @@ class ComponentPreviewCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Flexible(
+                        Expanded(
                           child: Text(
                             title,
                             style: AppTypography.titleMedium.copyWith(
@@ -80,10 +118,12 @@ class ComponentPreviewCard extends StatelessWidget {
                               vertical: AppSpacing.xxs,
                             ),
                             decoration: BoxDecoration(
-                              color: (badgeColor ?? theme.primary).withValues(alpha: 0.15),
+                              color: (badgeColor ?? theme.primary)
+                                  .withValues(alpha: 0.15),
                               borderRadius: AppRadius.radiusFull,
                               border: Border.all(
-                                color: (badgeColor ?? theme.primary).withValues(alpha: 0.3),
+                                color: (badgeColor ?? theme.primary)
+                                    .withValues(alpha: 0.3),
                               ),
                             ),
                             child: Text(
@@ -108,13 +148,16 @@ class ComponentPreviewCard extends StatelessWidget {
                   ],
                 );
 
-                if (isNarrow && actions != null) {
+                if (isNarrow && trailingActions != null) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       titleBlock,
                       const SizedBox(height: AppSpacing.sm),
-                      actions!,
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: trailingActions,
+                      ),
                     ],
                   );
                 }
@@ -123,9 +166,9 @@ class ComponentPreviewCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(child: titleBlock),
-                    if (actions != null) ...[
+                    if (trailingActions != null) ...[
                       const SizedBox(width: AppSpacing.md),
-                      actions!,
+                      trailingActions,
                     ],
                   ],
                 );

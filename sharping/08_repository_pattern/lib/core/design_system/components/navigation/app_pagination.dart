@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
 import '../../tokens/app_colors.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
@@ -56,7 +57,12 @@ class AppPagination extends StatelessWidget {
         label: 'Page $page',
         button: true,
         child: GestureDetector(
-          onTap: isSelected ? null : () => onPageChanged(page),
+          onTap: isSelected
+              ? null
+              : () {
+                  AppHaptics.selection();
+                  onPageChanged(page);
+                },
           child: Container(
             width: 36,
             height: 36,
@@ -87,7 +93,12 @@ class AppPagination extends StatelessWidget {
         button: true,
         enabled: !disabled,
         child: GestureDetector(
-          onTap: disabled ? null : () => onPageChanged(page),
+          onTap: disabled
+              ? null
+              : () {
+                  AppHaptics.selection();
+                  onPageChanged(page);
+                },
           child: Container(
             width: 36,
             height: 36,

@@ -5,6 +5,7 @@ import '../../../../core/design_system/tokens/app_colors.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../data/component_snippets.dart';
 import '../widgets/component_preview_card.dart';
 
 /// Layer 6 Showcase: Surfaces & Overlays (7 components).
@@ -71,6 +72,7 @@ class _SurfacesSectionState extends State<SurfacesSection> {
           title: 'AppCard',
           badgeText: 'Card Surface',
           description: 'Themed surface container with optional header, footer, custom elevation shadows, and ink tap effect.',
+          codeSnippet: ComponentSnippets.appCard,
           actions: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -120,6 +122,7 @@ class _SurfacesSectionState extends State<SurfacesSection> {
           title: 'AppModalDialog',
           badgeText: 'Modal Popup',
           description: 'Constrained dialog popup with header, scrollable content area, divider lines, close button, and action buttons.',
+          codeSnippet: ComponentSnippets.appModalDialog,
           child: ElevatedButton.icon(
             key: const Key('btn_open_modal_dialog'),
             style: ElevatedButton.styleFrom(backgroundColor: theme.primary, foregroundColor: Colors.white),
@@ -166,6 +169,7 @@ class _SurfacesSectionState extends State<SurfacesSection> {
           title: 'AppBottomSheet',
           badgeText: 'Draggable Sheet',
           description: 'Draggable scrollable bottom sheet with top drag handle, header title, and scrollable content view.',
+          codeSnippet: ComponentSnippets.appBottomSheet,
           child: ElevatedButton.icon(
             key: const Key('btn_open_bottom_sheet'),
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.secondary500, foregroundColor: Colors.white),
@@ -208,6 +212,7 @@ class _SurfacesSectionState extends State<SurfacesSection> {
           title: 'AppDrawerModal',
           badgeText: 'Slide Drawer',
           description: 'Side-entry drawer modal supporting left (start) and right (end) slide-in transitions with backdrop scrim.',
+          codeSnippet: ComponentSnippets.appDrawerModal,
           child: Wrap(
             spacing: AppSpacing.md,
             children: [
@@ -263,6 +268,7 @@ class _SurfacesSectionState extends State<SurfacesSection> {
           title: 'AppAccordionCollapse',
           badgeText: 'Collapsible FAQ',
           description: 'Expandable/collapsible card with animated rotating chevron and smooth height factor transition.',
+          codeSnippet: ComponentSnippets.appAccordionCollapse,
           child: AppAccordionCollapse(
             title: 'How does the multi-tier caching cascade operate?',
             subtitle: 'L1 RAM ➔ L2 SQLite ➔ L3 Dio Cloud',
@@ -287,6 +293,7 @@ class _SurfacesSectionState extends State<SurfacesSection> {
           title: 'AppPopoverMenu',
           badgeText: 'Context Menu',
           description: 'Context popup menu with custom anchor child, destructive styling, icons, and item actions.',
+          codeSnippet: ComponentSnippets.appPopoverMenu,
           child: Row(
             children: [
               AppPopoverMenu(
@@ -335,6 +342,7 @@ class _SurfacesSectionState extends State<SurfacesSection> {
           title: 'AppStickyHeader',
           badgeText: 'Sticky Sliver',
           description: 'Scroll view pinning a custom header sliver at top with elevation shadow during scroll.',
+          codeSnippet: ComponentSnippets.appStickyHeader,
           child: Container(
             height: 180,
             decoration: BoxDecoration(

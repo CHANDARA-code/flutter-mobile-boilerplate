@@ -1,42 +1,50 @@
 import 'package:flutter/material.dart';
 
-/// Manages the active app locale (EN / KM / ZH) across the whole app.
-///
-/// Register via [ChangeNotifierProvider] in [RepositoryApp].
-/// Consume with [Provider.of<LocaleViewModel>] or [Consumer<LocaleViewModel>].
+/// ViewModel managing application locale state dynamically across EN, KM, and ZH.
 class LocaleViewModel extends ChangeNotifier {
   Locale _locale = const Locale('en');
 
-  /// Currently active locale.
+  /// Supported locales for the enterprise application.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('km'),
+    Locale('zh'),
+  ];
+
+  /// Current active locale.
   Locale get locale => _locale;
 
-  /// Switch to a new locale and notify all listeners.
-  void setLocale(Locale locale) {
-    if (_locale == locale) return;
-    _locale = locale;
-    notifyListeners();
-  }
+  /// Alias for current active locale.
+  Locale get currentLocale => _locale;
 
-  /// Convenience: cycle EN → KM → ZH → EN.
-  void cycleLocale() {
-    if (_locale.languageCode == 'en') {
-      setLocale(const Locale('km'));
-    } else if (_locale.languageCode == 'km') {
-      setLocale(const Locale('zh'));
-    } else {
-      setLocale(const Locale('en'));
+  /// Current active language code (e.g. 'en', 'km', 'zh').
+  String get currentLanguageCode => _locale.languageCode;
+
+  /// Supported locales list.
+  List<Locale> get supportedLocalesList => supportedLocales;
+
+  /// Convenience helpers for active locale checks.
+  bool get isEnglish => _locale.languageCode == 'en';
+  bool get isKhmer => _locale.languageCode == 'km';
+  bool get isChinese => _locale.languageCode == 'zh';
+
+  /// Updates the application locale if supported and notifies listeners.
+  void setLocale(Locale newLocale) {
+    final code = newLocale.languageCode.toLowerCase();
+    if (_locale.languageCode == code) return;
+
+    final isSupported = supportedLocales.any(
+      (loc) => loc.languageCode == code,
+    );
+
+    if (isSupported) {
+      _locale = Locale(code);
+      notifyListeners();
     }
   }
 
-  /// Language label for the current locale (used in app-bar buttons).
-  String get currentLabel {
-    switch (_locale.languageCode) {
-      case 'km':
-        return 'ខ្មែរ';
-      case 'zh':
-        return '中文';
-      default:
-        return 'EN';
-    }
+  /// Sets locale by ISO 639-1 language code string ('en', 'km', 'zh').
+  void setLanguageCode(String languageCode) {
+    setLocale(Locale(languageCode));
   }
 }

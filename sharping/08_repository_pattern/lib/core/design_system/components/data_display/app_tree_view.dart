@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_curves.dart';
+import '../../tokens/app_durations.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
@@ -114,6 +117,7 @@ class _AppTreeViewState<T> extends State<AppTreeView<T>> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () {
+              AppHaptics.selection();
               if (node.hasChildren) {
                 _toggleNode(node);
               }
@@ -141,7 +145,8 @@ class _AppTreeViewState<T> extends State<AppTreeView<T>> {
                   if (node.hasChildren)
                     AnimatedRotation(
                       turns: isExpanded ? 0.25 : 0.0,
-                      duration: const Duration(milliseconds: 200),
+                      duration: AppDurations.fast,
+                      curve: AppCurves.emphasized,
                       child: Icon(
                         Icons.chevron_right,
                         size: 16,

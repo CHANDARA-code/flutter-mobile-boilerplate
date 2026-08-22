@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
 import '../../tokens/app_colors.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 import '../../tokens/app_spacing.dart';
 
@@ -59,7 +60,12 @@ class AppChip extends StatelessWidget {
       label: label,
       button: onSelected != null,
       child: GestureDetector(
-        onTap: onSelected != null ? () => onSelected!(!selected) : null,
+        onTap: onSelected != null
+            ? () {
+                AppHaptics.selection();
+                onSelected!(!selected);
+              }
+            : null,
         child: Container(
           height: 32,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
@@ -89,7 +95,10 @@ class AppChip extends StatelessWidget {
               if (onDeleted != null) ...[
                 const SizedBox(width: AppSpacing.xs),
                 GestureDetector(
-                  onTap: onDeleted,
+                  onTap: () {
+                    AppHaptics.light();
+                    onDeleted!();
+                  },
                   child: Icon(Icons.close, size: 14, color: fg),
                 ),
               ],

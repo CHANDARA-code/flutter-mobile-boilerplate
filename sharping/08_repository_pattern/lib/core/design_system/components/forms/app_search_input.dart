@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
@@ -50,6 +51,7 @@ class _AppSearchInputState extends State<AppSearchInput> {
   }
 
   void _clear() {
+    AppHaptics.light();
     _controller.clear();
     widget.onChanged?.call('');
   }

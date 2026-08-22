@@ -7,6 +7,7 @@ import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
 import '../../../view_models/showcase_view_model.dart';
 import '../../../view_models/theme_view_model.dart';
+import '../../widgets/app_language_switcher.dart';
 import '../models/viewport_mode.dart';
 
 /// Top header bar for the Showcase featuring theme toggle, viewport controls, and search filter.
@@ -26,8 +27,8 @@ class ShowcaseHeader extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.lg,
-        vertical: AppSpacing.md,
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
       ),
       decoration: BoxDecoration(
         color: theme.surface,
@@ -81,9 +82,13 @@ class ShowcaseHeader extends StatelessWidget {
                   ],
                 ),
               ),
+              // Language Switcher
+              AppLanguageSwitcher(iconColor: theme.text),
               // Theme Toggle Button
               IconButton(
                 key: const Key('btn_theme_toggle'),
+                padding: const EdgeInsets.all(AppSpacing.xs),
+                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
                 icon: Icon(
                   themeVm.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
                   color: theme.text,

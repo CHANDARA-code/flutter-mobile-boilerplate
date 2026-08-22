@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
@@ -65,6 +67,7 @@ class _AppDatePickerFieldState extends State<AppDatePickerField> {
 
   Future<void> _pickDate() async {
     if (!widget.enabled) return;
+    unawaited(AppHaptics.light());
     final now = DateTime.now();
     final picked = await showDatePicker(
       context: context,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_haptics.dart';
 import 'app_navigation_bar.dart';
 
 class AppBottomNavigationBar extends StatelessWidget {
@@ -20,7 +21,10 @@ class AppBottomNavigationBar extends StatelessWidget {
 
     return BottomNavigationBar(
       currentIndex: currentIndex,
-      onTap: onTap,
+      onTap: (idx) {
+        AppHaptics.selection();
+        onTap(idx);
+      },
       selectedItemColor: appTheme.primary,
       unselectedItemColor: appTheme.subtleText,
       backgroundColor: appTheme.surface,

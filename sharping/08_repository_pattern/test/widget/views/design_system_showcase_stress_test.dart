@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:repository_pattern/core/design_system/components/navigation/app_navigation_rail.dart';
 import 'package:repository_pattern/core/design_system/theme/app_theme.dart';
+import 'package:repository_pattern/l10n/app_localizations.dart';
+import 'package:repository_pattern/presentation/view_models/locale_view_model.dart';
 import 'package:repository_pattern/presentation/view_models/showcase_view_model.dart';
 import 'package:repository_pattern/presentation/view_models/theme_view_model.dart';
 import 'package:repository_pattern/presentation/views/design_system_showcase/models/showcase_category.dart';
@@ -13,6 +15,7 @@ import 'package:repository_pattern/presentation/views/design_system_showcase_scr
 Widget createShowcaseHarness({
   ThemeViewModel? themeVm,
   ShowcaseViewModel? showcaseVm,
+  LocaleViewModel? localeVm,
 }) {
   return MultiProvider(
     providers: [
@@ -22,10 +25,16 @@ Widget createShowcaseHarness({
       ChangeNotifierProvider<ShowcaseViewModel>.value(
         value: showcaseVm ?? ShowcaseViewModel(),
       ),
+      ChangeNotifierProvider<LocaleViewModel>.value(
+        value: localeVm ?? LocaleViewModel(),
+      ),
     ],
-    child: Consumer<ThemeViewModel>(
-      builder: (context, tvm, _) {
+    child: Consumer2<ThemeViewModel, LocaleViewModel>(
+      builder: (context, tvm, lvm, _) {
         return MaterialApp(
+          locale: lvm.locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: tvm.themeMode,

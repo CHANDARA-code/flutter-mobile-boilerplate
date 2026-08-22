@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_curves.dart';
+import '../../tokens/app_durations.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
@@ -38,10 +41,21 @@ class AppBottomSheet extends StatelessWidget {
       isDismissible: isDismissible,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      sheetAnimationStyle: const AnimationStyle(
+        duration: AppDurations.normal,
+        curve: AppCurves.emphasized,
+        reverseDuration: AppDurations.normal,
+        reverseCurve: AppCurves.emphasized,
+      ),
       builder: (_) => AppBottomSheet(
         title: title,
         showDragHandle: showDragHandle,
-        onClose: isDismissible ? () => Navigator.of(context).pop() : null,
+        onClose: isDismissible
+            ? () {
+                AppHaptics.light();
+                Navigator.of(context).pop();
+              }
+            : null,
         padding: padding,
         child: child,
       ),
@@ -100,7 +114,14 @@ class AppBottomSheet extends StatelessWidget {
                         IconButton(
                           icon: const Icon(Icons.close),
                           color: appTheme.subtleText,
-                          onPressed: onClose ?? () => Navigator.of(context).pop(),
+                          onPressed: () {
+                            AppHaptics.light();
+                            if (onClose != null) {
+                              onClose!();
+                            } else {
+                              Navigator.of(context).pop();
+                            }
+                          },
                         ),
                     ],
                   ),

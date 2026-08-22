@@ -1,81 +1,71 @@
+import 'package:flutter/animation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:repository_pattern/core/design_system/tokens/app_motion.dart';
+import 'package:repository_pattern/core/design_system/tokens/tokens.dart';
 
 void main() {
-  group('AppDurations', () {
-    test('fast is 150ms', () {
+  group('AppDurations Tests', () {
+    test('AppDurations constants match expected duration specifications', () {
       expect(AppDurations.fast, const Duration(milliseconds: 150));
-    });
-
-    test('normal is 250ms', () {
       expect(AppDurations.normal, const Duration(milliseconds: 250));
-    });
-
-    test('slow is 400ms', () {
       expect(AppDurations.slow, const Duration(milliseconds: 400));
     });
 
-    test('xslow is 600ms', () {
-      expect(AppDurations.xslow, const Duration(milliseconds: 600));
-    });
-
-    test('durations are in ascending order', () {
+    test('AppDurations hierarchy maintains monotonic ordering', () {
       expect(AppDurations.fast < AppDurations.normal, isTrue);
       expect(AppDurations.normal < AppDurations.slow, isTrue);
-      expect(AppDurations.slow < AppDurations.xslow, isTrue);
+      expect(AppDurations.fast.inMilliseconds, equals(150));
+      expect(AppDurations.normal.inMilliseconds, equals(250));
+      expect(AppDurations.slow.inMilliseconds, equals(400));
     });
   });
 
-  group('AppMotion presets', () {
-    test('micro uses fast duration', () {
-      expect(AppMotion.micro.duration, AppDurations.fast);
+  group('AppCurves Tests', () {
+    test('AppCurves constants match expected flutter animation curves', () {
+      expect(AppCurves.emphasized, equals(Curves.easeInOutCubicEmphasized));
+      expect(AppCurves.decelerate, equals(Curves.easeOutCubic));
+      expect(AppCurves.standard, equals(Curves.easeInOutCubic));
+      expect(AppCurves.spring, equals(Curves.elasticOut));
     });
 
-    test('standard uses normal duration', () {
-      expect(AppMotion.standard.duration, AppDurations.normal);
+    test('AppCurves endpoints evaluate to valid boundary conditions', () {
+      expect(AppCurves.emphasized.transform(0.0), closeTo(0.0, 0.001));
+      expect(AppCurves.emphasized.transform(1.0), closeTo(1.0, 0.001));
+
+      expect(AppCurves.decelerate.transform(0.0), closeTo(0.0, 0.001));
+      expect(AppCurves.decelerate.transform(1.0), closeTo(1.0, 0.001));
+
+      expect(AppCurves.standard.transform(0.0), closeTo(0.0, 0.001));
+      expect(AppCurves.standard.transform(1.0), closeTo(1.0, 0.001));
+
+      expect(AppCurves.spring.transform(0.0), closeTo(0.0, 0.001));
+      expect(AppCurves.spring.transform(1.0), closeTo(1.0, 0.001));
     });
 
-    test('reveal uses slow duration', () {
-      expect(AppMotion.reveal.duration, AppDurations.slow);
-    });
+    test('AppCurves intermediate transitions follow expected monotonicity/smoothness', () {
+      final midStandard = AppCurves.standard.transform(0.5);
+      expect(midStandard, closeTo(0.5, 0.05));
 
-    test('exit uses normal duration', () {
-      expect(AppMotion.exit.duration, AppDurations.normal);
-    });
+      final midDecelerate = AppCurves.decelerate.transform(0.5);
+      expect(midDecelerate > 0.5, isTrue);
 
-    test('spring uses slow duration', () {
-      expect(AppMotion.spring.duration, AppDurations.slow);
-    });
-
-    test('all presets have non-null curve', () {
-      for (final preset in [
-        AppMotion.micro,
-        AppMotion.standard,
-        AppMotion.reveal,
-        AppMotion.exit,
-        AppMotion.spring,
-      ]) {
-        expect(preset.curve, isNotNull);
-      }
-    });
-
-    test('AppMotion can be constructed with custom duration and curve', () {
-      const motion = AppMotion(
-        duration: Duration(milliseconds: 300),
-        curve: AppCurves.decelerate,
-      );
-      expect(motion.duration, const Duration(milliseconds: 300));
-      expect(motion.curve, AppCurves.decelerate);
+      final tQuarter = AppCurves.standard.transform(0.25);
+      final tHalf = AppCurves.standard.transform(0.5);
+      final tThreeQuarter = AppCurves.standard.transform(0.75);
+      expect(tQuarter < tHalf, isTrue);
+      expect(tHalf < tThreeQuarter, isTrue);
     });
   });
 
-  group('AppCurves', () {
-    test('all curves are non-null', () {
-      expect(AppCurves.decelerate, isNotNull);
-      expect(AppCurves.accelerate, isNotNull);
-      expect(AppCurves.emphasized, isNotNull);
-      expect(AppCurves.spring, isNotNull);
-      expect(AppCurves.linear, isNotNull);
+  group('AppMotion Alias Tests', () {
+    test('AppMotion aliases accurately reference AppDurations and AppCurves', () {
+      expect(AppMotion.fast, equals(AppDurations.fast));
+      expect(AppMotion.normal, equals(AppDurations.normal));
+      expect(AppMotion.slow, equals(AppDurations.slow));
+
+      expect(AppMotion.emphasized, equals(AppCurves.emphasized));
+      expect(AppMotion.decelerate, equals(AppCurves.decelerate));
+      expect(AppMotion.standard, equals(AppCurves.standard));
+      expect(AppMotion.spring, equals(AppCurves.spring));
     });
   });
 }

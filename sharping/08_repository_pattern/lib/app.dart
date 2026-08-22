@@ -25,11 +25,17 @@ class RepositoryApp extends StatelessWidget {
     this.flavorConfig,
     this.observabilityService,
     this.repository,
+    this.themeViewModel,
+    this.localeViewModel,
+    this.postViewModel,
     this.home,
   });
   final FlavorConfig? flavorConfig;
   final IObservabilityService? observabilityService;
   final PostRepository? repository;
+  final ThemeViewModel? themeViewModel;
+  final LocaleViewModel? localeViewModel;
+  final PostViewModel? postViewModel;
   final Widget? home;
 
   @override
@@ -48,33 +54,41 @@ class RepositoryApp extends StatelessWidget {
 
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider<ThemeViewModel>(
-          create: (_) => ThemeViewModel(),
-        ),
-        ChangeNotifierProvider<LocaleViewModel>(
-          create: (_) => LocaleViewModel(),
-        ),
-        ChangeNotifierProvider<PostViewModel>(
-          create: (_) => PostViewModel(repository: activeRepo),
-        ),
+        if (themeViewModel != null)
+          ChangeNotifierProvider<ThemeViewModel>.value(value: themeViewModel!)
+        else
+          ChangeNotifierProvider<ThemeViewModel>(
+            create: (_) => ThemeViewModel(),
+          ),
+        if (localeViewModel != null)
+          ChangeNotifierProvider<LocaleViewModel>.value(value: localeViewModel!)
+        else
+          ChangeNotifierProvider<LocaleViewModel>(
+            create: (_) => LocaleViewModel(),
+          ),
+        if (postViewModel != null)
+          ChangeNotifierProvider<PostViewModel>.value(value: postViewModel!)
+        else
+          ChangeNotifierProvider<PostViewModel>(
+            create: (_) => PostViewModel(repository: activeRepo),
+          ),
       ],
       child: Consumer2<ThemeViewModel, LocaleViewModel>(
         builder: (context, themeVm, localeVm, _) {
           return MaterialApp(
+            scaffoldMessengerKey: AppToastService.messengerKey,
             title: title,
             debugShowCheckedModeBanner: false,
-            scaffoldMessengerKey: AppToastService.messengerKey,
             builder: FlavorBanner.builder(),
+            locale: localeVm.locale,
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             themeMode: themeVm.themeMode,
-            locale: localeVm.locale,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
             home: home ?? const PostFeedScreen(),
             routes: {
-              DesignSystemShowcaseScreen.routeName: (context) =>
-                  const DesignSystemShowcaseScreen(),
+              DesignSystemShowcaseScreen.routeName: (context) => const DesignSystemShowcaseScreen(),
             },
           );
         },
@@ -82,4 +96,3 @@ class RepositoryApp extends StatelessWidget {
     );
   }
 }
-

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
 
@@ -58,7 +59,10 @@ class AppNavigationBar extends StatelessWidget {
                   label: item.label,
                   button: true,
                   child: InkWell(
-                    onTap: () => onTap(i),
+                    onTap: () {
+                      AppHaptics.selection();
+                      onTap(i);
+                    },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [

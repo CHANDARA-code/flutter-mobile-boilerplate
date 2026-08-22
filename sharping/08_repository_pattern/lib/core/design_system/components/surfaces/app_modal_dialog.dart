@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_curves.dart';
+import '../../tokens/app_durations.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
@@ -31,14 +34,32 @@ class AppModalDialog extends StatelessWidget {
     bool barrierDismissible = true,
     double maxWidth = 480.0,
   }) {
-    return showDialog<T>(
+    return showGeneralDialog<T>(
       context: context,
       barrierDismissible: barrierDismissible,
-      builder: (_) => AppModalDialog(
+      barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
+      barrierColor: Colors.black54,
+      transitionDuration: AppDurations.normal,
+      transitionBuilder: (context, animation, secondaryAnimation, child) {
+        final curvedValue = AppCurves.emphasized.transform(animation.value);
+        return Transform.scale(
+          scale: 0.9 + (0.1 * curvedValue),
+          child: Opacity(
+            opacity: animation.value,
+            child: child,
+          ),
+        );
+      },
+      pageBuilder: (_, __, ___) => AppModalDialog(
         title: title,
         content: content,
         actions: actions,
-        onClose: barrierDismissible ? () => Navigator.of(context).pop() : null,
+        onClose: barrierDismissible
+            ? () {
+                AppHaptics.light();
+                Navigator.of(context).pop();
+              }
+            : null,
         maxWidth: maxWidth,
       ),
     );
@@ -80,7 +101,14 @@ class AppModalDialog extends StatelessWidget {
                       IconButton(
                         icon: const Icon(Icons.close, size: 20),
                         color: appTheme.subtleText,
-                        onPressed: onClose ?? () => Navigator.of(context).pop(),
+                        onPressed: () {
+                          AppHaptics.light();
+                          if (onClose != null) {
+                            onClose!();
+                          } else {
+                            Navigator.of(context).pop();
+                          }
+                        },
                         tooltip: 'Close',
                       ),
                   ],

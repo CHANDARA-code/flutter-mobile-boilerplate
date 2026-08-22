@@ -4,6 +4,7 @@ import '../../../../core/design_system/theme/app_theme_extension.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../data/component_snippets.dart';
 import '../widgets/component_preview_card.dart';
 
 /// Layer 4 Showcase: Navigation controls and bars (7 components).
@@ -89,6 +90,7 @@ class _NavigationSectionState extends State<NavigationSection>
           title: 'AppSegmentedControl',
           badgeText: 'Pill Switcher',
           description: 'Animated sliding pill segmented control with icons and text labels.',
+          codeSnippet: ComponentSnippets.appSegmentedControl,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -115,6 +117,7 @@ class _NavigationSectionState extends State<NavigationSection>
           title: 'AppTabs',
           badgeText: 'Tab Bar',
           description: 'Themed TabBar with active indicator underline, icon and text support, and controller integration.',
+          codeSnippet: ComponentSnippets.appTabs,
           child: Column(
             children: [
               AppTabs(
@@ -152,6 +155,7 @@ class _NavigationSectionState extends State<NavigationSection>
           title: 'AppBreadcrumb',
           badgeText: 'Path Trail',
           description: 'Horizontal scrollable navigation trail with chevron dividers and interactive link nodes.',
+          codeSnippet: ComponentSnippets.appBreadcrumb,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -198,6 +202,7 @@ class _NavigationSectionState extends State<NavigationSection>
           title: 'AppPagination',
           badgeText: 'Multi-Page',
           description: 'Numerical page selector with first, previous, next, last, and ellipsis (...) jumps.',
+          codeSnippet: ComponentSnippets.appPagination,
           child: Column(
             children: [
               AppPagination(
@@ -219,6 +224,7 @@ class _NavigationSectionState extends State<NavigationSection>
           title: 'AppNavigationBar',
           badgeText: 'Custom App Bar',
           description: 'Custom bottom navigation bar with active icons, theme styling, and safe area wrapping.',
+          codeSnippet: ComponentSnippets.appNavigationBar,
           child: Container(
             decoration: BoxDecoration(
               borderRadius: AppRadius.radiusMd,
@@ -238,6 +244,7 @@ class _NavigationSectionState extends State<NavigationSection>
           title: 'AppBottomNavigationBar',
           badgeText: 'Material Bar',
           description: 'Standard Flutter BottomNavigationBar integration styled with design system tokens.',
+          codeSnippet: ComponentSnippets.appBottomNavigationBar,
           child: Container(
             decoration: BoxDecoration(
               borderRadius: AppRadius.radiusMd,
@@ -257,6 +264,7 @@ class _NavigationSectionState extends State<NavigationSection>
           title: 'AppNavigationRail',
           badgeText: 'Vertical Rail',
           description: 'Vertical sidebar navigation rail with compact vs extended labels, leading, and trailing widgets.',
+          codeSnippet: ComponentSnippets.appNavigationRail,
           child: SizedBox(
             height: 200,
             child: Row(

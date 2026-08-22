@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../tokens/app_colors.dart';
+import '../../tokens/app_curves.dart';
 
 class AppPulseIndicator extends StatefulWidget {
   const AppPulseIndicator({
@@ -34,10 +35,10 @@ class _AppPulseIndicatorState extends State<AppPulseIndicator>
     )..repeat();
 
     _scaleAnim = Tween<double>(begin: 1.0, end: 3.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
+      CurvedAnimation(parent: _controller, curve: AppCurves.decelerate),
     );
     _opacityAnim = Tween<double>(begin: 0.7, end: 0.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
+      CurvedAnimation(parent: _controller, curve: AppCurves.decelerate),
     );
   }
 

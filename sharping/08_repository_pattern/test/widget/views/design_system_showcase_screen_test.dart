@@ -12,7 +12,9 @@ import 'package:repository_pattern/core/design_system/components/surfaces/app_bo
 import 'package:repository_pattern/core/design_system/components/surfaces/app_drawer_modal.dart';
 import 'package:repository_pattern/core/design_system/components/surfaces/app_modal_dialog.dart';
 import 'package:repository_pattern/core/design_system/theme/app_theme.dart';
+import 'package:repository_pattern/l10n/app_localizations.dart';
 import 'package:repository_pattern/models/post_model.dart';
+import 'package:repository_pattern/presentation/view_models/locale_view_model.dart';
 import 'package:repository_pattern/presentation/view_models/post_view_model.dart';
 import 'package:repository_pattern/presentation/view_models/showcase_view_model.dart';
 import 'package:repository_pattern/presentation/view_models/theme_view_model.dart';
@@ -49,6 +51,7 @@ void main() {
   Widget createShowcaseTestWidget({
     ThemeViewModel? themeVm,
     ShowcaseViewModel? showcaseVm,
+    LocaleViewModel? localeVm,
   }) {
     return MultiProvider(
       providers: [
@@ -58,10 +61,16 @@ void main() {
         ChangeNotifierProvider<ShowcaseViewModel>.value(
           value: showcaseVm ?? ShowcaseViewModel(),
         ),
+        ChangeNotifierProvider<LocaleViewModel>.value(
+          value: localeVm ?? LocaleViewModel(),
+        ),
       ],
-      child: Consumer<ThemeViewModel>(
-        builder: (context, tvm, _) {
+      child: Consumer2<ThemeViewModel, LocaleViewModel>(
+        builder: (context, tvm, lvm, _) {
           return MaterialApp(
+            locale: lvm.locale,
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             themeMode: tvm.themeMode,
@@ -420,14 +429,19 @@ void main() {
 
       final postVm = PostViewModel(repository: mockRepo);
       final themeVm = ThemeViewModel();
+      final localeVm = LocaleViewModel();
 
       await tester.pumpWidget(
         MultiProvider(
           providers: [
             ChangeNotifierProvider<ThemeViewModel>.value(value: themeVm),
             ChangeNotifierProvider<PostViewModel>.value(value: postVm),
+            ChangeNotifierProvider<LocaleViewModel>.value(value: localeVm),
           ],
           child: MaterialApp(
+            locale: localeVm.locale,
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             home: const PostFeedScreen(),
@@ -448,6 +462,42 @@ void main() {
       expect(find.byType(DesignSystemShowcaseScreen), findsOneWidget);
       expect(find.text('Design System Showcase'), findsOneWidget);
       expect(find.text('54 Components'), findsOneWidget);
+    });
+
+    testWidgets('toggles locale dynamically via language switcher in ShowcaseHeader', (tester) async {
+      tester.view.physicalSize = TestBreakpoints.desktop;
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      final localeVm = LocaleViewModel();
+      await tester.pumpWidget(createShowcaseTestWidget(localeVm: localeVm));
+      await tester.pumpAndSettle();
+
+      final switcherBtn = find.byKey(const Key('btn_language_switcher'));
+      expect(switcherBtn, findsOneWidget);
+
+      // Tap to open switcher
+      await tester.tap(switcherBtn);
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('menu_locale_en')), findsOneWidget);
+      expect(find.byKey(const Key('menu_locale_km')), findsOneWidget);
+      expect(find.byKey(const Key('menu_locale_zh')), findsOneWidget);
+
+      // Select Khmer
+      await tester.tap(find.byKey(const Key('btn_locale_km')));
+      await tester.pumpAndSettle();
+
+      expect(localeVm.currentLanguageCode, equals('km'));
+
+      // Select Chinese
+      await tester.tap(find.byKey(const Key('btn_language_switcher')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('btn_locale_zh')));
+      await tester.pumpAndSettle();
+
+      expect(localeVm.currentLanguageCode, equals('zh'));
     });
   });
 }

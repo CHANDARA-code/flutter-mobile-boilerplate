@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../tokens/app_colors.dart';
+import '../../tokens/app_curves.dart';
 
 enum AppStatus { online, offline, away, busy, unknown }
 
@@ -34,10 +35,10 @@ class _AppStatusDotState extends State<AppStatusDot>
     );
 
     _scaleAnim = Tween<double>(begin: 1.0, end: 2.5).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
+      CurvedAnimation(parent: _controller, curve: AppCurves.decelerate),
     );
     _opacityAnim = Tween<double>(begin: 0.6, end: 0.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOut),
+      CurvedAnimation(parent: _controller, curve: AppCurves.decelerate),
     );
 
     if (widget.showPulse && widget.status == AppStatus.online) {

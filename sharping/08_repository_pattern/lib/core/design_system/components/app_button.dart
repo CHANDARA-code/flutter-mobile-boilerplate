@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../tokens/app_colors.dart';
+import '../tokens/app_haptics.dart';
 import '../tokens/app_radius.dart';
 import '../tokens/app_spacing.dart';
 
@@ -120,7 +121,12 @@ class AppButton extends StatelessWidget {
           side: borderSide,
         ),
         child: InkWell(
-          onTap: isLoading ? null : onPressed,
+          onTap: isLoading || onPressed == null
+              ? null
+              : () {
+                  AppHaptics.light();
+                  onPressed!();
+                },
           borderRadius: AppRadius.radiusMd,
           child: Padding(
             padding: padding,

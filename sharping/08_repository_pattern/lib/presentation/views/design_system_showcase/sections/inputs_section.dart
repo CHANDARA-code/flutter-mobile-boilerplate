@@ -3,6 +3,7 @@ import '../../../../core/design_system/components/forms/forms.dart';
 import '../../../../core/design_system/theme/app_theme_extension.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../data/component_snippets.dart';
 import '../widgets/component_preview_card.dart';
 
 /// Layer 3 Showcase: Inputs & Forms controls (10 components).
@@ -93,6 +94,7 @@ class _InputsSectionState extends State<InputsSection> {
           title: 'AppTextField',
           badgeText: 'Text Input',
           description: 'Themed text field with label, hint, prefix/suffix icons, helper text, and validation error border.',
+          codeSnippet: ComponentSnippets.appTextField,
           child: AppTextField(
             controller: _textCtrl,
             label: 'Full Name',
@@ -110,6 +112,7 @@ class _InputsSectionState extends State<InputsSection> {
           title: 'AppPasswordField',
           badgeText: 'Secure Input',
           description: 'Password input field with built-in show/hide eye toggle button and obscure text state.',
+          codeSnippet: ComponentSnippets.appPasswordField,
           child: AppPasswordField(
             controller: _passwordCtrl,
             label: 'Account Password',
@@ -125,6 +128,7 @@ class _InputsSectionState extends State<InputsSection> {
           title: 'AppTextArea',
           badgeText: 'Multiline Input',
           description: 'Expanding multiline text area supporting character limit counter and min/max line bounds.',
+          codeSnippet: ComponentSnippets.appTextArea,
           child: AppTextArea(
             controller: _textAreaCtrl,
             label: 'Post Description',
@@ -143,6 +147,7 @@ class _InputsSectionState extends State<InputsSection> {
           title: 'AppCheckbox',
           badgeText: 'Checkbox Toggle',
           description: 'Semantic checkbox row with title label, descriptive subtitle, and accessible tap hit area.',
+          codeSnippet: ComponentSnippets.appCheckbox,
           child: AppCheckbox(
             label: 'Enable Local SQLite Persistence (L2 Cache)',
             description: 'Persist fetched posts across app restarts for offline availability.',
@@ -157,6 +162,7 @@ class _InputsSectionState extends State<InputsSection> {
           title: 'AppRadioGroup',
           badgeText: 'Radio Options',
           description: 'Single-select radio group supporting vertical/horizontal layout and detailed item descriptions.',
+          codeSnippet: ComponentSnippets.appRadioGroup,
           child: AppRadioGroup<String>(
             label: 'Select Primary Cache Tier Strategy:',
             groupValue: _radioVal,
@@ -189,6 +195,7 @@ class _InputsSectionState extends State<InputsSection> {
           title: 'AppSwitch',
           badgeText: 'Toggle Switch',
           description: 'Adaptive boolean toggle switch with primary label and status description.',
+          codeSnippet: ComponentSnippets.appSwitch,
           child: AppSwitch(
             label: 'Automatic Background Sync',
             description: 'Periodically refresh stale cache entries when network connection is restored.',
@@ -203,6 +210,7 @@ class _InputsSectionState extends State<InputsSection> {
           title: 'AppDropdownSelect',
           badgeText: 'Dropdown Picker',
           description: 'Themed dropdown picker with item icons, floating label, and custom option builders.',
+          codeSnippet: ComponentSnippets.appDropdownSelect,
           child: AppDropdownSelect<String>(
             label: 'Data Storage Backend',
             hint: 'Choose storage driver',
@@ -235,6 +243,7 @@ class _InputsSectionState extends State<InputsSection> {
           title: 'AppSlider',
           badgeText: 'Value Slider',
           description: 'Continuous or stepped value slider with min/max labels, division ticks, and live readout badge.',
+          codeSnippet: ComponentSnippets.appSlider,
           child: AppSlider(
             label: 'Cache Memory Limit (MB)',
             value: _sliderVal,
@@ -252,6 +261,7 @@ class _InputsSectionState extends State<InputsSection> {
           title: 'AppDatePickerField',
           badgeText: 'Date Picker',
           description: 'Read-only text field triggering Flutter showDatePicker with formatted ISO date string representation.',
+          codeSnippet: ComponentSnippets.appDatePickerField,
           child: AppDatePickerField(
             label: 'Filter Posts By Date',
             hint: 'Select target date',
@@ -267,6 +277,7 @@ class _InputsSectionState extends State<InputsSection> {
           title: 'AppSearchInput',
           badgeText: 'Search Bar',
           description: 'Search field with search icon prefix and dynamic clear button suffix when text is entered.',
+          codeSnippet: ComponentSnippets.appSearchInput,
           child: AppSearchInput(
             controller: _searchCtrl,
             hint: 'Search repository entities by title or tag...',

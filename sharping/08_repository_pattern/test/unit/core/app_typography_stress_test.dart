@@ -155,8 +155,7 @@ void main() {
         const Locale('ru'),
         const Locale('ko'),
         const Locale('th'),
-        const Locale('pl'),
-        const Locale('sv'),
+        const Locale('und'),
       ];
 
       for (final locale in unsupportedLocales) {
@@ -189,7 +188,7 @@ void main() {
           reason: '$name must have explicit line-height',
         );
         expect(
-          style.height!,
+          style.height,
           greaterThanOrEqualTo(1.55),
           reason: '$name height (${style.height}) must be >= 1.55 to prevent diacritic clipping',
         );

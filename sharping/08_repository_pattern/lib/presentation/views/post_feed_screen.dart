@@ -7,9 +7,11 @@ import '../../core/design_system/components/app_text_field.dart';
 import '../../core/design_system/responsive/responsive_layout.dart';
 import '../../core/design_system/tokens/app_colors.dart';
 import '../../core/design_system/tokens/app_spacing.dart';
+import '../../l10n/app_localizations.dart';
 import '../view_models/post_view_model.dart';
 import '../view_models/theme_view_model.dart';
 import 'design_system_showcase_screen.dart';
+import 'widgets/app_language_switcher.dart';
 import 'widgets/create_post_dialog.dart';
 import 'widgets/post_card_widget.dart';
 
@@ -48,6 +50,7 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
   Widget build(BuildContext context) {
     final postVm = context.watch<PostViewModel>();
     final themeVm = context.watch<ThemeViewModel>();
+    final l10n = AppLocalizations.of(context);
 
     if (postVm.snackbarMessage != null) {
       final msg = postVm.snackbarMessage!;
@@ -61,8 +64,19 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Organization Boilerplate'),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l10n?.postsFeedTitle ?? 'Posts Feed'),
+            const Text(
+              'Organization Boilerplate',
+              style: TextStyle(fontSize: 10, color: AppColors.gray500),
+            ),
+          ],
+        ),
         actions: [
+          const AppLanguageSwitcher(),
           IconButton(
             key: const Key('btn_open_showcase'),
             icon: const Icon(Icons.palette_outlined),
@@ -79,17 +93,17 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
           ),
           IconButton(
             icon: Icon(themeVm.isDarkMode ? Icons.light_mode : Icons.dark_mode),
-            tooltip: 'Toggle Light/Dark Theme',
+            tooltip: l10n?.toggleTheme ?? 'Toggle Light/Dark Theme',
             onPressed: themeVm.toggleTheme,
           ),
           IconButton(
             icon: const Icon(Icons.cleaning_services_outlined),
-            tooltip: 'Clear L1 RAM Cache',
+            tooltip: l10n?.clearCache ?? 'Clear L1 RAM Cache',
             onPressed: postVm.clearMemoryCache,
           ),
           IconButton(
             icon: const Icon(Icons.refresh),
-            tooltip: 'Force Cloud Refresh',
+            tooltip: l10n?.refresh ?? 'Force Cloud Refresh',
             onPressed: () => postVm.fetchPosts(forceRefresh: true),
           ),
         ],
@@ -100,7 +114,7 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
           onSubmit: postVm.createPost,
         ),
         icon: const Icon(Icons.add),
-        label: const Text('New Post'),
+        label: Text(l10n?.newPost ?? 'New Post'),
       ),
       body: Column(
         children: [
@@ -150,11 +164,12 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
             padding: const EdgeInsets.all(AppSpacing.md),
             child: AppTextField(
               controller: _searchController,
-              hintText: 'Search posts by title, body, or author...',
+              hintText: l10n?.searchHint ?? 'Search posts by title, body, or author...',
               prefixIcon: const Icon(Icons.search),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear, size: 18),
+                      tooltip: l10n?.clearSearch ?? 'Clear search',
                       onPressed: () {
                         _searchController.clear();
                         postVm.setSearchQuery('');
@@ -165,14 +180,14 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
             ),
           ),
           Expanded(
-            child: _buildBody(postVm),
+            child: _buildBody(postVm, l10n),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildBody(PostViewModel vm) {
+  Widget _buildBody(PostViewModel vm, AppLocalizations? l10n) {
     if (vm.isLoading) {
       return const AppLoader(message: 'Querying repository caching cascade...');
     }
@@ -196,13 +211,13 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
               children: [
                 const Icon(Icons.inbox_outlined, size: 64, color: AppColors.gray400),
                 const SizedBox(height: AppSpacing.md),
-                const Text(
-                  'No posts found.',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.gray500),
+                Text(
+                  l10n?.noPostsFound ?? 'No posts found.',
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.gray500),
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 AppButton(
-                  label: 'Create First Post',
+                  label: l10n?.createFirstPost ?? 'Create First Post',
                   variant: AppButtonVariant.secondary,
                   onPressed: () => CreatePostDialog.show(
                     context,

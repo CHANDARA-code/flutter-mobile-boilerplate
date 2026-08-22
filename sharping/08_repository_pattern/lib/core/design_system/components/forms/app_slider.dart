@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
 
@@ -68,7 +69,12 @@ class AppSlider extends StatelessWidget {
                 min: min,
                 max: max,
                 divisions: divisions,
-                onChanged: enabled ? onChanged : null,
+                onChanged: enabled
+                    ? (v) {
+                        AppHaptics.light();
+                        onChanged?.call(v);
+                      }
+                    : null,
                 activeColor: enabled ? appTheme.primary : appTheme.disabled,
                 inactiveColor: appTheme.inputBorder,
               ),

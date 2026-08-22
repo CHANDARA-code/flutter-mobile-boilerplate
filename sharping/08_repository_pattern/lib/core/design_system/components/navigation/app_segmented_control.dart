@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../theme/app_theme_extension.dart';
 import '../../tokens/app_colors.dart';
+import '../../tokens/app_curves.dart';
+import '../../tokens/app_durations.dart';
+import '../../tokens/app_haptics.dart';
 import '../../tokens/app_radius.dart';
 import '../../tokens/app_spacing.dart';
 import '../../tokens/app_typography.dart';
@@ -49,9 +52,13 @@ class AppSegmentedControl extends StatelessWidget {
               label: seg.label,
               button: true,
               child: GestureDetector(
-                onTap: () => onChanged(i),
+                onTap: () {
+                  AppHaptics.selection();
+                  onChanged(i);
+                },
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 150),
+                  duration: AppDurations.fast,
+                  curve: AppCurves.standard,
                   margin: const EdgeInsets.all(2),
                   decoration: BoxDecoration(
                     color: isSelected ? appTheme.primary : Colors.transparent,

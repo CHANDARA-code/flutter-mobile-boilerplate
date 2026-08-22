@@ -46,9 +46,9 @@
 ## Milestones
 | # | Name | Scope | Dependencies | Status |
 |---|------|-------|-------------|--------|
-| M1 | Fonts & Locale-Aware Typography | R1, R2 (Font files in `assets/fonts/`, `pubspec.yaml`, `AppTypography` fallbacks and `forLocale()`) | none | IN_PROGRESS |
-| M2 | Chinese Localization & 3-Way Switcher | R3 (`app_zh.arb`, `AppLocalizationsZh`, `LocaleViewModel`, 3-way switcher on Showcase & Feed) | M1 | PLANNED |
-| M3 | Centralized Motion & Haptic Tokens | R4 (`AppMotion`, `AppDurations`, `AppCurves`, `AppHaptics`, component integrations) | none | PLANNED |
+| M1 | Fonts & Locale-Aware Typography | R1, R2 (Font files in `assets/fonts/`, `pubspec.yaml`, `AppTypography` fallbacks and `forLocale()`) | none | DONE |
+| M2 | Chinese Localization & 3-Way Switcher | R3 (`app_zh.arb`, `AppLocalizationsZh`, `LocaleViewModel`, 3-way switcher on Showcase & Feed) | M1 | DONE |
+| M3 | Centralized Motion & Haptic Tokens | R4 (`AppMotion`, `AppDurations`, `AppCurves`, `AppHaptics`, component integrations) | none | IN_PROGRESS |
 | M4 | Global Toast Overlay & Showcase 54 Snippets | R5 (`AppToast` service, `navigatorKey`, 1-click copy on all 54 components) | M3 | PLANNED |
 | M5 | E2E Testing, Static Analysis & Final Audit | R6 (Full automated test suite, 100% flutter test pass rate, 0 issues on dart analyze) | M1, M2, M3, M4 | PLANNED |
 

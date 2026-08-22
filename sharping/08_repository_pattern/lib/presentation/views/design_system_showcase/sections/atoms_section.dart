@@ -5,6 +5,7 @@ import '../../../../core/design_system/theme/app_theme_extension.dart';
 import '../../../../core/design_system/tokens/app_colors.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../data/component_snippets.dart';
 import '../widgets/component_preview_card.dart';
 
 /// Layer 2 Showcase: Atoms & Basic UI Elements (8 components).
@@ -56,6 +57,7 @@ class _AtomsSectionState extends State<AtomsSection> {
           title: 'AppButton',
           badgeText: 'Interactive Buttons',
           description: 'Primary, secondary, outline, ghost, and danger buttons across sm, md, and lg sizes.',
+          codeSnippet: ComponentSnippets.appButton,
           actions: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -147,6 +149,7 @@ class _AtomsSectionState extends State<AtomsSection> {
           title: 'AppIconButton',
           badgeText: 'Icon Actions',
           description: 'Filled, ghost, and outline icon buttons with tooltips, semantic labels, and tap targets >= 48px.',
+          codeSnippet: ComponentSnippets.appIconButton,
           child: Wrap(
             spacing: AppSpacing.md,
             runSpacing: AppSpacing.md,
@@ -199,6 +202,7 @@ class _AtomsSectionState extends State<AtomsSection> {
           title: 'AppText',
           badgeText: 'Typography Ladder',
           description: 'Strict typography tokens dynamically resolving theme light/dark foreground colors.',
+          codeSnippet: ComponentSnippets.appText,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -224,6 +228,7 @@ class _AtomsSectionState extends State<AtomsSection> {
           title: 'AppBadge',
           badgeText: 'Status & Cache Tags',
           description: 'Pill badges representing semantic status and multi-tier telemetry (RAM L1, Disk L2, Cloud L3).',
+          codeSnippet: ComponentSnippets.appBadge,
           child: Wrap(
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
@@ -245,6 +250,7 @@ class _AtomsSectionState extends State<AtomsSection> {
           title: 'AppAvatar',
           badgeText: 'User Profile',
           description: 'Circular user avatar supporting 5 sizes (xs 24px to xl 72px) with image and initials fallbacks.',
+          codeSnippet: ComponentSnippets.appAvatar,
           child: Wrap(
             spacing: AppSpacing.md,
             runSpacing: AppSpacing.md,
@@ -270,6 +276,7 @@ class _AtomsSectionState extends State<AtomsSection> {
           title: 'AppChip',
           badgeText: 'Filter & Action Chips',
           description: 'Pill chips supporting soft, outlined, and filled styles with multi-select and delete callbacks.',
+          codeSnippet: ComponentSnippets.appChip,
           child: Wrap(
             spacing: AppSpacing.sm,
             runSpacing: AppSpacing.sm,
@@ -302,6 +309,7 @@ class _AtomsSectionState extends State<AtomsSection> {
           title: 'AppStatusDot',
           badgeText: 'Live Indicator',
           description: 'Real-time status indicators (online, offline, away, busy, unknown) with radar pulse ring animation.',
+          codeSnippet: ComponentSnippets.appStatusDot,
           actions: ChoiceChip(
             label: const Text('Pulse'),
             selected: _showPulse,
@@ -351,6 +359,7 @@ class _AtomsSectionState extends State<AtomsSection> {
           title: 'AppIcon',
           badgeText: 'Semantic Icons',
           description: 'Accessibility-wrapped IconData rendering with dynamic theme color fallback.',
+          codeSnippet: ComponentSnippets.appIcon,
           child: Wrap(
             spacing: AppSpacing.lg,
             runSpacing: AppSpacing.md,
