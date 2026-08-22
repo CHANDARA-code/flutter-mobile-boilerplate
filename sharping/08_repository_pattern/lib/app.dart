@@ -4,9 +4,12 @@ import 'package:repository_pattern/core/design_system/theme/app_theme.dart';
 import 'package:repository_pattern/core/flavors/flavor_banner.dart';
 import 'package:repository_pattern/core/flavors/flavor_config.dart';
 import 'package:repository_pattern/core/observability/observability_service.dart';
+import 'package:repository_pattern/core/services/app_toast_service.dart';
 import 'package:repository_pattern/datasources/post_local_datasource.dart';
 import 'package:repository_pattern/datasources/post_memory_cache.dart';
 import 'package:repository_pattern/datasources/post_remote_datasource.dart';
+import 'package:repository_pattern/l10n/app_localizations.dart';
+import 'package:repository_pattern/presentation/view_models/locale_view_model.dart';
 import 'package:repository_pattern/presentation/view_models/post_view_model.dart';
 import 'package:repository_pattern/presentation/view_models/theme_view_model.dart';
 import 'package:repository_pattern/presentation/views/design_system_showcase_screen.dart';
@@ -48,22 +51,30 @@ class RepositoryApp extends StatelessWidget {
         ChangeNotifierProvider<ThemeViewModel>(
           create: (_) => ThemeViewModel(),
         ),
+        ChangeNotifierProvider<LocaleViewModel>(
+          create: (_) => LocaleViewModel(),
+        ),
         ChangeNotifierProvider<PostViewModel>(
           create: (_) => PostViewModel(repository: activeRepo),
         ),
       ],
-      child: Consumer<ThemeViewModel>(
-        builder: (context, themeVm, _) {
+      child: Consumer2<ThemeViewModel, LocaleViewModel>(
+        builder: (context, themeVm, localeVm, _) {
           return MaterialApp(
             title: title,
             debugShowCheckedModeBanner: false,
+            scaffoldMessengerKey: AppToastService.messengerKey,
             builder: FlavorBanner.builder(),
             theme: AppTheme.light,
             darkTheme: AppTheme.dark,
             themeMode: themeVm.themeMode,
+            locale: localeVm.locale,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: home ?? const PostFeedScreen(),
             routes: {
-              DesignSystemShowcaseScreen.routeName: (context) => const DesignSystemShowcaseScreen(),
+              DesignSystemShowcaseScreen.routeName: (context) =>
+                  const DesignSystemShowcaseScreen(),
             },
           );
         },
@@ -71,3 +82,4 @@ class RepositoryApp extends StatelessWidget {
     );
   }
 }
+

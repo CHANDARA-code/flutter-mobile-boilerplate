@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../tokens/app_colors.dart';
 import '../tokens/app_radius.dart';
+import '../tokens/app_typography.dart';
 import 'app_theme_extension.dart';
 
 abstract class AppTheme {
@@ -22,6 +23,9 @@ abstract class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       colorScheme: colorScheme,
+      fontFamily: 'Inter',
+      fontFamilyFallback: AppTypography.fallbackChain,
+      textTheme: AppTypography.forLocale(const Locale('en')).toTextTheme(),
       scaffoldBackgroundColor: AppColors.gray50,
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.white,
@@ -65,6 +69,9 @@ abstract class AppTheme {
       useMaterial3: true,
       brightness: Brightness.dark,
       colorScheme: colorScheme,
+      fontFamily: 'Inter',
+      fontFamilyFallback: AppTypography.fallbackChain,
+      textTheme: AppTypography.forLocale(const Locale('en')).toTextTheme(),
       scaffoldBackgroundColor: AppColors.gray950,
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.gray900,
