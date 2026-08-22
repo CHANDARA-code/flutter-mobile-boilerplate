@@ -11,6 +11,18 @@ class MockLocalDataSource extends Mock implements PostLocalDataSource {}
 class MockMemoryCache extends Mock implements PostMemoryCache {}
 
 void main() {
+  setUpAll(() {
+    registerFallbackValue(
+      PostModel(
+        id: 'fallback_id',
+        title: 'fallback_title',
+        body: 'fallback_body',
+        author: 'fallback_author',
+        createdAt: DateTime(2026, 1, 1),
+      ),
+    );
+  });
+
   late PostRepositoryImpl repository;
   late MockRemoteDataSource mockRemoteDataSource;
   late MockLocalDataSource mockLocalDataSource;

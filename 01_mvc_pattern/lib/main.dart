@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'controllers/post_controller.dart';
+import 'l10n/app_localizations.dart';
 import 'views/post_list_view.dart';
 
 void main() {
@@ -36,12 +37,14 @@ class _MvcAppState extends State<MvcApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'MVC Architecture Pattern',
+      onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: PostListView(controller: _controller),
     );
   }

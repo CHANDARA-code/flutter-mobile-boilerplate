@@ -1,0 +1,14 @@
+# gradle-wrapper.jar (Tracked for complete native project scaffolding)
+/.gradle
+/captures/
+# /gradlew (Tracked for complete native project scaffolding)
+# /gradlew.bat (Tracked for complete native project scaffolding)
+/local.properties
+GeneratedPluginRegistrant.java
+.cxx/
+
+# Remember to never publicly share your keystore.
+# See https://flutter.dev/to/reference-keystore
+key.properties
+**/*.keystore
+**/*.jks

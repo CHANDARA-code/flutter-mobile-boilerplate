@@ -3,7 +3,7 @@ abstract class Failure {
   final String message;
   final int? code;
 
-  const Failure(this.message, {this.code});
+  const Failure([this.message = 'Failure occurred', this.code]);
 
   @override
   String toString() => '$runtimeType: $message${code != null ? ' (code: $code)' : ''}';

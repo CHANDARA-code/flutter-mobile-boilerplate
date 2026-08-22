@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import '../models/post_model.dart';
 
 /// L1 Cache: Fast in-memory storage (RAM) with TTL expiration
@@ -10,7 +11,7 @@ class PostMemoryCache {
 
   bool get isValid {
     if (_cachedPosts == null || _lastCachedTime == null) return false;
-    return DateTime.now().difference(_lastCachedTime!) < ttl;
+    return clock.now().difference(_lastCachedTime!) < ttl;
   }
 
   List<PostModel>? get() {
@@ -20,7 +21,7 @@ class PostMemoryCache {
 
   void put(List<PostModel> posts) {
     _cachedPosts = List.from(posts);
-    _lastCachedTime = DateTime.now();
+    _lastCachedTime = clock.now();
   }
 
   void invalidate() {
@@ -28,4 +29,3 @@ class PostMemoryCache {
     _lastCachedTime = null;
   }
 }
-

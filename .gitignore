@@ -31,11 +31,11 @@ migrate_working_dir/
 **/build/
 
 # Android related
-**/android/**/gradle-wrapper.jar
+# **/android/**/gradle-wrapper.jar (Tracked for complete native project scaffolding)
 **/android/.gradle
 **/android/captures/
-**/android/gradlew
-**/android/gradlew.bat
+# **/android/gradlew (Tracked for complete native project scaffolding)
+# **/android/gradlew.bat (Tracked for complete native project scaffolding)
 **/android/local.properties
 **/android/**/GeneratedPluginRegistrant.java
 

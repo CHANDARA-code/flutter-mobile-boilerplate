@@ -1,8 +1,8 @@
-gradle-wrapper.jar
+# gradle-wrapper.jar (Tracked for complete native project scaffolding)
 /.gradle
 /captures/
-/gradlew
-/gradlew.bat
+# /gradlew (Tracked for complete native project scaffolding)
+# /gradlew.bat (Tracked for complete native project scaffolding)
 /local.properties
 GeneratedPluginRegistrant.java
 .cxx/

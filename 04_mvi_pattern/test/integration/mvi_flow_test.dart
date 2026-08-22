@@ -68,7 +68,7 @@ void main() {
 
       // 1. App Startup
       await tester.pumpWidget(MviApp(store: store));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 50));
 
       // Verify posts are rendered from initial load
       expect(find.byKey(const Key('post_card_post_101')), findsOneWidget);

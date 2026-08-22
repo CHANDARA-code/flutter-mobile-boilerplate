@@ -13,7 +13,7 @@ void main() {
 
       // Launch root MVVM App
       await tester.pumpWidget(MvvmApp(viewModel: viewModel));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 50));
 
       // Step 1: Initial feed loaded
       expect(find.text('Reactive Architecture with MVVM'), findsOneWidget);

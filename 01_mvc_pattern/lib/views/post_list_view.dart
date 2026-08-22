@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../controllers/post_controller.dart';
+import '../l10n/app_localizations.dart';
 import '../models/post_model.dart';
 import 'post_detail_view.dart';
 
@@ -33,6 +34,8 @@ class _PostListViewState extends State<PostListView> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return ListenableBuilder(
       listenable: widget.controller,
       builder: (context, _) {
@@ -40,12 +43,12 @@ class _PostListViewState extends State<PostListView> {
 
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Posts Feed (MVC)'),
+            title: Text(l10n.postsFeedTitle),
             actions: [
               IconButton(
                 key: const Key('refresh_button'),
                 icon: const Icon(Icons.refresh),
-                tooltip: 'Refresh',
+                tooltip: l10n.refresh,
                 onPressed: () => controller.fetchPosts(forceRefresh: true),
               ),
             ],
@@ -59,12 +62,13 @@ class _PostListViewState extends State<PostListView> {
                   key: const Key('search_field'),
                   controller: _searchController,
                   decoration: InputDecoration(
-                    hintText: 'Search posts by title, body, author...',
+                    hintText: l10n.searchHint,
                     prefixIcon: const Icon(Icons.search),
                     suffixIcon: _searchController.text.isNotEmpty
                         ? IconButton(
                             key: const Key('clear_search_button'),
                             icon: const Icon(Icons.clear),
+                            tooltip: l10n.clearSearch,
                             onPressed: () {
                               _searchController.clear();
                               controller.setSearchQuery('');
@@ -110,7 +114,7 @@ class _PostListViewState extends State<PostListView> {
                       TextButton(
                         key: const Key('retry_button'),
                         onPressed: () => controller.retry(),
-                        child: const Text('Retry'),
+                        child: Text(l10n.retry),
                       ),
                     ],
                   ),
@@ -118,13 +122,13 @@ class _PostListViewState extends State<PostListView> {
 
               // Main Feed Body
               Expanded(
-                child: _buildFeedBody(controller),
+                child: _buildFeedBody(context, controller, l10n),
               ),
             ],
           ),
           floatingActionButton: FloatingActionButton(
             key: const Key('create_post_fab'),
-            tooltip: 'Create Post',
+            tooltip: l10n.createPost,
             onPressed: () => _showCreatePostDialog(context, controller),
             child: const Icon(Icons.add),
           ),
@@ -133,7 +137,7 @@ class _PostListViewState extends State<PostListView> {
     );
   }
 
-  Widget _buildFeedBody(PostController controller) {
+  Widget _buildFeedBody(BuildContext context, PostController controller, AppLocalizations l10n) {
     if (controller.isLoading && controller.posts.isEmpty) {
       return const Center(
         child: CircularProgressIndicator(
@@ -151,8 +155,8 @@ class _PostListViewState extends State<PostListView> {
             const SizedBox(height: 12.0),
             Text(
               controller.searchQuery.isNotEmpty
-                  ? 'No posts found matching "${controller.searchQuery}"'
-                  : 'No posts available.',
+                  ? l10n.noPostsFoundMatching(controller.searchQuery)
+                  : l10n.noPostsAvailable,
               key: const Key('empty_state'),
               style: const TextStyle(fontSize: 16.0, color: Colors.grey),
             ),
@@ -167,7 +171,7 @@ class _PostListViewState extends State<PostListView> {
       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
       itemBuilder: (context, index) {
         final post = controller.filteredPosts[index];
-        return _buildPostCard(context, post, controller);
+        return _buildPostCard(context, post, controller, l10n);
       },
     );
   }
@@ -176,6 +180,7 @@ class _PostListViewState extends State<PostListView> {
     BuildContext context,
     PostModel post,
     PostController controller,
+    AppLocalizations l10n,
   ) {
     return Card(
       key: Key('post_card_${post.id}'),
@@ -235,7 +240,7 @@ class _PostListViewState extends State<PostListView> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'By ${post.author}',
+                    l10n.byAuthor(post.author),
                     key: Key('post_author_${post.id}'),
                     style: TextStyle(
                       fontSize: 12.0,
@@ -268,6 +273,7 @@ class _PostListViewState extends State<PostListView> {
   }
 
   void _showCreatePostDialog(BuildContext context, PostController controller) {
+    final l10n = AppLocalizations.of(context)!;
     final titleCtrl = TextEditingController();
     final authorCtrl = TextEditingController();
     final bodyCtrl = TextEditingController();
@@ -276,7 +282,7 @@ class _PostListViewState extends State<PostListView> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         key: const Key('create_post_dialog'),
-        title: const Text('Create New Post'),
+        title: Text(l10n.createPostTitle),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -284,18 +290,18 @@ class _PostListViewState extends State<PostListView> {
               TextField(
                 key: const Key('post_title_input'),
                 controller: titleCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Title',
-                  hintText: 'Enter post title',
+                decoration: InputDecoration(
+                  labelText: l10n.titleFieldLabel,
+                  hintText: l10n.titleFieldHint,
                 ),
               ),
               const SizedBox(height: 8.0),
               TextField(
                 key: const Key('post_author_input'),
                 controller: authorCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Author',
-                  hintText: 'Enter your name',
+                decoration: InputDecoration(
+                  labelText: l10n.authorFieldLabel,
+                  hintText: l10n.authorFieldHint,
                 ),
               ),
               const SizedBox(height: 8.0),
@@ -303,9 +309,9 @@ class _PostListViewState extends State<PostListView> {
                 key: const Key('post_body_input'),
                 controller: bodyCtrl,
                 maxLines: 3,
-                decoration: const InputDecoration(
-                  labelText: 'Content',
-                  hintText: 'Enter post body',
+                decoration: InputDecoration(
+                  labelText: l10n.contentFieldLabel,
+                  hintText: l10n.contentFieldHint,
                 ),
               ),
             ],
@@ -315,7 +321,7 @@ class _PostListViewState extends State<PostListView> {
           TextButton(
             key: const Key('dialog_cancel_button'),
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           ElevatedButton(
             key: const Key('dialog_save_button'),
@@ -333,7 +339,7 @@ class _PostListViewState extends State<PostListView> {
                 Navigator.of(dialogContext).pop();
               }
             },
-            child: const Text('Save'),
+            child: Text(l10n.save),
           ),
         ],
       ),

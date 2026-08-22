@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../controllers/post_controller.dart';
+import '../l10n/app_localizations.dart';
 import '../models/post_model.dart';
 
 /// PostDetailView renders the complete content and actions for a single post.
@@ -15,6 +16,8 @@ class PostDetailView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
@@ -26,7 +29,7 @@ class PostDetailView extends StatelessWidget {
 
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Post Detail'),
+            title: Text(l10n.postDetailTitle),
             actions: [
               IconButton(
                 key: const Key('detail_favorite_button'),
@@ -62,7 +65,7 @@ class PostDetailView extends StatelessWidget {
                     const Icon(Icons.person_outline, size: 16.0, color: Colors.grey),
                     const SizedBox(width: 4.0),
                     Text(
-                      'By ${currentPost.author}',
+                      l10n.byAuthor(currentPost.author),
                       key: const Key('detail_author'),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             color: Colors.grey[700],
@@ -82,7 +85,7 @@ class PostDetailView extends StatelessWidget {
                 ),
                 const SizedBox(height: 8.0),
                 Text(
-                  'Created: ${currentPost.createdAt.toLocal().toString().split('.')[0]}',
+                  l10n.createdDate(currentPost.createdAt.toLocal().toString().split('.')[0]),
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey),
                 ),
                 const Divider(height: 32.0),
@@ -102,17 +105,19 @@ class PostDetailView extends StatelessWidget {
   }
 
   void _showDeleteConfirmation(BuildContext context, String postId) {
+    final l10n = AppLocalizations.of(context)!;
+
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
         key: const Key('delete_confirm_dialog'),
-        title: const Text('Delete Post'),
-        content: const Text('Are you sure you want to delete this post?'),
+        title: Text(l10n.deletePostTitle),
+        content: Text(l10n.deletePostConfirm),
         actions: [
           TextButton(
             key: const Key('dialog_cancel_delete_button'),
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           ElevatedButton(
             key: const Key('dialog_confirm_delete_button'),
@@ -122,7 +127,7 @@ class PostDetailView extends StatelessWidget {
               controller.deletePost(postId);
               Navigator.of(context).pop();
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.white)),
+            child: Text(l10n.delete, style: const TextStyle(color: Colors.white)),
           ),
         ],
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../contracts/post_view_contract.dart';
+import '../l10n/app_localizations.dart';
 import '../models/post_model.dart';
 import '../presenters/post_presenter.dart';
 
@@ -88,9 +89,11 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
   @override
   void showPostCreatedSuccess(PostModel post) {
     if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
+    final msg = l10n != null ? l10n.postCreatedSuccess(post.title) : 'Created: ${post.title}';
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Created: ${post.title}'),
+        content: Text(msg),
         duration: const Duration(seconds: 2),
       ),
     );
@@ -104,9 +107,11 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
   @override
   void showPostDeleted(String postId) {
     if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
+    final msg = l10n != null ? l10n.postDeletedSuccess : 'Post deleted successfully';
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Post deleted successfully'),
+      SnackBar(
+        content: Text(msg),
         duration: const Duration(seconds: 2),
       ),
     );
@@ -116,14 +121,16 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Posts Feed (MVP)'),
+        title: Text(l10n.postsFeedTitle),
         actions: [
           IconButton(
             key: const Key('refresh_button'),
             icon: const Icon(Icons.refresh),
-            tooltip: 'Refresh',
+            tooltip: l10n.refresh,
             onPressed: () => _presenter.loadPosts(forceRefresh: true),
           ),
         ],
@@ -137,12 +144,13 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
               key: const Key('search_field'),
               controller: _searchController,
               decoration: InputDecoration(
-                hintText: 'Search posts in MVP...',
+                hintText: l10n.searchHint,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
                         key: const Key('clear_search_button'),
                         icon: const Icon(Icons.clear),
+                        tooltip: l10n.clearSearch,
                         onPressed: () {
                           _searchController.clear();
                           _presenter.searchPosts('');
@@ -189,7 +197,7 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
                   TextButton(
                     key: const Key('retry_button'),
                     onPressed: () => _presenter.retry(),
-                    child: const Text('Retry'),
+                    child: Text(l10n.retry),
                   ),
                 ],
               ),
@@ -197,20 +205,20 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
 
           // Main Feed Body
           Expanded(
-            child: _buildFeedBody(),
+            child: _buildFeedBody(l10n),
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton(
         key: const Key('create_post_fab'),
-        tooltip: 'Create Post',
-        onPressed: () => _showCreatePostDialog(context),
+        tooltip: l10n.createPost,
+        onPressed: () => _showCreatePostDialog(context, l10n),
         child: const Icon(Icons.add),
       ),
     );
   }
 
-  Widget _buildFeedBody() {
+  Widget _buildFeedBody(AppLocalizations l10n) {
     if (_isLoading && _posts.isEmpty) {
       return const Center(
         child: CircularProgressIndicator(
@@ -220,16 +228,16 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
     }
 
     if (_isEmpty && _errorMessage == null) {
-      return const Center(
+      return Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.inbox, size: 64.0, color: Colors.grey),
-            SizedBox(height: 12.0),
+            const Icon(Icons.inbox, size: 64.0, color: Colors.grey),
+            const SizedBox(height: 12.0),
             Text(
-              'No posts found.',
-              key: Key('empty_state'),
-              style: TextStyle(fontSize: 16.0, color: Colors.grey),
+              l10n.noPostsFound,
+              key: const Key('empty_state'),
+              style: const TextStyle(fontSize: 16.0, color: Colors.grey),
             ),
           ],
         ),
@@ -242,12 +250,12 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return _buildPostCard(context, post);
+        return _buildPostCard(context, post, l10n);
       },
     );
   }
 
-  Widget _buildPostCard(BuildContext context, PostModel post) {
+  Widget _buildPostCard(BuildContext context, PostModel post, AppLocalizations l10n) {
     return Card(
       key: Key('post_card_${post.id}'),
       margin: const EdgeInsets.symmetric(vertical: 6.0),
@@ -299,7 +307,7 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'By ${post.author}',
+                  l10n.byAuthor(post.author),
                   key: Key('post_author_${post.id}'),
                   style: TextStyle(
                     fontSize: 12.0,
@@ -330,7 +338,7 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
     );
   }
 
-  void _showCreatePostDialog(BuildContext context) {
+  void _showCreatePostDialog(BuildContext context, AppLocalizations l10n) {
     final titleCtrl = TextEditingController();
     final authorCtrl = TextEditingController();
     final bodyCtrl = TextEditingController();
@@ -339,7 +347,7 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
       context: context,
       builder: (dialogContext) => AlertDialog(
         key: const Key('create_post_dialog'),
-        title: const Text('Create Post (MVP)'),
+        title: Text(l10n.createPostTitle),
         content: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -347,18 +355,18 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
               TextField(
                 key: const Key('post_title_input'),
                 controller: titleCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Title',
-                  hintText: 'Enter title',
+                decoration: InputDecoration(
+                  labelText: l10n.titleFieldLabel,
+                  hintText: l10n.titleFieldHint,
                 ),
               ),
               const SizedBox(height: 8.0),
               TextField(
                 key: const Key('post_author_input'),
                 controller: authorCtrl,
-                decoration: const InputDecoration(
-                  labelText: 'Author',
-                  hintText: 'Enter author',
+                decoration: InputDecoration(
+                  labelText: l10n.authorFieldLabel,
+                  hintText: l10n.authorFieldHint,
                 ),
               ),
               const SizedBox(height: 8.0),
@@ -366,9 +374,9 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
                 key: const Key('post_body_input'),
                 controller: bodyCtrl,
                 maxLines: 3,
-                decoration: const InputDecoration(
-                  labelText: 'Body',
-                  hintText: 'Enter body',
+                decoration: InputDecoration(
+                  labelText: l10n.contentFieldLabel,
+                  hintText: l10n.contentFieldHint,
                 ),
               ),
             ],
@@ -378,7 +386,7 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
           TextButton(
             key: const Key('dialog_cancel_button'),
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           ElevatedButton(
             key: const Key('dialog_save_button'),
@@ -396,7 +404,7 @@ class _PostScreenState extends State<PostScreen> implements PostViewContract {
                 Navigator.of(dialogContext).pop();
               }
             },
-            child: const Text('Save'),
+            child: Text(l10n.save),
           ),
         ],
       ),

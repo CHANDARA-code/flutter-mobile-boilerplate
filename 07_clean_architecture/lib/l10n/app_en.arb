@@ -1,0 +1,239 @@
+{
+  "@@locale": "en",
+  "appTitle": "Flutter Architecture Boilerplate",
+  "@appTitle": {
+    "description": "Main application title"
+  },
+  "postsFeedTitle": "Posts Feed",
+  "@postsFeedTitle": {
+    "description": "Title displayed on the posts feed screen"
+  },
+  "postDetailTitle": "Post Detail",
+  "@postDetailTitle": {
+    "description": "Title displayed on the post detail screen"
+  },
+  "refresh": "Refresh",
+  "@refresh": {
+    "description": "Tooltip and action label for refreshing data"
+  },
+  "searchHint": "Search posts by title, body, author...",
+  "@searchHint": {
+    "description": "Placeholder text inside the search bar"
+  },
+  "clearSearch": "Clear search",
+  "@clearSearch": {
+    "description": "Tooltip and action label for clearing search input"
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Button label to retry a failed operation"
+  },
+  "tryAgain": "Try Again",
+  "@tryAgain": {
+    "description": "Alternative button label to retry an operation"
+  },
+  "createPost": "Create Post",
+  "@createPost": {
+    "description": "Action label for creating a post"
+  },
+  "newPost": "New Post",
+  "@newPost": {
+    "description": "Label for new post"
+  },
+  "createPostTitle": "Create New Post",
+  "@createPostTitle": {
+    "description": "Dialog title for creating a post"
+  },
+  "noPostsAvailable": "No posts available.",
+  "@noPostsAvailable": {
+    "description": "Message shown when the post list is empty"
+  },
+  "noPostsFound": "No posts found.",
+  "@noPostsFound": {
+    "description": "Message shown when search returns no matching posts"
+  },
+  "noPostsFoundMatching": "No posts found matching \"{query}\"",
+  "@noPostsFoundMatching": {
+    "description": "Message shown when search query produces no matches",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "Flutter"
+      }
+    }
+  },
+  "byAuthor": "By {author}",
+  "@byAuthor": {
+    "description": "Author attribution prefix",
+    "placeholders": {
+      "author": {
+        "type": "String",
+        "example": "Alice Johnson"
+      }
+    }
+  },
+  "anonymous": "Anonymous",
+  "@anonymous": {
+    "description": "Fallback author name when author is unknown"
+  },
+  "createdDate": "Created: {date}",
+  "@createdDate": {
+    "description": "Timestamp indicating when the post was created",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "2026-01-15 10:30"
+      }
+    }
+  },
+  "deletePostTitle": "Delete Post",
+  "@deletePostTitle": {
+    "description": "Title of delete confirmation dialog"
+  },
+  "deletePostConfirm": "Are you sure you want to delete this post?",
+  "@deletePostConfirm": {
+    "description": "Content of delete confirmation dialog"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Button label to cancel a dialog or action"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "Button label to save a created or edited item"
+  },
+  "delete": "Delete",
+  "@delete": {
+    "description": "Button label to confirm deletion"
+  },
+  "publish": "Publish",
+  "@publish": {
+    "description": "Button label to publish an item"
+  },
+  "publishPost": "Publish Post",
+  "@publishPost": {
+    "description": "Action label to publish a new post"
+  },
+  "createFirstPost": "Create your first post",
+  "@createFirstPost": {
+    "description": "Prompt encouraging the user to create their first post"
+  },
+  "titleFieldLabel": "Title",
+  "@titleFieldLabel": {
+    "description": "Label for the post title input field"
+  },
+  "titleFieldHint": "Enter post title",
+  "@titleFieldHint": {
+    "description": "Placeholder for the post title input field"
+  },
+  "authorFieldLabel": "Author",
+  "@authorFieldLabel": {
+    "description": "Label for the post author input field"
+  },
+  "authorFieldHint": "Enter your name",
+  "@authorFieldHint": {
+    "description": "Placeholder for the post author input field"
+  },
+  "contentFieldLabel": "Content",
+  "@contentFieldLabel": {
+    "description": "Label for the post body/content input field"
+  },
+  "contentFieldHint": "Enter post body",
+  "@contentFieldHint": {
+    "description": "Placeholder for the post body/content input field"
+  },
+  "validationError": "Please fill in all required fields",
+  "@validationError": {
+    "description": "Validation error shown when required inputs are empty"
+  },
+  "postCreatedSuccess": "Created: {title}",
+  "@postCreatedSuccess": {
+    "description": "Snackbar message indicating post was successfully created",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Mastering Flutter"
+      }
+    }
+  },
+  "postDeletedSuccess": "Post deleted successfully",
+  "@postDeletedSuccess": {
+    "description": "Snackbar message indicating post was deleted"
+  },
+  "errorLoadingPosts": "Failed to load posts. Please try again.",
+  "@errorLoadingPosts": {
+    "description": "Error banner message when fetching posts fails"
+  },
+  "somethingWentWrong": "Something went wrong",
+  "@somethingWentWrong": {
+    "description": "Generic error description"
+  },
+  "toggleTheme": "Toggle Theme",
+  "@toggleTheme": {
+    "description": "Tooltip and label for toggling dark/light theme"
+  },
+  "clearCache": "Clear Cache",
+  "@clearCache": {
+    "description": "Button label to clear local cache"
+  },
+  "cacheClearedSuccess": "Cache cleared successfully",
+  "@cacheClearedSuccess": {
+    "description": "Snackbar message when local cache is cleared"
+  },
+  "onlineStatus": "Online",
+  "@onlineStatus": {
+    "description": "Badge text indicating network is connected"
+  },
+  "offlineStatus": "Offline",
+  "@offlineStatus": {
+    "description": "Badge text indicating offline cache mode"
+  },
+  "onlineDescription": "Connected to live network API",
+  "@onlineDescription": {
+    "description": "Description of online network connectivity"
+  },
+  "offlineDescription": "Operating in offline local cache mode",
+  "@offlineDescription": {
+    "description": "Description of offline storage status"
+  },
+  "loginTitle": "Sign In",
+  "@loginTitle": {
+    "description": "Title for sign in screen"
+  },
+  "loginButton": "Log In",
+  "@loginButton": {
+    "description": "Button text to submit credentials"
+  },
+  "emailLabel": "Email",
+  "@emailLabel": {
+    "description": "Label for email field"
+  },
+  "passwordLabel": "Password",
+  "@passwordLabel": {
+    "description": "Label for password field"
+  },
+  "profileTitle": "User Profile",
+  "@profileTitle": {
+    "description": "Title for profile screen"
+  },
+  "logout": "Log Out",
+  "@logout": {
+    "description": "Action label to log out"
+  },
+  "moduleIsolationStatus": "Module Isolation Status",
+  "@moduleIsolationStatus": {
+    "description": "Status title for modular isolation verification"
+  },
+  "moduleIsolationSubtitle": "Dynamically loaded modular packages",
+  "@moduleIsolationSubtitle": {
+    "description": "Subtitle describing modular dynamic loading"
+  },
+  "loadedModules": "Loaded Modules",
+  "@loadedModules": {
+    "description": "Section header for loaded architecture modules"
+  },
+  "loadedModulesList": "Active Architecture Modules",
+  "@loadedModulesList": {
+    "description": "Description of active modular architecture list"
+  }
+}

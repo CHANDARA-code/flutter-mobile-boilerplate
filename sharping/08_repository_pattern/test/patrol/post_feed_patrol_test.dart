@@ -7,33 +7,41 @@ import 'package:repository_pattern/datasources/post_remote_datasource.dart';
 import 'package:repository_pattern/repositories/post_repository_impl.dart';
 
 void main() {
-  testWidgets('Patrol E2E: User navigates feed, searches post, toggles theme and favorite', (tester) async {
-    final repository = PostRepositoryImpl(
-      remoteDataSource: PostRemoteDataSource(),
-      localDataSource: PostLocalDataSource(),
-      memoryCache: PostMemoryCache(ttl: const Duration(seconds: 15)),
-    );
+  group('Patrol-Style E2E User Flow Tests', () {
+    testWidgets('Completes full feed navigation and theme toggling workflow', (tester) async {
+      final repo = PostRepositoryImpl(
+        remoteDataSource: PostRemoteDataSource(),
+        localDataSource: PostLocalDataSource(),
+        memoryCache: PostMemoryCache(ttl: const Duration(seconds: 30)),
+      );
 
-    await tester.pumpWidget(RepositoryApp(repository: repository));
-    await tester.pumpAndSettle();
-
-    // 1. Verify AppBar and feed elements
-    expect(find.text('Organization Boilerplate'), findsOneWidget);
-    expect(find.text('Online Mode (Cloud L3 Active)'), findsOneWidget);
-
-    // 2. Clear Search
-    final searchField = find.byType(TextField);
-    if (searchField.evaluate().isNotEmpty) {
-      await tester.enterText(searchField, 'Offline');
+      await tester.pumpWidget(RepositoryApp(repository: repo));
       await tester.pumpAndSettle();
-    }
 
-    // 3. Toggle Light/Dark Theme
-    final themeToggle = find.byIcon(Icons.light_mode);
-    if (themeToggle.evaluate().isNotEmpty) {
-      await tester.tap(themeToggle);
+      // 1. Verify Feed loaded
+      expect(find.text('Organization Boilerplate'), findsOneWidget);
+
+      // 2. Toggle Theme
+      final themeBtn = find.byTooltip('Toggle Light/Dark Theme');
+      expect(themeBtn, findsOneWidget);
+      await tester.tap(themeBtn);
       await tester.pumpAndSettle();
-    }
+
+      // 3. Search Posts
+      final searchInput = find.byType(TextField);
+      await tester.enterText(searchInput, 'Architecture');
+      await tester.pumpAndSettle();
+
+      // 4. Reset Search
+      await tester.enterText(searchInput, '');
+      await tester.pumpAndSettle();
+
+      // 5. Toggle Online/Offline
+      final onlineSwitch = find.byType(Switch);
+      await tester.tap(onlineSwitch);
+      await tester.pumpAndSettle();
+
+      expect(repo.isOnline, isFalse);
+    });
   });
 }
-

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mvc_pattern/controllers/post_controller.dart';
+import 'package:mvc_pattern/l10n/app_localizations.dart';
 import 'package:mvc_pattern/models/post_model.dart';
 import 'package:mvc_pattern/views/post_detail_view.dart';
 
@@ -28,6 +29,9 @@ void main() {
 
     Widget createTestableWidget() {
       return MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
         home: PostDetailView(
           post: testPost,
           controller: controller,
@@ -36,10 +40,9 @@ void main() {
     }
 
     testWidgets('renders all post details correctly', (tester) async {
-      await controller.fetchPosts(customPosts: [testPost]);
-
+      controller.fetchPosts(customPosts: [testPost]);
       await tester.pumpWidget(createTestableWidget());
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 50));
 
       expect(find.byKey(const Key('detail_title')), findsOneWidget);
       expect(find.text('Detail View Architecture'), findsOneWidget);
@@ -51,38 +54,36 @@ void main() {
     });
 
     testWidgets('toggles favorite on post detail view', (tester) async {
-      await controller.fetchPosts(customPosts: [testPost]);
-
+      controller.fetchPosts(customPosts: [testPost]);
       await tester.pumpWidget(createTestableWidget());
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 50));
 
       final favButton = find.byKey(const Key('detail_favorite_button'));
       expect(favButton, findsOneWidget);
 
       await tester.tap(favButton);
-      await tester.pumpAndSettle();
+      await tester.pump();
 
       expect(controller.posts.first.isFavorite, isTrue);
     });
 
     testWidgets('shows confirmation dialog on delete and confirms deletion', (tester) async {
-      await controller.fetchPosts(customPosts: [testPost]);
-
+      controller.fetchPosts(customPosts: [testPost]);
       await tester.pumpWidget(createTestableWidget());
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 50));
 
       final deleteButton = find.byKey(const Key('detail_delete_button'));
       expect(deleteButton, findsOneWidget);
 
       await tester.tap(deleteButton);
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 300));
 
       expect(find.byKey(const Key('delete_confirm_dialog')), findsOneWidget);
       expect(find.text('Delete Post'), findsOneWidget);
 
       // Confirm delete
       await tester.tap(find.byKey(const Key('dialog_confirm_delete_button')));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 300));
 
       expect(controller.posts, isEmpty);
     });

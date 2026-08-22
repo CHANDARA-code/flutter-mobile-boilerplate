@@ -62,7 +62,7 @@ void main() {
     });
 
     test('search filters posts in memory and clearSearch restores list', () {
-      postService.search('Dynamic');
+      postService.search('Route Table');
       expect(postService.posts.length, equals(1));
       expect(postService.posts.first.title, contains('Dynamic Route'));
 

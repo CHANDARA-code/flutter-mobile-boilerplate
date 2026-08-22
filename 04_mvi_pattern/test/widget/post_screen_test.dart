@@ -105,7 +105,7 @@ void main() {
 
       // Tap retry button
       await tester.tap(find.byKey(const Key('retry_button')));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 50));
 
       expect(find.byKey(const Key('error_banner')), findsNothing);
       expect(find.byKey(const Key('post_card_1')), findsOneWidget);

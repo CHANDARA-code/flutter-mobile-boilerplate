@@ -10,6 +10,16 @@ class MockRemoteDataSource extends Mock implements PostRemoteDataSource {}
 class MockLocalDataSource extends Mock implements PostLocalDataSource {}
 
 void main() {
+  setUpAll(() {
+    registerFallbackValue(PostModel(
+      id: 'fallback',
+      title: 'fallback',
+      body: 'fallback',
+      author: 'fallback',
+      createdAt: DateTime(2026, 1, 1),
+    ));
+  });
+
   late PostRepositoryImpl repository;
   late MockRemoteDataSource mockRemoteDataSource;
   late MockLocalDataSource mockLocalDataSource;

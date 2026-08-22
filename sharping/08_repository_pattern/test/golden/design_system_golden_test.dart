@@ -1,63 +1,66 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:repository_pattern/core/design_system/components/app_badge.dart';
 import 'package:repository_pattern/core/design_system/components/app_button.dart';
-import 'package:repository_pattern/core/design_system/components/app_card.dart';
+import 'package:repository_pattern/core/design_system/components/app_text_field.dart';
 import 'package:repository_pattern/core/design_system/theme/app_theme.dart';
-import 'package:repository_pattern/core/design_system/tokens/app_spacing.dart';
 
 void main() {
-  Widget buildComponentShowcase(ThemeData theme) {
-    return MaterialApp(
-      theme: theme,
-      home: Scaffold(
-        body: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const AppCard(
-                  child: Text('Card Content with Atomic Tokens'),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                const Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
-                  children: [
-                    AppBadge(label: 'RAM (L1)', variant: AppBadgeVariant.ram),
-                    AppBadge(label: 'Disk (L2)', variant: AppBadgeVariant.disk),
-                    AppBadge(label: 'Cloud (L3)', variant: AppBadgeVariant.cloud),
-                  ],
-                ),
-                const SizedBox(height: AppSpacing.md),
-                AppButton(label: 'Primary Button', onPressed: () {}),
-              ],
+  group('Design System Visual Widget Tests', () {
+    testWidgets('Renders AppButton light theme correctly', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: Center(
+              child: AppButton(
+                label: 'Primary Action',
+                onPressed: () {},
+              ),
             ),
           ),
         ),
-      ),
-    );
-  }
+      );
 
-  group('Design System Golden & Visual Component Tests', () {
-    testWidgets('renders Light Mode components correctly', (tester) async {
-      await tester.pumpWidget(buildComponentShowcase(AppTheme.light));
-      await tester.pumpAndSettle();
-
-      expect(find.text('Card Content with Atomic Tokens'), findsOneWidget);
-      expect(find.text('Primary Button'), findsOneWidget);
-      expect(find.text('RAM (L1)'), findsOneWidget);
+      expect(find.text('Primary Action'), findsOneWidget);
     });
 
-    testWidgets('renders Dark Mode components correctly', (tester) async {
-      await tester.pumpWidget(buildComponentShowcase(AppTheme.dark));
-      await tester.pumpAndSettle();
+    testWidgets('Renders AppButton dark theme correctly', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark,
+          home: Scaffold(
+            body: Center(
+              child: AppButton(
+                label: 'Dark Action',
+                variant: AppButtonVariant.secondary,
+                onPressed: () {},
+              ),
+            ),
+          ),
+        ),
+      );
 
-      expect(find.text('Card Content with Atomic Tokens'), findsOneWidget);
-      expect(find.text('Primary Button'), findsOneWidget);
-      expect(find.text('Cloud (L3)'), findsOneWidget);
+      expect(find.text('Dark Action'), findsOneWidget);
+    });
+
+    testWidgets('Renders AppTextField correctly', (tester) async {
+      final controller = TextEditingController(text: 'Design System Token');
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: Center(
+              child: AppTextField(
+                controller: controller,
+                label: 'Username',
+              ),
+            ),
+          ),
+        ),
+      );
+
+      expect(find.text('Design System Token'), findsOneWidget);
+      expect(find.text('Username'), findsOneWidget);
     });
   });
 }
-

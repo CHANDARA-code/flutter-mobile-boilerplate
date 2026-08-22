@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:modular_pattern/app_module.dart';
 import 'package:modular_pattern/core/modular_core.dart';

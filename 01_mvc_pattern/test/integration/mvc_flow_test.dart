@@ -7,7 +7,7 @@ void main() {
   group('MVC Full User Flow Integration Test (R4)', () {
     testWidgets('Complete user journey: Boot -> Seed -> Search -> Filter -> Favorite -> Create -> Detail -> Delete',
         (tester) async {
-      final controller = PostController();
+      final controller = PostController()..fetchPosts();
 
       // Launch full app
       await tester.pumpWidget(MvcApp(controller: controller));

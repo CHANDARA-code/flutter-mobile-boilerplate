@@ -11,7 +11,7 @@ void main() {
 
       // Launch root MVP app
       await tester.pumpWidget(MvpApp(presenter: presenter));
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 50));
 
       // Step 1: Initial feed loaded
       expect(find.text('Mastering Model-View-Presenter in Flutter'), findsOneWidget);
