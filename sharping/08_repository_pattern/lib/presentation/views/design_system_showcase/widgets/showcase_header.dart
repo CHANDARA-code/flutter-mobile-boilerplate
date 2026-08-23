@@ -21,10 +21,11 @@ class ShowcaseHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.appTheme;
     final showcaseVm = context.watch<ShowcaseViewModel>();
+    final spacing = context.responsiveSpacing;
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
+      padding: EdgeInsets.symmetric(
+        horizontal: spacing.contentPadding,
         vertical: AppSpacing.sm,
       ),
       decoration: BoxDecoration(

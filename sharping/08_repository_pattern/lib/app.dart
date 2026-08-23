@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:repository_pattern/core/design_system/theme/app_theme.dart';
+import 'package:repository_pattern/core/design_system/tokens/app_text_scaler.dart';
 import 'package:repository_pattern/core/flavors/flavor_banner.dart';
 import 'package:repository_pattern/core/flavors/flavor_config.dart';
 import 'package:repository_pattern/core/observability/observability_service.dart';
@@ -79,7 +80,22 @@ class RepositoryApp extends StatelessWidget {
             scaffoldMessengerKey: AppToastService.messengerKey,
             title: title,
             debugShowCheckedModeBanner: false,
-            builder: FlavorBanner.builder(),
+            // Compose: (1) clamp textScaler globally, (2) apply FlavorBanner
+            builder: (context, child) {
+              // R1: Clamp device accessibility text scale to safe range [0.85×–1.4×].
+              // This respects the user's accessibility preference while preventing
+              // component overflow at extreme scale factors.
+              final clampedScaler = AppTextScaler.clamp(
+                MediaQuery.textScalerOf(context),
+              );
+              final scaledChild = MediaQuery(
+                data: MediaQuery.of(context).copyWith(textScaler: clampedScaler),
+                child: child ?? const SizedBox.shrink(),
+              );
+              // Chain FlavorBanner on top
+              final flavorBuilder = FlavorBanner.builder();
+              return flavorBuilder(context, scaledChild);
+            },
             locale: localeVm.locale,
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
