@@ -7,9 +7,8 @@ import '../../core/design_system/components/app_text_field.dart';
 import '../../core/design_system/responsive/responsive_layout.dart';
 import '../../core/design_system/tokens/app_colors.dart';
 import '../../core/design_system/tokens/app_spacing.dart';
-import '../../l10n/app_localizations.dart';
+import '../../core/extensions/extensions.dart';
 import '../view_models/post_view_model.dart';
-import '../view_models/theme_view_model.dart';
 import 'design_system_showcase_screen.dart';
 import 'widgets/app_language_switcher.dart';
 import 'widgets/create_post_dialog.dart';
@@ -41,23 +40,21 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
 
   void _handleSnackbar(String message) {
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
-    );
+    context.showInfo(message);
   }
 
   @override
   Widget build(BuildContext context) {
-    final postVm = context.watch<PostViewModel>();
-    final themeVm = context.watch<ThemeViewModel>();
-    final l10n = AppLocalizations.of(context);
+    final snackbarMsg = context.selectPost((vm) => vm.snackbarMessage);
+    final isOnline = context.selectPost((vm) => vm.isOnline);
+    final isDarkMode = context.isDarkMode;
+    final l10n = context.l10n;
 
-    if (postVm.snackbarMessage != null) {
-      final msg = postVm.snackbarMessage!;
+    if (snackbarMsg != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
-          _handleSnackbar(msg);
-          postVm.clearSnackbarMessage();
+          _handleSnackbar(snackbarMsg);
+          context.read<PostViewModel>().clearSnackbarMessage();
         }
       });
     }
@@ -68,7 +65,7 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(l10n?.postsFeedTitle ?? 'Posts Feed'),
+            Text(l10n.postsFeedTitle),
             const Text(
               'Organization Boilerplate',
               style: TextStyle(fontSize: 10, color: AppColors.gray500),
@@ -92,42 +89,42 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
             },
           ),
           IconButton(
-            icon: Icon(themeVm.isDarkMode ? Icons.light_mode : Icons.dark_mode),
-            tooltip: l10n?.toggleTheme ?? 'Toggle Light/Dark Theme',
-            onPressed: themeVm.toggleTheme,
+            icon: Icon(isDarkMode ? Icons.light_mode : Icons.dark_mode),
+            tooltip: l10n.toggleTheme,
+            onPressed: context.toggleTheme,
           ),
           IconButton(
             icon: const Icon(Icons.cleaning_services_outlined),
-            tooltip: l10n?.clearCache ?? 'Clear L1 RAM Cache',
-            onPressed: postVm.clearMemoryCache,
+            tooltip: l10n.clearCache,
+            onPressed: () => context.read<PostViewModel>().clearMemoryCache(),
           ),
           IconButton(
             icon: const Icon(Icons.refresh),
-            tooltip: l10n?.refresh ?? 'Force Cloud Refresh',
-            onPressed: () => postVm.fetchPosts(forceRefresh: true),
+            tooltip: l10n.refresh,
+            onPressed: () => context.refreshPosts(),
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => CreatePostDialog.show(
           context,
-          onSubmit: postVm.createPost,
+          onSubmit: context.read<PostViewModel>().createPost,
         ),
         icon: const Icon(Icons.add),
-        label: Text(l10n?.newPost ?? 'New Post'),
+        label: Text(l10n.newPost),
       ),
       body: Column(
         children: [
           Container(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.sm),
-            color: postVm.isOnline
-                ? (themeVm.isDarkMode ? Colors.green.shade900 : Colors.green.shade50)
-                : (themeVm.isDarkMode ? Colors.deepOrange.shade900 : Colors.orange.shade50),
+            color: isOnline
+                ? (isDarkMode ? Colors.green.shade900 : Colors.green.shade50)
+                : (isDarkMode ? Colors.deepOrange.shade900 : Colors.orange.shade50),
             child: Row(
               children: [
                 Icon(
-                  postVm.isOnline ? Icons.cloud_done : Icons.cloud_off,
-                  color: postVm.isOnline ? AppColors.success : AppColors.error,
+                  isOnline ? Icons.cloud_done : Icons.cloud_off,
+                  color: isOnline ? AppColors.success : AppColors.error,
                   size: 20,
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -136,15 +133,15 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        postVm.isOnline ? 'Online Mode (Cloud L3 Active)' : 'Offline Mode (Local L2 Disk Fallback)',
+                        isOnline ? 'Online Mode (Cloud L3 Active)' : 'Offline Mode (Local L2 Disk Fallback)',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 13,
-                          color: postVm.isOnline ? AppColors.success : AppColors.error,
+                          color: isOnline ? AppColors.success : AppColors.error,
                         ),
                       ),
                       Text(
-                        postVm.isOnline
+                        isOnline
                             ? 'Multi-tier cache active: L1 RAM ➔ L2 Disk ➔ L3 Cloud'
                             : 'Repository automatically serves requests from local persistence',
                         style: const TextStyle(fontSize: 11, color: AppColors.gray500),
@@ -153,9 +150,9 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
                   ),
                 ),
                 Switch.adaptive(
-                  value: postVm.isOnline,
+                  value: isOnline,
                   activeTrackColor: AppColors.success,
-                  onChanged: postVm.setOnlineMode,
+                  onChanged: (val) => context.read<PostViewModel>().setOnlineMode(val),
                 ),
               ],
             ),
@@ -164,43 +161,44 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
             padding: const EdgeInsets.all(AppSpacing.md),
             child: AppTextField(
               controller: _searchController,
-              hintText: l10n?.searchHint ?? 'Search posts by title, body, or author...',
+              hintText: l10n.searchHint,
               prefixIcon: const Icon(Icons.search),
               suffixIcon: _searchController.text.isNotEmpty
                   ? IconButton(
                       icon: const Icon(Icons.clear, size: 18),
-                      tooltip: l10n?.clearSearch ?? 'Clear search',
+                      tooltip: l10n.clearSearch,
                       onPressed: () {
                         _searchController.clear();
-                        postVm.setSearchQuery('');
+                        context.read<PostViewModel>().setSearchQuery('');
                       },
                     )
                   : null,
-              onChanged: postVm.setSearchQuery,
+              onChanged: (val) => context.read<PostViewModel>().setSearchQuery(val),
             ),
           ),
           Expanded(
-            child: _buildBody(postVm, l10n),
+            child: _buildBody(context),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildBody(PostViewModel vm, AppLocalizations? l10n) {
-    if (vm.isLoading) {
+  Widget _buildBody(BuildContext context) {
+    if (context.isPostsLoading) {
       return const AppLoader(message: 'Querying repository caching cascade...');
     }
 
-    if (vm.errorMessage != null) {
+    final postError = context.postError;
+    if (postError != null) {
       return AppErrorView(
         title: 'Repository Fetch Failed',
-        message: vm.errorMessage!,
-        onRetry: () => vm.fetchPosts(forceRefresh: true),
+        message: postError,
+        onRetry: () => context.refreshPosts(),
       );
     }
 
-    final posts = vm.posts;
+    final posts = context.selectPost((vm) => vm.posts);
     if (posts.isEmpty) {
       return SingleChildScrollView(
         child: Center(
@@ -212,16 +210,16 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
                 const Icon(Icons.inbox_outlined, size: 64, color: AppColors.gray400),
                 const SizedBox(height: AppSpacing.md),
                 Text(
-                  l10n?.noPostsFound ?? 'No posts found.',
+                  context.l10n.noPostsFound,
                   style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.gray500),
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 AppButton(
-                  label: l10n?.createFirstPost ?? 'Create First Post',
+                  label: context.l10n.createFirstPost,
                   variant: AppButtonVariant.secondary,
                   onPressed: () => CreatePostDialog.show(
                     context,
-                    onSubmit: vm.createPost,
+                    onSubmit: context.read<PostViewModel>().createPost,
                   ),
                 ),
               ],
@@ -240,8 +238,8 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
           final post = posts[index];
           return PostCardWidget(
             post: post,
-            onToggleFavorite: () => vm.toggleFavorite(post.id),
-            onDelete: () => vm.deletePost(post.id),
+            onToggleFavorite: () => context.read<PostViewModel>().toggleFavorite(post.id),
+            onDelete: () => context.read<PostViewModel>().deletePost(post.id),
           );
         },
       ),
@@ -258,8 +256,8 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
           final post = posts[index];
           return PostCardWidget(
             post: post,
-            onToggleFavorite: () => vm.toggleFavorite(post.id),
-            onDelete: () => vm.deletePost(post.id),
+            onToggleFavorite: () => context.read<PostViewModel>().toggleFavorite(post.id),
+            onDelete: () => context.read<PostViewModel>().deletePost(post.id),
           );
         },
       ),
@@ -275,8 +273,8 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
           final post = posts[index];
           return PostCardWidget(
             post: post,
-            onToggleFavorite: () => vm.toggleFavorite(post.id),
-            onDelete: () => vm.deletePost(post.id),
+            onToggleFavorite: () => context.read<PostViewModel>().toggleFavorite(post.id),
+            onDelete: () => context.read<PostViewModel>().deletePost(post.id),
           );
         },
       ),

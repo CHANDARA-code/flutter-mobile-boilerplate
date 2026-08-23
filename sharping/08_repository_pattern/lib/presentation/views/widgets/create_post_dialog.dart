@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import '../../../core/design_system/components/app_dialog.dart';
 import '../../../core/design_system/components/app_text_field.dart';
 import '../../../core/design_system/tokens/app_spacing.dart';
-import '../../../l10n/app_localizations.dart';
+import '../../../core/extensions/extensions.dart';
 
 class CreatePostDialog extends StatefulWidget {
-
   const CreatePostDialog({super.key, required this.onSubmit});
   final Future<bool> Function(String title, String body, String author) onSubmit;
 
@@ -39,9 +38,8 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
   }
 
   Future<void> _submit() async {
-    final l10n = AppLocalizations.of(context);
     if (_titleController.text.trim().isEmpty || _bodyController.text.trim().isEmpty) {
-      setState(() => _error = l10n?.validationError ?? 'Please fill in all required fields');
+      setState(() => _error = context.l10n.validationError);
       return;
     }
 
@@ -67,11 +65,11 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+    final l10n = context.l10n;
     return AppDialog(
-      title: l10n?.createPostTitle ?? 'Create New Post',
-      confirmLabel: l10n?.publish ?? 'Publish',
-      cancelLabel: l10n?.cancel ?? 'Cancel',
+      title: l10n.createPostTitle,
+      confirmLabel: l10n.publish,
+      cancelLabel: l10n.cancel,
       isConfirmLoading: _isLoading,
       onConfirm: _submit,
       onCancel: () => Navigator.pop(context),
@@ -93,20 +91,20 @@ class _CreatePostDialogState extends State<CreatePostDialog> {
             ],
             AppTextField(
               controller: _titleController,
-              label: l10n?.titleFieldLabel ?? 'Title',
-              hintText: l10n?.titleFieldHint ?? 'Enter post title',
+              label: l10n.titleFieldLabel,
+              hintText: l10n.titleFieldHint,
             ),
             const SizedBox(height: AppSpacing.md),
             AppTextField(
               controller: _authorController,
-              label: l10n?.authorFieldLabel ?? 'Author',
-              hintText: l10n?.authorFieldHint ?? 'Enter your name',
+              label: l10n.authorFieldLabel,
+              hintText: l10n.authorFieldHint,
             ),
             const SizedBox(height: AppSpacing.md),
             AppTextField(
               controller: _bodyController,
-              label: l10n?.contentFieldLabel ?? 'Content',
-              hintText: l10n?.contentFieldHint ?? 'Enter post body',
+              label: l10n.contentFieldLabel,
+              hintText: l10n.contentFieldHint,
               maxLines: 3,
             ),
           ],

@@ -107,9 +107,17 @@ class AppThemeExtension extends ThemeExtension<AppThemeExtension> {
       disabled: Color.lerp(disabled, other.disabled, t) ?? disabled,
     );
   }
+
+  /// Retrieves the [AppThemeExtension] from the ambient [ThemeData] or defaults to [AppThemeExtension.light].
+  static AppThemeExtension of(BuildContext context) {
+    return Theme.of(context).extension<AppThemeExtension>() ??
+        AppThemeExtension.light();
+  }
 }
 
 extension AppThemeContext on BuildContext {
-  AppThemeExtension get appTheme =>
-      Theme.of(this).extension<AppThemeExtension>() ?? AppThemeExtension.light();
+  AppThemeExtension get appTheme => AppThemeExtension.of(this);
 }
+
+
+

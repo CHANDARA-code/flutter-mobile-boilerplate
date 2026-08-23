@@ -1,169 +1,114 @@
-# Project: Enterprise Design System Sharpening (Repository Pattern)
+# Project: BuildContext Extensions for Provider & Presentation Refactoring
 
 ## Architecture
-- **Layer 1: Core Design System Tokens & Assets** (`lib/core/design_system/tokens/`, `assets/fonts/`):
-  - Local font assets (Inter, KantumruyPro, NotoSansSC, Roboto, Battambang).
-  - `AppTypography`: multi-script fallback chains (`['Inter', 'KantumruyPro', 'NotoSansSC', 'Roboto', 'sans-serif']`) and `AppTypography.forLocale(Locale locale)` for script-adaptive line-heights and letter-spacing.
-  - `AppMotion`: `AppDurations` (fast: 150ms, normal: 250ms, slow: 400ms) and `AppCurves` (emphasized, decelerate, spring).
-  - `AppHaptics`: platform haptic feedback wrappers (`selection()`, `light()`, `medium()`, `heavy()`, `success()`, `warning()`, `error()`).
-- **Layer 2: Localization & State** (`lib/l10n/`, `lib/presentation/view_models/`):
-  - 3-language ARB definitions (`app_en.arb`, `app_km.arb`, `app_zh.arb`) with 53 complete keys.
-  - Committed `AppLocalizations`, `AppLocalizationsEn`, `AppLocalizationsKm`, and `AppLocalizationsZh`.
-  - `LocaleViewModel`: reactive locale switching (`en`, `km`, `zh`) integrated with `MaterialApp`.
-  - 3-way language switcher in Showcase screen header and Post Feed app bar.
-- **Layer 3: Global Services & Components** (`lib/core/design_system/components/feedback/`, `lib/core/design_system/components/`):
-  - `AppToast`: context-less overlay manager with `GlobalKey<NavigatorState>` registered in `MaterialApp`.
-  - Component token integration: motion and haptics wired into interactive controls and animated containers.
-- **Layer 4: Showcase Gallery & Developer Experience** (`lib/presentation/views/design_system_showcase/`):
-  - `ComponentPreviewCard` with 1-click code copying, tactile haptic response, and toast confirmation.
-  - All 54 components across 7 layers equipped with production-ready Dart invocation code snippets.
-- **Layer 5: Automated Testing & Quality Assurance** (`test/`):
-  - Unit and widget tests across all new modules and features.
-  - 100% test execution pass rate on `flutter test` and 0 issues on `dart analyze`.
+This project delivers an enterprise-grade `BuildContext` extensions library for Provider in `08_repository_pattern`, offering React Hook-style 1-line syntax for Localization, Theme & Design System tokens, Global Toasts, and Fine-Grained ViewModel Selectors. It enforces Provider's Golden Rule (`watch`/`select` for build tree subscriptions, `read` for callback actions) and eliminates verbose boilerplate.
+
+### Module Boundaries & Data Flow
+- `lib/core/extensions/context_extensions.dart`: Defines extensions on `BuildContext` partitioned into 4 domains:
+  1. Localization (`l10n`, `locale`, `currentLanguageCode`, `cycleLocale()`, `setLocale()`)
+  2. Theme & Design System (`appTheme`, `isDarkMode`, `toggleTheme()`, `setThemeMode()`)
+  3. Global Toasts (`showSuccess()`, `showError()`, `showWarning()`, `showInfo()`, `dismissToast()`)
+  4. Fine-Grained Selectors & Actions (`selectPost<T>()`, `isPostsLoading`, `postCount`, `postError`, `refreshPosts()`)
+- `lib/core/extensions/extensions.dart`: Barrel export file.
+- `lib/presentation/view_models/`: `LocaleViewModel`, `ThemeViewModel`, `PostViewModel`.
+- `lib/presentation/views/`: Refactored presentation widgets using 1-line extensions.
+- `test/unit/core/context_extensions_test.dart`: Unit test suite.
+- `test/widget/core/context_extensions_widget_test.dart`: Widget test suite with rebuild isolation verification.
+- `test/widget/core/context_extensions_adversarial_challenger_test.dart`: Adversarial stress tests (selectors & concurrency).
+- `test/widget/core/context_extensions_adversarial_stress_test.dart`: Adversarial stress tests (theme, locale & toasts).
 
 ## Feature Inventory
 | # | Feature | Description | Milestone | Source |
 |---|---------|-------------|-----------|--------|
-| 1 | Bundled Local Fonts | TTF font assets for EN (Inter, Roboto), KM (KantumruyPro, Battambang), ZH (NotoSansSC) in `assets/fonts/` | M1 | ORIGINAL_REQUEST §R1 |
-| 2 | `pubspec.yaml` Font Manifest | Explicit `flutter: fonts:` registration for all families and weights | M1 | ORIGINAL_REQUEST §R1 |
-| 3 | Fallback Chains in `AppTypography` | Multi-script `fontFamilyFallback` chains across all static text styles | M1 | ORIGINAL_REQUEST §R2 |
-| 4 | `AppTypography.forLocale()` | Script-adaptive line-heights (Khmer >= 1.55, CJK 1.35-1.5), tracking, and `AppTypographyData` | M1 | ORIGINAL_REQUEST §R2 |
-| 5 | Chinese ARB Catalog | `lib/l10n/app_zh.arb` with all 53 localized keys matching EN and KM | M2 | ORIGINAL_REQUEST §R3 |
-| 6 | `AppLocalizationsZh` & Generator | `AppLocalizationsZh` class and updated `AppLocalizations` supporting `[Locale('en'), Locale('km'), Locale('zh')]` | M2 | ORIGINAL_REQUEST §R3 |
-| 7 | `LocaleViewModel` & `MaterialApp` Binding | Reactive locale state management and delegates wired into `lib/app.dart` | M2 | ORIGINAL_REQUEST §R3 |
-| 8 | 3-Way Language Switcher | 3-way toggle (EN / KM / ZH) on Showcase header and Post Feed app bar | M2 | ORIGINAL_REQUEST §R3 |
-| 9 | Localized View Binding | Bind PostFeedScreen, PostCardWidget, and CreatePostDialog to `AppLocalizations` | M2 | ORIGINAL_REQUEST §R3 |
-| 10 | Motion Tokens (`AppMotion`) | Standard `AppDurations` (fast, normal, slow) and `AppCurves` (emphasized, decelerate, spring) | M3 | ORIGINAL_REQUEST §R4 |
-| 11 | Haptic Tokens (`AppHaptics`) | Safe haptic feedback wrappers (`selection()`, `light()`, `success()`, `error()`, etc.) | M3 | ORIGINAL_REQUEST §R4 |
-| 12 | Component Motion Integration | Refactor accordion, drawer, bottom sheet, segmented control, slider, carousel, skeleton to use `AppMotion` | M3 | ORIGINAL_REQUEST §R4 |
-| 13 | Component Haptic Integration | Wire haptics into buttons, switches, sliders, checkboxes, radio groups, pull-to-refresh | M3 | ORIGINAL_REQUEST §R4 |
-| 14 | Global Toast Manager (`AppToast`) | Context-less overlay toast service with `GlobalKey<NavigatorState>` and animated entry | M4 | ORIGINAL_REQUEST §R5 |
-| 15 | Showcase Code Copy Action | 1-click "Copy Dart Code" action in `ComponentPreviewCard` with clipboard, haptics, and toast | M4 | ORIGINAL_REQUEST §R5 |
-| 16 | Showcase 54 Component Snippets | Supply production-ready invocation snippets for all 54 components across 7 layers | M4 | ORIGINAL_REQUEST §R5 |
-| 17 | Automated Unit & Widget Tests | Test suite covering fonts, typography, zh l10n, motion, haptics, toast overlay, and showcase copy | M5 | ORIGINAL_REQUEST §R6 |
-| 18 | 100% Test Pass Rate & 0 Analyze Issues | Verify full test suite passes with 0 failures and `dart analyze` reports 0 issues | M5 | ORIGINAL_REQUEST §R6 |
+| 1 | `context.l10n` | Non-null `AppLocalizations` getter subscribing to locale | M1 | ORIGINAL_REQUEST §R1.1 |
+| 2 | `context.locale` | Watched active `Locale` from `LocaleViewModel` | M1 | ORIGINAL_REQUEST §R1.1 |
+| 3 | `context.currentLanguageCode` | Watched language code string (`'en'`, `'km'`, `'zh'`) | M1 | ORIGINAL_REQUEST §R1.1 |
+| 4 | `context.cycleLocale()` | Action callback cycling locales (EN -> KM -> ZH -> EN) | M1 | ORIGINAL_REQUEST §R1.1 |
+| 5 | `context.setLocale(Locale)` | Action callback setting explicit locale | M1 | ORIGINAL_REQUEST §R1.1 |
+| 6 | `context.appTheme` | Design system tokens from `AppThemeExtension` | M1 | ORIGINAL_REQUEST §R1.2 |
+| 7 | `context.isDarkMode` | Watched boolean indicating dark mode status | M1 | ORIGINAL_REQUEST §R1.2 |
+| 8 | `context.toggleTheme()` | Action callback toggling light/dark mode | M1 | ORIGINAL_REQUEST §R1.2 |
+| 9 | `context.setThemeMode(ThemeMode)` | Action callback setting explicit theme mode | M1 | ORIGINAL_REQUEST §R1.2 |
+| 10 | `context.showSuccess(msg)` | Toast action displaying success snackbar | M1 | ORIGINAL_REQUEST §R1.3 |
+| 11 | `context.showError(msg)` | Toast action displaying error snackbar | M1 | ORIGINAL_REQUEST §R1.3 |
+| 12 | `context.showWarning(msg)` | Toast action displaying warning snackbar | M1 | ORIGINAL_REQUEST §R1.3 |
+| 13 | `context.showInfo(msg)` | Toast action displaying info snackbar | M1 | ORIGINAL_REQUEST §R1.3 |
+| 14 | `context.selectPost<T>(selector)` | Fine-grained selector on `PostViewModel` | M1 | ORIGINAL_REQUEST §R1.4 |
+| 15 | `context.isPostsLoading` | Fine-grained boolean selector for `isLoading` | M1 | ORIGINAL_REQUEST §R1.4 |
+| 16 | `context.postCount` | Fine-grained integer selector for post count | M1 | ORIGINAL_REQUEST §R1.4 |
+| 17 | `context.postError` | Fine-grained nullable string selector for error | M1 | ORIGINAL_REQUEST §R1.4 |
+| 18 | `context.refreshPosts()` | Action callback executing `fetchPosts(forceRefresh: true)` | M1 | ORIGINAL_REQUEST §R1.4 |
+| 19 | Refactor `post_feed_screen.dart` | Clean 1-liners for theme, l10n, selectors, toasts | M2 | ORIGINAL_REQUEST §R2 |
+| 20 | Refactor `showcase_header.dart` | Clean 1-liners for theme toggle and dark mode | M2 | ORIGINAL_REQUEST §R2 |
+| 21 | Refactor `component_preview_card.dart` | Clean 1-liner for toast copy feedback | M2 | ORIGINAL_REQUEST §R2 |
+| 22 | Refactor `create_post_dialog.dart` | Clean 1-liners for non-null `context.l10n` | M2 | ORIGINAL_REQUEST §R2 |
+| 23 | Refactor `post_card_widget.dart` | Clean 1-liners for `l10n` and `isDarkMode` | M2 | ORIGINAL_REQUEST §R2 |
+| 24 | Refactor `app_language_switcher.dart` | Clean 1-liners for locale getters and actions | M2 | ORIGINAL_REQUEST §R2 |
+| 25 | Unit test suite | Dedicated unit tests for all extensions & fallback | M3 | ORIGINAL_REQUEST §R3 |
+| 26 | Widget test suite | Dedicated widget tests for reactivity & rebuild isolation | M3 | ORIGINAL_REQUEST §R3 |
+| 27 | 100% Test Pass & 0 Analyzer Issues | Automated test run & static analysis verification | M4 | ORIGINAL_REQUEST §Acceptance Criteria |
 
 ## Milestones
 | # | Name | Scope | Dependencies | Status |
 |---|------|-------|-------------|--------|
-| M1 | Fonts & Locale-Aware Typography | R1, R2 (Font files in `assets/fonts/`, `pubspec.yaml`, `AppTypography` fallbacks and `forLocale()`) | none | DONE |
-| M2 | Chinese Localization & 3-Way Switcher | R3 (`app_zh.arb`, `AppLocalizationsZh`, `LocaleViewModel`, 3-way switcher on Showcase & Feed) | M1 | DONE |
-| M3 | Centralized Motion & Haptic Tokens | R4 (`AppMotion`, `AppDurations`, `AppCurves`, `AppHaptics`, component integrations) | none | IN_PROGRESS |
-| M4 | Global Toast Overlay & Showcase 54 Snippets | R5 (`AppToast` service, `navigatorKey`, 1-click copy on all 54 components) | M3 | PLANNED |
-| M5 | E2E Testing, Static Analysis & Final Audit | R6 (Full automated test suite, 100% flutter test pass rate, 0 issues on dart analyze) | M1, M2, M3, M4 | PLANNED |
+| M1 | Core Extensions Library | `lib/core/extensions/context_extensions.dart`, barrel `extensions.dart`, `LocaleViewModel.cycleLocale()` | none | DONE |
+| M2 | Presentation Widgets Refactoring | Refactor 6 target presentation widgets to use clean 1-liners | M1 | DONE |
+| M3 | Automated Tests (Unit & Widget) | Implement `context_extensions_test.dart` and `context_extensions_widget_test.dart` | M1, M2 | DONE |
+| M4 | Final Quality Gate & Forensic Audit | Challengers, Reviewers, Forensic Auditor, full test execution & dart analyze | M3 | DONE |
 
 ## Interface Contracts
-
-### `AppTypography` Contract
+### `BuildContext` Extensions Contract (`lib/core/extensions/context_extensions.dart`)
 ```dart
-abstract class AppTypography {
-  static const List<String> fallbackChain = [
-    'Inter',
-    'KantumruyPro',
-    'NotoSansSC',
-    'Roboto',
-    'sans-serif',
-  ];
-
-  static const TextStyle displayLarge = TextStyle(
-    fontFamily: 'Inter',
-    fontFamilyFallback: fallbackChain,
-    fontSize: 32.0,
-    fontWeight: FontWeight.w800,
-    letterSpacing: -0.75,
-    height: 1.25,
-  );
-  // ... static const titleLarge, titleMedium, bodyLarge, bodyMedium, bodySmall
-
-  static AppTypographyData forLocale(Locale locale);
+extension LocalizationContextExtensions on BuildContext {
+  AppLocalizations get l10n => AppLocalizations.of(this)!;
+  Locale get locale => watch<LocaleViewModel>().locale;
+  String get currentLanguageCode => watch<LocaleViewModel>().currentLanguageCode;
+  void cycleLocale() => read<LocaleViewModel>().cycleLocale();
+  void setLocale(Locale loc) => read<LocaleViewModel>().setLocale(loc);
 }
 
-class AppTypographyData {
-  final String fontFamily;
-  final List<String> fontFamilyFallback;
-  final TextStyle displayLarge;
-  final TextStyle titleLarge;
-  final TextStyle titleMedium;
-  final TextStyle bodyLarge;
-  final TextStyle bodyMedium;
-  final TextStyle bodySmall;
-
-  TextTheme toTextTheme();
-}
-```
-
-### `LocaleViewModel` Contract
-```dart
-class LocaleViewModel extends ChangeNotifier {
-  Locale get locale;
-  List<Locale> get supportedLocales;
-  void setLocale(Locale newLocale);
-  void setLanguageCode(String languageCode);
-}
-```
-
-### `AppMotion` & `AppHaptics` Contract
-```dart
-abstract class AppDurations {
-  static const Duration fast = Duration(milliseconds: 150);
-  static const Duration normal = Duration(milliseconds: 250);
-  static const Duration slow = Duration(milliseconds: 400);
+extension ThemeContextExtensions on BuildContext {
+  AppThemeExtension get appTheme =>
+      Theme.of(this).extension<AppThemeExtension>() ?? AppThemeExtension.light();
+  bool get isDarkMode => watch<ThemeViewModel>().isDarkMode;
+  void toggleTheme() => read<ThemeViewModel>().toggleTheme();
+  void setThemeMode(ThemeMode mode) => read<ThemeViewModel>().setThemeMode(mode);
 }
 
-abstract class AppCurves {
-  static const Curve emphasized = Curves.easeInOutCubicEmphasized;
-  static const Curve decelerate = Curves.easeOutCubic;
-  static const Curve standard = Curves.easeInOutCubic;
-  static const Curve spring = Curves.elasticOut;
+extension ToastContextExtensions on BuildContext {
+  void showSuccess(String message, {Duration duration = const Duration(seconds: 2)}) =>
+      AppToastService.showSuccess(message, duration: duration);
+  void showError(String message, {Duration duration = const Duration(seconds: 3)}) =>
+      AppToastService.showError(message, duration: duration);
+  void showWarning(String message, {Duration duration = const Duration(seconds: 3)}) =>
+      AppToastService.showWarning(message, duration: duration);
+  void showInfo(String message, {Duration duration = const Duration(seconds: 2)}) =>
+      AppToastService.showInfo(message, duration: duration);
+  void dismissToast() => AppToastService.dismiss();
 }
 
-abstract class AppHaptics {
-  static bool enabled = true;
-  static Future<void> selection();
-  static Future<void> light();
-  static Future<void> medium();
-  static Future<void> heavy();
-  static Future<void> success();
-  static Future<void> warning();
-  static Future<void> error();
-  static Future<void> vibrate();
-}
-```
-
-### `AppToast` Contract
-```dart
-enum AppToastType { success, error, warning, info }
-
-class AppToast {
-  static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
-  static void show(String message, {AppToastType type = AppToastType.info, Duration? duration, VoidCallback? onTap});
-  static void showSuccess(String message, {Duration? duration});
-  static void showError(String message, {Duration? duration});
-  static void showWarning(String message, {Duration? duration});
-  static void showInfo(String message, {Duration? duration});
-  static void dismiss();
-}
-```
-
-### `ComponentPreviewCard` Contract
-```dart
-class ComponentPreviewCard extends StatelessWidget {
-  final String title;
-  final String description;
-  final Widget child;
-  final String? badgeText;
-  final Color? badgeColor;
-  final List<Widget>? actions;
-  final String? codeSnippet; // 1-click code copying
+extension PostContextExtensions on BuildContext {
+  T selectPost<T>(T Function(PostViewModel vm) selector) =>
+      select<PostViewModel, T>(selector);
+  bool get isPostsLoading => selectPost((vm) => vm.isLoading);
+  int get postCount => selectPost((vm) => vm.posts.length);
+  String? get postError => selectPost((vm) => vm.errorMessage);
+  Future<void> refreshPosts() =>
+      read<PostViewModel>().fetchPosts(forceRefresh: true);
 }
 ```
 
 ## Code Layout
-- `assets/fonts/`: Bundled TrueType font binaries
-- `lib/core/design_system/tokens/`: `app_typography.dart`, `app_motion.dart`, `app_haptics.dart`, `tokens.dart`
-- `lib/core/design_system/components/feedback/`: `app_toast.dart`, `feedback.dart`
-- `lib/l10n/`: `app_en.arb`, `app_km.arb`, `app_zh.arb`, `app_localizations.dart`, `app_localizations_zh.dart`
-- `lib/presentation/view_models/`: `locale_view_model.dart`
-- `lib/presentation/views/design_system_showcase/`: `widgets/component_preview_card.dart`, `widgets/showcase_header.dart`, `sections/*.dart`
-- `test/unit/`: Unit tests for tokens, localization, view models
-- `test/widget/`: Widget tests for UI components, toast overlay, showcase screen
+- `lib/core/extensions/context_extensions.dart`: Main extension file
+- `lib/core/extensions/extensions.dart`: Barrel export
+- `lib/presentation/view_models/locale_view_model.dart`: Locale ViewModel (`cycleLocale` added)
+- `lib/presentation/views/post_feed_screen.dart`: Main post feed
+- `lib/presentation/views/design_system_showcase/widgets/showcase_header.dart`: Showcase header
+- `lib/presentation/views/design_system_showcase/widgets/component_preview_card.dart`: Preview card
+- `lib/presentation/views/widgets/create_post_dialog.dart`: Post dialog
+- `lib/presentation/views/widgets/post_card_widget.dart`: Post card
+- `lib/presentation/views/widgets/app_language_switcher.dart`: Language switcher
+- `test/unit/core/context_extensions_test.dart`: Unit tests
+- `test/widget/core/context_extensions_widget_test.dart`: Widget tests
+- `test/widget/core/context_extensions_adversarial_challenger_test.dart`: Adversarial tests (selectors & concurrency)
+- `test/widget/core/context_extensions_adversarial_stress_test.dart`: Adversarial tests (theme, locale & toasts)

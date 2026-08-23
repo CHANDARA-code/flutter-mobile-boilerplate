@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/design_system/components/atoms/app_badge.dart';
-import '../../../../core/design_system/theme/app_theme_extension.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../../../../core/extensions/extensions.dart';
 import '../../../view_models/showcase_view_model.dart';
-import '../../../view_models/theme_view_model.dart';
 import '../../widgets/app_language_switcher.dart';
 import '../models/viewport_mode.dart';
 
 /// Top header bar for the Showcase featuring theme toggle, viewport controls, and search filter.
 class ShowcaseHeader extends StatelessWidget {
-
   const ShowcaseHeader({
     super.key,
     this.onBack,
@@ -22,7 +20,6 @@ class ShowcaseHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.appTheme;
-    final themeVm = context.watch<ThemeViewModel>();
     final showcaseVm = context.watch<ShowcaseViewModel>();
 
     return Container(
@@ -90,11 +87,11 @@ class ShowcaseHeader extends StatelessWidget {
                 padding: const EdgeInsets.all(AppSpacing.xs),
                 constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
                 icon: Icon(
-                  themeVm.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                  context.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
                   color: theme.text,
                 ),
-                tooltip: themeVm.isDarkMode ? 'Switch to Light Theme' : 'Switch to Dark Theme',
-                onPressed: themeVm.toggleTheme,
+                tooltip: context.isDarkMode ? 'Switch to Light Theme' : 'Switch to Dark Theme',
+                onPressed: context.toggleTheme,
               ),
             ],
           ),

@@ -107,5 +107,30 @@ void main() {
       expect(viewModel.locale, equals(const Locale('en')));
       expect(notified, isFalse);
     });
+
+    test('cycleLocale cycles en -> km -> zh -> en and notifies listeners', () {
+      var notificationCount = 0;
+      viewModel.addListener(() {
+        notificationCount++;
+      });
+
+      expect(viewModel.locale, equals(const Locale('en')));
+
+      viewModel.cycleLocale();
+      expect(viewModel.locale, equals(const Locale('km')));
+      expect(viewModel.isKhmer, isTrue);
+      expect(notificationCount, equals(1));
+
+      viewModel.cycleLocale();
+      expect(viewModel.locale, equals(const Locale('zh')));
+      expect(viewModel.isChinese, isTrue);
+      expect(notificationCount, equals(2));
+
+      viewModel.cycleLocale();
+      expect(viewModel.locale, equals(const Locale('en')));
+      expect(viewModel.isEnglish, isTrue);
+      expect(notificationCount, equals(3));
+    });
   });
 }
+

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import '../../../core/design_system/tokens/app_spacing.dart';
-import '../../view_models/locale_view_model.dart';
+import '../../../core/extensions/extensions.dart';
 
 /// A 3-way language switcher widget (EN / ខ្មែរ / 中文)
 /// providing quick locale toggling via PopupMenuButton.
@@ -15,9 +14,8 @@ class AppLanguageSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localeVm = Provider.of<LocaleViewModel?>(context, listen: true);
-    final currentCode = localeVm?.currentLanguageCode ?? 'en';
-    final currentLocale = localeVm?.locale ?? const Locale('en');
+    final currentCode = context.currentLanguageCode;
+    final currentLocale = context.locale;
 
     return PopupMenuButton<Locale>(
       key: const Key('btn_language_switcher'),
@@ -30,7 +28,7 @@ class AppLanguageSwitcher extends StatelessWidget {
       ),
       initialValue: currentLocale,
       onSelected: (Locale locale) {
-        localeVm?.setLocale(locale);
+        context.setLocale(locale);
       },
       itemBuilder: (BuildContext context) => <PopupMenuEntry<Locale>>[
         PopupMenuItem<Locale>(

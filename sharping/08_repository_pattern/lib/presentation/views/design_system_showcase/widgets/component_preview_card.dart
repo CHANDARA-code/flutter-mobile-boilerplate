@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../../../../core/design_system/theme/app_theme_extension.dart';
 import '../../../../core/design_system/tokens/app_haptics.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_shadows.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
-import '../../../../core/services/app_toast_service.dart';
+import '../../../../core/extensions/extensions.dart';
 
 /// Reusable presentation container card for showcasing design system components.
 class ComponentPreviewCard extends StatelessWidget {
@@ -35,7 +34,9 @@ class ComponentPreviewCard extends StatelessWidget {
 
     final copyButton = (codeSnippet != null && codeSnippet!.isNotEmpty)
         ? IconButton(
-            key: Key('btn_copy_${title.toLowerCase().replaceAll(RegExp('[^a-z0-9_]'), '_')}'),
+            key: Key(
+              'btn_copy_${title.toLowerCase().replaceAll(RegExp('[^a-z0-9_]'), '_')}',
+            ),
             icon: Icon(
               Icons.copy_rounded,
               size: 18,
@@ -48,7 +49,9 @@ class ComponentPreviewCard extends StatelessWidget {
             onPressed: () async {
               await AppHaptics.light();
               await Clipboard.setData(ClipboardData(text: codeSnippet!));
-              AppToastService.showSuccess('Copied to clipboard!');
+              if (context.mounted) {
+                context.showSuccess('Copied to clipboard!');
+              }
             },
           )
         : null;

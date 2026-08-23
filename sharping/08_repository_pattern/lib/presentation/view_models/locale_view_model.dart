@@ -47,4 +47,14 @@ class LocaleViewModel extends ChangeNotifier {
   void setLanguageCode(String languageCode) {
     setLocale(Locale(languageCode));
   }
+
+  /// Cycles sequentially through supported locales (EN -> KM -> ZH -> EN).
+  void cycleLocale() {
+    final currentIndex = supportedLocales.indexWhere(
+      (loc) => loc.languageCode == _locale.languageCode,
+    );
+    final nextIndex = (currentIndex + 1) % supportedLocales.length;
+    setLocale(supportedLocales[nextIndex]);
+  }
 }
+

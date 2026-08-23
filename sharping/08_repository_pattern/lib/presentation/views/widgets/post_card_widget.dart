@@ -3,11 +3,10 @@ import '../../../core/design_system/components/app_badge.dart';
 import '../../../core/design_system/components/app_card.dart';
 import '../../../core/design_system/tokens/app_colors.dart';
 import '../../../core/design_system/tokens/app_spacing.dart';
-import '../../../l10n/app_localizations.dart';
+import '../../../core/extensions/extensions.dart';
 import '../../../models/post_model.dart';
 
 class PostCardWidget extends StatelessWidget {
-
   const PostCardWidget({
     super.key,
     required this.post,
@@ -29,7 +28,7 @@ class PostCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+    final l10n = context.l10n;
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,7 +63,7 @@ class PostCardWidget extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
                 icon: Icon(Icons.delete_outline, color: Colors.grey.shade400, size: 20),
-                tooltip: l10n?.delete ?? 'Delete',
+                tooltip: l10n.delete,
                 onPressed: onDelete,
               ),
             ],
@@ -74,7 +73,7 @@ class PostCardWidget extends StatelessWidget {
             post.body,
             style: TextStyle(
               fontSize: 14,
-              color: Theme.of(context).brightness == Brightness.dark
+              color: context.isDarkMode
                   ? AppColors.gray300
                   : AppColors.gray700,
               height: 1.45,

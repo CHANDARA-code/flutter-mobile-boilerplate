@@ -6,6 +6,7 @@ import 'package:repository_pattern/core/design_system/components/feedback/feedba
 import 'package:repository_pattern/core/design_system/components/forms/forms.dart';
 import 'package:repository_pattern/core/design_system/components/surfaces/surfaces.dart';
 import 'package:repository_pattern/core/design_system/theme/app_theme.dart';
+import 'package:repository_pattern/presentation/view_models/locale_view_model.dart';
 import 'package:repository_pattern/presentation/view_models/showcase_view_model.dart';
 import 'package:repository_pattern/presentation/view_models/theme_view_model.dart';
 import 'package:repository_pattern/presentation/views/design_system_showcase/models/showcase_category.dart';
@@ -28,6 +29,9 @@ void main() {
         ),
         ChangeNotifierProvider<ShowcaseViewModel>.value(
           value: showcaseVm ?? ShowcaseViewModel(),
+        ),
+        ChangeNotifierProvider<LocaleViewModel>(
+          create: (_) => LocaleViewModel(),
         ),
       ],
       child: Consumer<ThemeViewModel>(

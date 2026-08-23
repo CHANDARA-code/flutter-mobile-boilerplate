@@ -19,37 +19,77 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('Challenger 2 Empirical Verification: Component Snippets Catalog', () {
-    test('All 54 snippets exist and match the expected 7 layers exact count', () {
+    test('All 54 snippets exist and match the expected 7 layers exact count',
+        () {
       expect(ComponentSnippets.allSnippets.length, equals(54));
 
       final layer1Foundations = [
-        'AppResponsiveLayout', 'AppGrid', 'AppSpacer', 'AppDivider',
-        'AppSafeAreaWrapper', 'AppAspectRatioContainer', 'AppStackBox', 'AppSection',
+        'AppResponsiveLayout',
+        'AppGrid',
+        'AppSpacer',
+        'AppDivider',
+        'AppSafeAreaWrapper',
+        'AppAspectRatioContainer',
+        'AppStackBox',
+        'AppSection',
       ];
       final layer2Atoms = [
-        'AppButton', 'AppIconButton', 'AppText', 'AppBadge',
-        'AppAvatar', 'AppChip', 'AppStatusDot', 'AppIcon',
+        'AppButton',
+        'AppIconButton',
+        'AppText',
+        'AppBadge',
+        'AppAvatar',
+        'AppChip',
+        'AppStatusDot',
+        'AppIcon',
       ];
       final layer3Inputs = [
-        'AppTextField', 'AppPasswordField', 'AppTextArea', 'AppCheckbox',
-        'AppRadioGroup', 'AppSwitch', 'AppDropdownSelect', 'AppSlider',
-        'AppDatePickerField', 'AppSearchInput',
+        'AppTextField',
+        'AppPasswordField',
+        'AppTextArea',
+        'AppCheckbox',
+        'AppRadioGroup',
+        'AppSwitch',
+        'AppDropdownSelect',
+        'AppSlider',
+        'AppDatePickerField',
+        'AppSearchInput',
       ];
       final layer4Navigation = [
-        'AppSegmentedControl', 'AppTabs', 'AppBreadcrumb', 'AppPagination',
-        'AppNavigationBar', 'AppBottomNavigationBar', 'AppNavigationRail',
+        'AppSegmentedControl',
+        'AppTabs',
+        'AppBreadcrumb',
+        'AppPagination',
+        'AppNavigationBar',
+        'AppBottomNavigationBar',
+        'AppNavigationRail',
       ];
       final layer5Feedback = [
-        'AppToastSnackbar', 'AppProgressBar', 'AppSpinner', 'AppAlertBanner',
-        'AppSkeletonLoader', 'AppPulseIndicator', 'AppEmptyStateView', 'AppErrorStateView',
+        'AppToastSnackbar',
+        'AppProgressBar',
+        'AppSpinner',
+        'AppAlertBanner',
+        'AppSkeletonLoader',
+        'AppPulseIndicator',
+        'AppEmptyStateView',
+        'AppErrorStateView',
       ];
       final layer6Surfaces = [
-        'AppCard', 'AppModalDialog', 'AppBottomSheet', 'AppDrawerModal',
-        'AppAccordionCollapse', 'AppPopoverMenu', 'AppStickyHeader',
+        'AppCard',
+        'AppModalDialog',
+        'AppBottomSheet',
+        'AppDrawerModal',
+        'AppAccordionCollapse',
+        'AppPopoverMenu',
+        'AppStickyHeader',
       ];
       final layer7DataDisplay = [
-        'AppStatTile', 'AppDataTable', 'AppCarouselSlider', 'AppTreeView',
-        'AppTooltip', 'AppVirtualList',
+        'AppStatTile',
+        'AppDataTable',
+        'AppCarouselSlider',
+        'AppTreeView',
+        'AppTooltip',
+        'AppVirtualList',
       ];
 
       final allExpected = [
@@ -65,11 +105,16 @@ void main() {
       expect(allExpected.length, equals(54));
 
       for (final name in allExpected) {
-        expect(ComponentSnippets.allSnippets.containsKey(name), isTrue,
-            reason: 'Missing snippet key: $name',);
+        expect(
+          ComponentSnippets.allSnippets.containsKey(name),
+          isTrue,
+          reason: 'Missing snippet key: $name',
+        );
         final snippet = ComponentSnippets.allSnippets[name]!;
-        expect(snippet.trim(), isNotEmpty, reason: 'Snippet for $name is empty');
-        expect(snippet.length, greaterThan(20), reason: 'Snippet for $name is too short');
+        expect(snippet.trim(), isNotEmpty,
+            reason: 'Snippet for $name is empty',);
+        expect(snippet.length, greaterThan(20),
+            reason: 'Snippet for $name is too short',);
       }
     });
 
@@ -98,17 +143,28 @@ void main() {
           }
         }
 
-        expect(parens, equals(0),
-            reason: 'Unbalanced parentheses in snippet for ${entry.key}',);
-        expect(braces, equals(0),
-            reason: 'Unbalanced braces in snippet for ${entry.key}',);
-        expect(brackets, equals(0),
-            reason: 'Unbalanced brackets in snippet for ${entry.key}',);
+        expect(
+          parens,
+          equals(0),
+          reason: 'Unbalanced parentheses in snippet for ${entry.key}',
+        );
+        expect(
+          braces,
+          equals(0),
+          reason: 'Unbalanced braces in snippet for ${entry.key}',
+        );
+        expect(
+          brackets,
+          equals(0),
+          reason: 'Unbalanced brackets in snippet for ${entry.key}',
+        );
       }
     });
   });
 
-  group('Challenger 2 Empirical Verification: AppToastService Context-Free Overlay', () {
+  group(
+      'Challenger 2 Empirical Verification: AppToastService Context-Free Overlay',
+      () {
     Widget buildTestApp() {
       return MaterialApp(
         scaffoldMessengerKey: AppToastService.messengerKey,
@@ -119,15 +175,18 @@ void main() {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 ElevatedButton(
-                  onPressed: () => AppToastService.showSuccess('Operation Succeeded!'),
+                  onPressed: () =>
+                      AppToastService.showSuccess('Operation Succeeded!'),
                   child: const Text('Success'),
                 ),
                 ElevatedButton(
-                  onPressed: () => AppToastService.showError('Operation Failed!'),
+                  onPressed: () =>
+                      AppToastService.showError('Operation Failed!'),
                   child: const Text('Error'),
                 ),
                 ElevatedButton(
-                  onPressed: () => AppToastService.showWarning('Operation Warning!'),
+                  onPressed: () =>
+                      AppToastService.showWarning('Operation Warning!'),
                   child: const Text('Warning'),
                 ),
                 ElevatedButton(
@@ -145,7 +204,9 @@ void main() {
       );
     }
 
-    testWidgets('AppToastService shows success toast with correct content and styling', (tester) async {
+    testWidgets(
+        'AppToastService shows success toast with correct content and styling',
+        (tester) async {
       await tester.pumpWidget(buildTestApp());
       await tester.pumpAndSettle();
 
@@ -156,11 +217,14 @@ void main() {
       expect(find.byType(AppToastContent), findsOneWidget);
       expect(find.text('Record Saved'), findsOneWidget);
 
-      final contentWidget = tester.widget<AppToastContent>(find.byType(AppToastContent));
+      final contentWidget =
+          tester.widget<AppToastContent>(find.byType(AppToastContent));
       expect(contentWidget.type, equals(AppToastType.success));
     });
 
-    testWidgets('AppToastService handles rapid sequential calls cleanly without stacking errors', (tester) async {
+    testWidgets(
+        'AppToastService handles rapid sequential calls cleanly without stacking errors',
+        (tester) async {
       await tester.pumpWidget(buildTestApp());
       await tester.pumpAndSettle();
 
@@ -182,22 +246,31 @@ void main() {
       expect(find.byType(AppToastContent), findsNothing);
     });
 
-    test('AppToastService safely handles calls when messengerKey is not mounted', () {
+    test(
+        'AppToastService safely handles calls when messengerKey is not mounted',
+        () {
       // In unit environment with unattached state:
-      expect(() => AppToastService.showSuccess('No Crash Expected'), returnsNormally);
-      expect(() => AppToastService.showError('No Crash Expected'), returnsNormally);
-      expect(() => AppToastService.showWarning('No Crash Expected'), returnsNormally);
-      expect(() => AppToastService.showInfo('No Crash Expected'), returnsNormally);
+      expect(() => AppToastService.showSuccess('No Crash Expected'),
+          returnsNormally,);
+      expect(() => AppToastService.showError('No Crash Expected'),
+          returnsNormally,);
+      expect(() => AppToastService.showWarning('No Crash Expected'),
+          returnsNormally,);
+      expect(
+          () => AppToastService.showInfo('No Crash Expected'), returnsNormally,);
       expect(AppToastService.dismiss, returnsNormally);
     });
   });
 
-  group('Challenger 2 Empirical Verification: ComponentPreviewCard Clipboard & Haptics', () {
+  group(
+      'Challenger 2 Empirical Verification: ComponentPreviewCard Clipboard & Haptics',
+      () {
     String? copiedText;
 
     setUp(() {
       copiedText = null;
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
         SystemChannels.platform,
         (MethodCall methodCall) async {
           if (methodCall.method == 'Clipboard.setData') {
@@ -211,13 +284,16 @@ void main() {
     });
 
     tearDown(() {
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
         SystemChannels.platform,
         null,
       );
     });
 
-    testWidgets('Tapping copy button writes snippet to clipboard and shows toast', (tester) async {
+    testWidgets(
+        'Tapping copy button writes snippet to clipboard and shows toast',
+        (tester) async {
       const testSnippet = 'AppButton(label: "Test", onPressed: () {})';
 
       await tester.pumpWidget(
@@ -248,8 +324,12 @@ void main() {
     });
   });
 
-  group('Challenger 2 Empirical Verification: Responsive Stress-Testing (320px Screen)', () {
-    testWidgets('ComponentPreviewCard renders cleanly at 320px narrow width without overflow', (tester) async {
+  group(
+      'Challenger 2 Empirical Verification: Responsive Stress-Testing (320px Screen)',
+      () {
+    testWidgets(
+        'ComponentPreviewCard renders cleanly at 320px narrow width without overflow',
+        (tester) async {
       tester.view.physicalSize = const Size(320.0, 600.0);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
@@ -263,16 +343,20 @@ void main() {
             body: ListView(
               children: [
                 ComponentPreviewCard(
-                  title: 'Extremely Long Component Title That Might Overflow Narrow Screens',
-                  description: 'Detailed description explaining configuration parameters for this component in depth.',
+                  title:
+                      'Extremely Long Component Title That Might Overflow Narrow Screens',
+                  description:
+                      'Detailed description explaining configuration parameters for this component in depth.',
                   badgeText: 'Experimental Feature',
                   codeSnippet: ComponentSnippets.appResponsiveLayout,
                   actions: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      ElevatedButton(onPressed: () {}, child: const Text('Action 1')),
+                      ElevatedButton(
+                          onPressed: () {}, child: const Text('Action 1'),),
                       const SizedBox(width: 4),
-                      ElevatedButton(onPressed: () {}, child: const Text('Action 2')),
+                      ElevatedButton(
+                          onPressed: () {}, child: const Text('Action 2'),),
                     ],
                   ),
                   child: const Text('Child Content'),
@@ -289,7 +373,9 @@ void main() {
       expect(find.text('Copied to clipboard!'), findsNothing);
     });
 
-    testWidgets('ShowcaseHeader renders cleanly at 320px narrow width without overflow', (tester) async {
+    testWidgets(
+        'ShowcaseHeader renders cleanly at 320px narrow width without overflow',
+        (tester) async {
       tester.view.physicalSize = const Size(320.0, 600.0);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
@@ -298,9 +384,12 @@ void main() {
       await tester.pumpWidget(
         MultiProvider(
           providers: [
-            ChangeNotifierProvider<ThemeViewModel>(create: (_) => ThemeViewModel()),
-            ChangeNotifierProvider<ShowcaseViewModel>(create: (_) => ShowcaseViewModel()),
-            ChangeNotifierProvider<LocaleViewModel>(create: (_) => LocaleViewModel()),
+            ChangeNotifierProvider<ThemeViewModel>(
+                create: (_) => ThemeViewModel(),),
+            ChangeNotifierProvider<ShowcaseViewModel>(
+                create: (_) => ShowcaseViewModel(),),
+            ChangeNotifierProvider<LocaleViewModel>(
+                create: (_) => LocaleViewModel(),),
           ],
           child: MaterialApp(
             scaffoldMessengerKey: AppToastService.messengerKey,
@@ -323,7 +412,9 @@ void main() {
       expect(find.text('Design System Showcase'), findsOneWidget);
     });
 
-    testWidgets('Full Showcase renders all 7 categories at 320px mobile viewport without crash or overflow', (tester) async {
+    testWidgets(
+        'Full Showcase renders all 7 categories at 320px mobile viewport without crash or overflow',
+        (tester) async {
       tester.view.physicalSize = const Size(320.0, 640.0);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
@@ -335,9 +426,12 @@ void main() {
         await tester.pumpWidget(
           MultiProvider(
             providers: [
-              ChangeNotifierProvider<ThemeViewModel>(create: (_) => ThemeViewModel()),
-              ChangeNotifierProvider<ShowcaseViewModel>.value(value: showcaseVm),
-              ChangeNotifierProvider<LocaleViewModel>(create: (_) => LocaleViewModel()),
+              ChangeNotifierProvider<ThemeViewModel>(
+                  create: (_) => ThemeViewModel(),),
+              ChangeNotifierProvider<ShowcaseViewModel>.value(
+                  value: showcaseVm,),
+              ChangeNotifierProvider<LocaleViewModel>(
+                  create: (_) => LocaleViewModel(),),
             ],
             child: MaterialApp(
               scaffoldMessengerKey: AppToastService.messengerKey,
@@ -351,8 +445,12 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 100));
 
-        expect(tester.takeException(), isNull,
-            reason: 'Category ${category.name} failed layout rendering at 320px width',);
+        expect(
+          tester.takeException(),
+          isNull,
+          reason:
+              'Category ${category.name} failed layout rendering at 320px width',
+        );
       }
     });
   });
