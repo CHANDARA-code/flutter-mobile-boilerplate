@@ -95,11 +95,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Design System Showcase'), findsOneWidget);
-      expect(find.text('54 Components'), findsOneWidget);
+      expect(find.textContaining('54 Components'), findsOneWidget);
       expect(find.byKey(const Key('btn_theme_toggle')), findsOneWidget);
       expect(find.text('Layer 1: Foundations & Layout'), findsOneWidget);
       expect(find.text('AppResponsiveLayout'), findsOneWidget);
       expect(find.text('AppGrid'), findsOneWidget);
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await tester.pumpAndSettle();
       expect(find.text('AppSpacer'), findsOneWidget);
     });
 
@@ -245,7 +247,7 @@ void main() {
       expect(find.text('Name must be at least 3 characters'), findsOneWidget);
 
       // Scroll down to make checkbox visible
-      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.drag(find.byType(ListView), const Offset(0, -600));
       await tester.pumpAndSettle();
 
       final checkbox = find.byType(AppCheckbox);
@@ -254,7 +256,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Scroll down further to make switch visible
-      await tester.drag(find.byType(ListView), const Offset(0, -400));
+      await tester.drag(find.byType(ListView), const Offset(0, -600));
       await tester.pumpAndSettle();
 
       final appSwitch = find.byType(AppSwitch);
@@ -290,11 +292,11 @@ void main() {
       expect(find.text('Entity successfully persisted to L2 SQLite cache!'), findsOneWidget);
 
       // Scroll down to find Try Again button in AppErrorStateView
-      await tester.drag(find.byType(ListView), const Offset(0, -600));
+      await tester.drag(find.byType(ListView), const Offset(0, -800));
       await tester.pump();
-      await tester.drag(find.byType(ListView), const Offset(0, -600));
+      await tester.drag(find.byType(ListView), const Offset(0, -800));
       await tester.pump();
-      await tester.drag(find.byType(ListView), const Offset(0, -600));
+      await tester.drag(find.byType(ListView), const Offset(0, -800));
       await tester.pump();
 
       final retryBtn = find.text('Try Again');
@@ -304,7 +306,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       // Scroll back up to verify event log banner
-      await tester.drag(find.byType(ListView), const Offset(0, 1800));
+      await tester.drag(find.byType(ListView), const Offset(0, 2400));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.text('Status: Retry button tapped on AppErrorStateView'), findsOneWidget);
@@ -323,6 +325,9 @@ void main() {
       expect(find.text('Layer 6: Surfaces & Overlays'), findsOneWidget);
 
       // 1. Modal Dialog
+      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await tester.pumpAndSettle();
+
       final modalBtn = find.byKey(const Key('btn_open_modal_dialog'));
       expect(modalBtn, findsOneWidget);
       await tester.tap(modalBtn);
@@ -337,7 +342,7 @@ void main() {
       expect(find.byType(AppModalDialog), findsNothing);
 
       // 2. Bottom Sheet (scroll down to find)
-      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await tester.drag(find.byType(ListView), const Offset(0, -400));
       await tester.pumpAndSettle();
 
       final sheetBtn = find.byKey(const Key('btn_open_bottom_sheet'));
@@ -353,7 +358,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // 3. Drawer Modal (Start)
-      await tester.drag(find.byType(ListView), const Offset(0, -300));
+      await tester.drag(find.byType(ListView), const Offset(0, -400));
       await tester.pumpAndSettle();
 
       final startDrawerBtn = find.byKey(const Key('btn_open_start_drawer'));
@@ -404,7 +409,7 @@ void main() {
       expect(find.textContaining('Table sorted by column'), findsOneWidget);
 
       // 3. Scroll to tree node and tap
-      await tester.drag(find.byType(ListView), const Offset(0, -600));
+      await tester.drag(find.byType(ListView), const Offset(0, -1000));
       await tester.pumpAndSettle();
 
       final treeNode = find.text('foundations (8)');
@@ -413,7 +418,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Scroll back up to top to verify event log banner
-      await tester.drag(find.byType(ListView), const Offset(0, 1000));
+      await tester.drag(find.byType(ListView), const Offset(0, 1800));
       await tester.pumpAndSettle();
       expect(find.textContaining('Tree Node Tapped'), findsOneWidget);
     });
@@ -461,7 +466,7 @@ void main() {
 
       expect(find.byType(DesignSystemShowcaseScreen), findsOneWidget);
       expect(find.text('Design System Showcase'), findsOneWidget);
-      expect(find.text('54 Components'), findsOneWidget);
+      expect(find.textContaining('54 Components'), findsOneWidget);
     });
 
     testWidgets('toggles locale dynamically via language switcher in ShowcaseHeader', (tester) async {

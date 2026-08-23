@@ -47,12 +47,15 @@ void main() {
     );
   }
 
-  group('Challenger 2 — Adversarial Interactive Triggers & State Verification', () {
+  group('Challenger 2 — Adversarial Interactive Triggers & State Verification',
+      () {
     // =========================================================================
     // 1. FORM INPUTS & INTERACTIVE TRIGGERS
     // =========================================================================
     group('1. Form Inputs & Interactive Triggers', () {
-      testWidgets('AppTextField: handles rapid text mutations, 10k chars, emojis, and disabled state', (tester) async {
+      testWidgets(
+          'AppTextField: handles rapid text mutations, 10k chars, emojis, and disabled state',
+          (tester) async {
         final controller = TextEditingController();
         String lastChanged = '';
         const enabled = true;
@@ -92,7 +95,9 @@ void main() {
         expect(lastChanged, '');
       });
 
-      testWidgets('AppPasswordField: rapid 50x show/hide eye toggle during text entry', (tester) async {
+      testWidgets(
+          'AppPasswordField: rapid 50x show/hide eye toggle during text entry',
+          (tester) async {
         final controller = TextEditingController(text: 'InitialSecret123');
 
         await tester.pumpDesignSystemWidget(
@@ -125,7 +130,9 @@ void main() {
         }
       });
 
-      testWidgets('AppSearchInput: rapid typing and suffix clear button behavior', (tester) async {
+      testWidgets(
+          'AppSearchInput: rapid typing and suffix clear button behavior',
+          (tester) async {
         final controller = TextEditingController(text: 'Initial Query');
         String searchSubmitted = '';
         String changedText = '';
@@ -165,7 +172,9 @@ void main() {
         expect(searchSubmitted, 'New Search Term');
       });
 
-      testWidgets('AppCheckbox & AppSwitch: rapid 50x toggles and disabled rejection', (tester) async {
+      testWidgets(
+          'AppCheckbox & AppSwitch: rapid 50x toggles and disabled rejection',
+          (tester) async {
         bool cbValue = false;
         bool switchValue = false;
         bool enabled = true;
@@ -243,7 +252,9 @@ void main() {
         expect(switchValue, lastSwitchValue);
       });
 
-      testWidgets('AppSlider: bounds clamp, rapid value mutations, and division steps', (tester) async {
+      testWidgets(
+          'AppSlider: bounds clamp, rapid value mutations, and division steps',
+          (tester) async {
         const sliderVal = 50.0;
         const enabled = true;
 
@@ -298,7 +309,9 @@ void main() {
         expect(sliderWidget.value, 100.0); // clamped to max
       });
 
-      testWidgets('AppDropdownSelect: selection, items popup, and generic values', (tester) async {
+      testWidgets(
+          'AppDropdownSelect: selection, items popup, and generic values',
+          (tester) async {
         String? selectedVal = 'opt1';
         const enabled = true;
 
@@ -311,9 +324,18 @@ void main() {
                 enabled: enabled,
                 onChanged: (val) => setState(() => selectedVal = val),
                 items: const [
-                  AppDropdownItem(value: 'opt1', label: 'Option One', icon: Icon(Icons.star)),
-                  AppDropdownItem(value: 'opt2', label: 'Option Two', icon: Icon(Icons.circle)),
-                  AppDropdownItem(value: 'opt3', label: 'Option Three', icon: Icon(Icons.square)),
+                  AppDropdownItem(
+                      value: 'opt1',
+                      label: 'Option One',
+                      icon: Icon(Icons.star),),
+                  AppDropdownItem(
+                      value: 'opt2',
+                      label: 'Option Two',
+                      icon: Icon(Icons.circle),),
+                  AppDropdownItem(
+                      value: 'opt3',
+                      label: 'Option Three',
+                      icon: Icon(Icons.square),),
                 ],
               );
             },
@@ -333,7 +355,9 @@ void main() {
         expect(selectedVal, 'opt2');
       });
 
-      testWidgets('AppDatePickerField: opens calendar picker and updates controller date string', (tester) async {
+      testWidgets(
+          'AppDatePickerField: opens calendar picker and updates controller date string',
+          (tester) async {
         DateTime? chosenDate = DateTime(2026, 8, 22);
 
         await tester.pumpDesignSystemWidget(
@@ -363,7 +387,9 @@ void main() {
         expect(chosenDate, isNotNull);
       });
 
-      testWidgets('InputsSection: full integrated stress test with rapid error & disabled toggling', (tester) async {
+      testWidgets(
+          'InputsSection: full integrated stress test with rapid error & disabled toggling',
+          (tester) async {
         await tester.pumpDesignSystemWidget(
           const SingleChildScrollView(
             child: SizedBox(
@@ -376,7 +402,8 @@ void main() {
         await tester.pumpAndSettle();
 
         final errorToggle = find.byKey(const Key('btn_inputs_error_toggle'));
-        final disabledToggle = find.byKey(const Key('btn_inputs_disabled_toggle'));
+        final disabledToggle =
+            find.byKey(const Key('btn_inputs_disabled_toggle'));
 
         // Rapid 20x toggling of error state
         for (int i = 0; i < 20; i++) {
@@ -399,7 +426,9 @@ void main() {
     // 2. SURFACES & OVERLAYS (MODALS, SHEETS, DRAWERS, ACCORDIONS)
     // =========================================================================
     group('2. Surfaces & Overlays Adversarial Triggers', () {
-      testWidgets('AppAccordionCollapse: rapid 50x expansion during active animation controller', (tester) async {
+      testWidgets(
+          'AppAccordionCollapse: rapid 50x expansion during active animation controller',
+          (tester) async {
         bool isExpanded = false;
 
         await tester.pumpDesignSystemWidget(
@@ -416,7 +445,8 @@ void main() {
         // Rapid 50x taps with partial animation pumps
         for (int i = 0; i < 50; i++) {
           await tester.tap(header);
-          await tester.pump(const Duration(milliseconds: 20)); // partial animation
+          await tester
+              .pump(const Duration(milliseconds: 20)); // partial animation
         }
 
         // Settle completely
@@ -425,7 +455,8 @@ void main() {
         expect(isExpanded, isNotNull);
       });
 
-      testWidgets('AppModalDialog: rapid 20x open and dismiss cycles', (tester) async {
+      testWidgets('AppModalDialog: rapid 20x open and dismiss cycles',
+          (tester) async {
         await tester.pumpDesignSystemWidget(
           Builder(
             builder: (context) {
@@ -463,7 +494,8 @@ void main() {
         }
       });
 
-      testWidgets('AppBottomSheet: rapid 20x open and dismiss cycles', (tester) async {
+      testWidgets('AppBottomSheet: rapid 20x open and dismiss cycles',
+          (tester) async {
         await tester.pumpDesignSystemWidget(
           Builder(
             builder: (context) {
@@ -496,7 +528,9 @@ void main() {
         }
       });
 
-      testWidgets('AppDrawerModal: opens start and end drawers and dismisses cleanly', (tester) async {
+      testWidgets(
+          'AppDrawerModal: opens start and end drawers and dismisses cleanly',
+          (tester) async {
         await tester.pumpDesignSystemWidget(
           Builder(
             builder: (context) {
@@ -554,7 +588,9 @@ void main() {
         expect(find.text('Right Drawer'), findsNothing);
       });
 
-      testWidgets('SurfacesSection: full integrated interactive triggers verification', (tester) async {
+      testWidgets(
+          'SurfacesSection: full integrated interactive triggers verification',
+          (tester) async {
         await tester.pumpDesignSystemWidget(
           const SurfacesSection(),
           surfaceSize: TestBreakpoints.desktop,
@@ -567,7 +603,8 @@ void main() {
         expect(find.text('Clear L1 Memory Cache?'), findsOneWidget);
         await tester.tap(find.text('Evict Cache'));
         await tester.pumpAndSettle();
-        expect(find.textContaining('Modal Confirmed (Cache Cleared)'), findsOneWidget);
+        expect(find.textContaining('Modal Confirmed (Cache Cleared)'),
+            findsOneWidget,);
 
         // 2. Bottom Sheet trigger (scroll down)
         await tester.drag(find.byType(ListView), const Offset(0, -300));
@@ -602,7 +639,8 @@ void main() {
     // 3. DATA DISPLAY & METRICS (TABLE SORTING, TREE VIEW, CAROUSEL)
     // =========================================================================
     group('3. Data Display & Metrics Adversarial Triggers', () {
-      testWidgets('AppDataTable: rapid 50x multi-column sorting stability', (tester) async {
+      testWidgets('AppDataTable: rapid 50x multi-column sorting stability',
+          (tester) async {
         int sortCol = 0;
         bool sortAsc = true;
 
@@ -617,11 +655,17 @@ void main() {
             builder: (context, setState) {
               final sortedRows = List<Map<String, dynamic>>.from(rows);
               if (sortCol == 0) {
-                sortedRows.sort((a, b) => sortAsc ? (a['id'] as int).compareTo(b['id'] as int) : (b['id'] as int).compareTo(a['id'] as int));
+                sortedRows.sort((a, b) => sortAsc
+                    ? (a['id'] as int).compareTo(b['id'] as int)
+                    : (b['id'] as int).compareTo(a['id'] as int),);
               } else if (sortCol == 1) {
-                sortedRows.sort((a, b) => sortAsc ? (a['name'] as String).compareTo(b['name'] as String) : (b['name'] as String).compareTo(a['name'] as String));
+                sortedRows.sort((a, b) => sortAsc
+                    ? (a['name'] as String).compareTo(b['name'] as String)
+                    : (b['name'] as String).compareTo(a['name'] as String),);
               } else if (sortCol == 2) {
-                sortedRows.sort((a, b) => sortAsc ? (a['score'] as int).compareTo(b['score'] as int) : (b['score'] as int).compareTo(a['score'] as int));
+                sortedRows.sort((a, b) => sortAsc
+                    ? (a['score'] as int).compareTo(b['score'] as int)
+                    : (b['score'] as int).compareTo(a['score'] as int),);
               }
 
               return AppDataTable<Map<String, dynamic>>(
@@ -656,7 +700,11 @@ void main() {
 
         // Rapid 50x sorting across columns
         for (int i = 0; i < 50; i++) {
-          final targetColName = (i % 3 == 0) ? 'ID' : (i % 3 == 1) ? 'Name' : 'Score';
+          final targetColName = (i % 3 == 0)
+              ? 'ID'
+              : (i % 3 == 1)
+                  ? 'Name'
+                  : 'Score';
           await tester.tap(find.text(targetColName));
           await tester.pump();
         }
@@ -665,7 +713,8 @@ void main() {
         expect(find.byType(AppDataTable<Map<String, dynamic>>), findsOneWidget);
       });
 
-      testWidgets('AppTreeView: top-level node expansion and selection', (tester) async {
+      testWidgets('AppTreeView: top-level node expansion and selection',
+          (tester) async {
         String selected = 'none';
 
         await tester.pumpDesignSystemWidget(
@@ -704,7 +753,9 @@ void main() {
         expect(selected, 'leaf1');
       });
 
-      testWidgets('AppCarouselSlider: rapid 30x swipe transitions and arrow navigation', (tester) async {
+      testWidgets(
+          'AppCarouselSlider: rapid 30x swipe transitions and arrow navigation',
+          (tester) async {
         int activeIndex = 0;
 
         await tester.pumpDesignSystemWidget(
@@ -740,7 +791,9 @@ void main() {
     // 4. FEEDBACK & STATUS (TOASTS, SKELETONS, PROGRESS, ALERTS)
     // =========================================================================
     group('4. Feedback & Status Adversarial Triggers', () {
-      testWidgets('AppToastSnackbar: rapid 30x toasts firing without unhandled exception', (tester) async {
+      testWidgets(
+          'AppToastSnackbar: rapid 30x toasts firing without unhandled exception',
+          (tester) async {
         await tester.pumpDesignSystemWidget(
           Builder(
             builder: (context) {
@@ -772,7 +825,9 @@ void main() {
         await tester.pumpAndSettle();
       });
 
-      testWidgets('AppProgressBar: rapid value mutation between determinate and indeterminate', (tester) async {
+      testWidgets(
+          'AppProgressBar: rapid value mutation between determinate and indeterminate',
+          (tester) async {
         double? progress = 0.0;
 
         await tester.pumpDesignSystemWidget(
@@ -799,7 +854,8 @@ void main() {
         expect(find.text('Progress Test'), findsOneWidget);
       });
 
-      testWidgets('AppAlertBanner: dismiss and restore callbacks', (tester) async {
+      testWidgets('AppAlertBanner: dismiss and restore callbacks',
+          (tester) async {
         bool isDismissed = false;
 
         await tester.pumpDesignSystemWidget(
@@ -840,7 +896,9 @@ void main() {
     // 5. SHOWCASE INTEGRATED STRESS (VIEWPORT MODES, THEME SWITCHING, RAPID LOOPS)
     // =========================================================================
     group('5. Showcase Integrated Stress & ViewModel Lifecycle', () {
-      testWidgets('Rapidly switches through all 7 category layers 20x without state leak', (tester) async {
+      testWidgets(
+          'Rapidly switches through all 7 category layers 20x without state leak',
+          (tester) async {
         tester.view.physicalSize = TestBreakpoints.desktop;
         tester.view.devicePixelRatio = 1.0;
         addTearDown(tester.view.resetPhysicalSize);
@@ -852,7 +910,9 @@ void main() {
 
         // 20 full cycles through all 7 layers (140 category switches)
         for (int cycle = 0; cycle < 20; cycle++) {
-          for (int catIdx = 0; catIdx < ShowcaseCategory.values.length; catIdx++) {
+          for (int catIdx = 0;
+              catIdx < ShowcaseCategory.values.length;
+              catIdx++) {
             showcaseVm.setCategoryIndex(catIdx);
             await tester.pump();
           }
@@ -863,15 +923,19 @@ void main() {
         expect(find.text('Layer 7: Data Display & Metrics'), findsOneWidget);
       });
 
-      testWidgets('Rapidly toggles Light and Dark theme 50x during active showcase animations', (tester) async {
+      testWidgets(
+          'Rapidly toggles Light and Dark theme 50x during active showcase animations',
+          (tester) async {
         tester.view.physicalSize = TestBreakpoints.desktop;
         tester.view.devicePixelRatio = 1.0;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
 
         final themeVm = ThemeViewModel();
-        final showcaseVm = ShowcaseViewModel()..setCategory(ShowcaseCategory.feedback);
-        await tester.pumpWidget(buildShowcaseHost(themeVm: themeVm, showcaseVm: showcaseVm));
+        final showcaseVm = ShowcaseViewModel()
+          ..setCategory(ShowcaseCategory.feedback);
+        await tester.pumpWidget(
+            buildShowcaseHost(themeVm: themeVm, showcaseVm: showcaseVm),);
         await tester.pump(const Duration(milliseconds: 100));
 
         final toggleBtn = find.byKey(const Key('btn_theme_toggle'));
@@ -886,7 +950,9 @@ void main() {
         expect(themeVm.isDarkMode, isFalse);
       });
 
-      testWidgets('Rapidly cycles through all ViewportModes 20x without layout overflow', (tester) async {
+      testWidgets(
+          'Rapidly cycles through all ViewportModes 20x without layout overflow',
+          (tester) async {
         tester.view.physicalSize = TestBreakpoints.desktop;
         tester.view.devicePixelRatio = 1.0;
         addTearDown(tester.view.resetPhysicalSize);

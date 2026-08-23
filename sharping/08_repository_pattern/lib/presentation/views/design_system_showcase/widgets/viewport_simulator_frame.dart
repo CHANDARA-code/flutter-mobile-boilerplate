@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../../core/design_system/theme/app_theme_extension.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_shadows.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../../../../core/extensions/extensions.dart';
 import '../models/viewport_mode.dart';
 
 /// Canvas container that renders components directly (responsive mode) or wraps them in
@@ -33,7 +33,7 @@ class ViewportSimulatorFrame extends StatelessWidget {
 
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
+        padding: context.responsiveSpacing.pagePadding,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

@@ -44,11 +44,13 @@ class AppProgressBar extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               if (label != null)
-                Text(
-                  label!,
-                  style: AppTypography.bodySmall.copyWith(
-                    color: appTheme.text,
-                    fontWeight: FontWeight.w500,
+                Flexible(
+                  child: Text(
+                    label!,
+                    style: AppTypography.bodySmall.copyWith(
+                      color: appTheme.text,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
               if (showPercentage && pct != null)

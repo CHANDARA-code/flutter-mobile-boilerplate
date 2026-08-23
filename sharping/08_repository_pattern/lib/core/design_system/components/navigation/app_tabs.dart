@@ -48,7 +48,12 @@ class AppTabs extends StatelessWidget {
                         children: [
                           t.icon!,
                           const SizedBox(width: 6),
-                          Text(t.label),
+                          Flexible(
+                            child: Text(
+                              t.label,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                         ],
                       )
                     : null,

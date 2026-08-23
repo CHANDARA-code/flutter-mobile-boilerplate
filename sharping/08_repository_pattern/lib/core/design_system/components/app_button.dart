@@ -100,12 +100,16 @@ class AppButton extends StatelessWidget {
           icon!,
           const SizedBox(width: AppSpacing.sm),
         ],
-        Text(
-          label,
-          style: TextStyle(
-            color: foregroundColor,
-            fontSize: fontSize,
-            fontWeight: FontWeight.w600,
+        Flexible(
+          child: Text(
+            label,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+            style: TextStyle(
+              color: foregroundColor,
+              fontSize: fontSize,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ],

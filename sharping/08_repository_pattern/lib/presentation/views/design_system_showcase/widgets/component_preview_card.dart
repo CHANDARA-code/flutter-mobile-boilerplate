@@ -69,7 +69,7 @@ class ComponentPreviewCard extends StatelessWidget {
         : null;
 
     return Container(
-      margin: const EdgeInsets.only(bottom: AppSpacing.lg),
+      margin: EdgeInsets.only(bottom: context.responsiveSpacing.lg),
       decoration: BoxDecoration(
         color: theme.cardBackground,
         borderRadius: AppRadius.radiusMd,
@@ -82,9 +82,9 @@ class ComponentPreviewCard extends StatelessWidget {
         children: [
           // Header section
           Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: AppSpacing.md,
+            padding: EdgeInsets.symmetric(
+              horizontal: context.responsiveSpacing.lg,
+              vertical: context.responsiveSpacing.md,
             ),
             decoration: BoxDecoration(
               color: theme.surface.withValues(alpha: 0.5),
@@ -101,20 +101,19 @@ class ComponentPreviewCard extends StatelessWidget {
                 final titleBlock = Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    Wrap(
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.xxs,
                       children: [
-                        Expanded(
-                          child: Text(
-                            title,
-                            style: AppTypography.titleMedium.copyWith(
-                              color: theme.text,
-                              fontWeight: FontWeight.w700,
-                            ),
+                        Text(
+                          title,
+                          style: AppTypography.titleMedium.copyWith(
+                            color: theme.text,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
-                        if (badgeText != null) ...[
-                          const SizedBox(width: AppSpacing.sm),
+                        if (badgeText != null)
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: AppSpacing.sm,
@@ -138,7 +137,6 @@ class ComponentPreviewCard extends StatelessWidget {
                               ),
                             ),
                           ),
-                        ],
                       ],
                     ),
                     const SizedBox(height: AppSpacing.xxs),
@@ -180,7 +178,7 @@ class ComponentPreviewCard extends StatelessWidget {
           ),
           // Interactive Preview Area
           Padding(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            padding: context.responsiveSpacing.cardPadding,
             child: child,
           ),
         ],

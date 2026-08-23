@@ -163,11 +163,14 @@ class _AppTreeViewState<T> extends State<AppTreeView<T>> {
                       color: isSelected ? appTheme.primary : appTheme.subtleText,
                     ),
                   if (node.icon != null) const SizedBox(width: AppSpacing.xs),
-                  Text(
-                    node.label,
-                    style: AppTypography.bodyMedium.copyWith(
-                      color: isSelected ? appTheme.primary : appTheme.text,
-                      fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                  Expanded(
+                    child: Text(
+                      node.label,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.bodyMedium.copyWith(
+                        color: isSelected ? appTheme.primary : appTheme.text,
+                        fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                      ),
                     ),
                   ),
                 ],

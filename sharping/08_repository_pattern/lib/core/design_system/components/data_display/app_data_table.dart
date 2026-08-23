@@ -56,57 +56,86 @@ class AppDataTable<T> extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: AppRadius.radiusMd,
-        child: Column(
-          children: [
-            // Header
-            Container(
-              height: headerHeight,
-              color: appTheme.inputBackground,
-              child: Row(
-                children: List.generate(columns.length, (i) {
-                  final col = columns[i];
-                  final isSorted = sortColumnIndex == i;
-                  return _buildHeaderCell(
-                    col, i, isSorted, appTheme, context,
-                  );
-                }),
-              ),
-            ),
-            Divider(height: 1, color: appTheme.cardBorder),
-            // Rows
-            if (rows.isEmpty)
-              emptyWidget ??
-                  Padding(
-                    padding: const EdgeInsets.all(AppSpacing.xl),
-                    child: Center(
-                      child: Text(
-                        'No data',
-                        style: AppTypography.bodyMedium.copyWith(
-                          color: appTheme.subtleText,
-                        ),
-                      ),
-                    ),
-                  )
-            else
-              ...List.generate(rows.length, (ri) {
-                final row = rows[ri];
-                final isEven = ri.isEven;
-                return GestureDetector(
-                  onTap: onRowTap != null ? () => onRowTap!(row) : null,
-                  child: Container(
-                    height: rowHeight,
-                    color: isEven
-                        ? Colors.transparent
-                        : appTheme.inputBackground.withValues(alpha: 0.5),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final double totalFixedWidth = columns.fold<double>(
+              0.0,
+              (sum, col) => sum + (col.width ?? 120.0),
+            );
+
+            final targetWidth = totalFixedWidth > constraints.maxWidth
+                ? totalFixedWidth
+                : constraints.maxWidth;
+
+            final tableContent = SizedBox(
+              width: targetWidth,
+              child: Column(
+                children: [
+                  // Header
+                  Container(
+                    height: headerHeight,
+                    color: appTheme.inputBackground,
                     child: Row(
-                      children: columns.map((col) {
-                        return _buildDataCell(col, col.cellBuilder(row), appTheme);
-                      }).toList(),
+                      children: List.generate(columns.length, (i) {
+                        final col = columns[i];
+                        final isSorted = sortColumnIndex == i;
+                        return _buildHeaderCell(
+                          col,
+                          i,
+                          isSorted,
+                          appTheme,
+                          context,
+                        );
+                      }),
                     ),
                   ),
-                );
-              }),
-          ],
+                  Divider(height: 1, color: appTheme.cardBorder),
+                  // Rows
+                  if (rows.isEmpty)
+                    emptyWidget ??
+                        Padding(
+                          padding: const EdgeInsets.all(AppSpacing.xl),
+                          child: Center(
+                            child: Text(
+                              'No data',
+                              style: AppTypography.bodyMedium.copyWith(
+                                color: appTheme.subtleText,
+                              ),
+                            ),
+                          ),
+                        )
+                  else
+                    ...List.generate(rows.length, (ri) {
+                      final row = rows[ri];
+                      final isEven = ri.isEven;
+                      return GestureDetector(
+                        onTap: onRowTap != null ? () => onRowTap!(row) : null,
+                        child: Container(
+                          height: rowHeight,
+                          color: isEven
+                              ? Colors.transparent
+                              : appTheme.inputBackground.withValues(alpha: 0.5),
+                          child: Row(
+                            children: columns.map((col) {
+                              return _buildDataCell(
+                                col,
+                                col.cellBuilder(row),
+                                appTheme,
+                              );
+                            }).toList(),
+                          ),
+                        ),
+                      );
+                    }),
+                ],
+              ),
+            );
+
+            return SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: tableContent,
+            );
+          },
         ),
       ),
     );

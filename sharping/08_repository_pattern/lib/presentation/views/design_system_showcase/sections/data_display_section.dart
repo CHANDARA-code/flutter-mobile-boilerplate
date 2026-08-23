@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import '../../../../core/design_system/components/app_badge.dart';
 import '../../../../core/design_system/components/data_display/data_display.dart';
-import '../../../../core/design_system/theme/app_theme_extension.dart';
 import '../../../../core/design_system/tokens/app_colors.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../../../../core/extensions/extensions.dart';
 import '../data/component_snippets.dart';
 import '../widgets/component_preview_card.dart';
 
@@ -60,11 +60,11 @@ class _DataDisplaySectionState extends State<DataDisplaySection> {
     }
 
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      padding: context.responsiveSpacing.pagePadding,
       children: [
         // Header
         Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+          padding: EdgeInsets.only(bottom: context.responsiveSpacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -221,7 +221,7 @@ class _DataDisplaySectionState extends State<DataDisplaySection> {
           description: 'Swipeable card carousel with left/right overlay buttons and animated bottom page indicator pills.',
           codeSnippet: ComponentSnippets.appCarouselSlider,
           child: AppCarouselSlider(
-            height: 140,
+            height: 180,
             showIndicators: true,
             showArrows: true,
             items: [
@@ -352,7 +352,7 @@ class _DataDisplaySectionState extends State<DataDisplaySection> {
   Widget _buildCarouselSlide(String title, String description, Color accent) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
         color: accent.withValues(alpha: 0.1),
         borderRadius: AppRadius.radiusMd,
@@ -362,9 +362,24 @@ class _DataDisplaySectionState extends State<DataDisplaySection> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(title, style: AppTypography.titleMedium.copyWith(color: accent, fontWeight: FontWeight.w700)),
+          Text(
+            title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.titleMedium.copyWith(
+              color: accent,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
           const SizedBox(height: AppSpacing.xs),
-          Text(description, style: AppTypography.bodySmall.copyWith(color: AppColors.gray700)),
+          Text(
+            description,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+            style: AppTypography.bodySmall.copyWith(
+              color: AppColors.gray700,
+            ),
+          ),
         ],
       ),
     );

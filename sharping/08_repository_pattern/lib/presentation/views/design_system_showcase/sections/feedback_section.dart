@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../../core/design_system/components/feedback/feedback.dart';
-import '../../../../core/design_system/theme/app_theme_extension.dart';
 import '../../../../core/design_system/tokens/app_colors.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../../../../core/extensions/extensions.dart';
 import '../data/component_snippets.dart';
 import '../widgets/component_preview_card.dart';
 
@@ -27,11 +27,11 @@ class _FeedbackSectionState extends State<FeedbackSection> {
     final theme = context.appTheme;
 
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      padding: context.responsiveSpacing.pagePadding,
       children: [
         // Header
         Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+          padding: EdgeInsets.only(bottom: context.responsiveSpacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -169,31 +169,31 @@ class _FeedbackSectionState extends State<FeedbackSection> {
           description: 'Circular animated activity indicators across small (16px), medium (32px), and large (48px) dimensions.',
           codeSnippet: ComponentSnippets.appSpinner,
           child: Wrap(
-            spacing: AppSpacing.xl,
+            spacing: AppSpacing.lg,
             runSpacing: AppSpacing.md,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Row(
+              Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AppSpinner(size: AppSpinnerSize.sm),
-                  SizedBox(width: AppSpacing.xs),
+                  SizedBox(height: AppSpacing.xs),
                   Text('Small (16px)'),
                 ],
               ),
-              Row(
+              Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AppSpinner(size: AppSpinnerSize.md),
-                  SizedBox(width: AppSpacing.xs),
+                  SizedBox(height: AppSpacing.xs),
                   Text('Medium (32px)'),
                 ],
               ),
-              Row(
+              Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AppSpinner(size: AppSpinnerSize.lg),
-                  SizedBox(width: AppSpacing.xs),
+                  SizedBox(height: AppSpacing.xs),
                   Text('Large (48px)'),
                 ],
               ),
@@ -268,7 +268,7 @@ class _FeedbackSectionState extends State<FeedbackSection> {
           description: 'Live radar pulsing dot with animated scaling and opacity fade ring effects.',
           codeSnippet: ComponentSnippets.appPulseIndicator,
           child: Wrap(
-            spacing: AppSpacing.xxl,
+            spacing: AppSpacing.lg,
             runSpacing: AppSpacing.md,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
@@ -276,16 +276,16 @@ class _FeedbackSectionState extends State<FeedbackSection> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AppPulseIndicator(color: AppColors.success, size: 14),
-                  SizedBox(width: AppSpacing.md),
-                  Text('Active Service (Online)'),
+                  SizedBox(width: AppSpacing.xs),
+                  Flexible(child: Text('Active Service (Online)')),
                 ],
               ),
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AppPulseIndicator(color: AppColors.cloudApiColor, size: 14),
-                  SizedBox(width: AppSpacing.md),
-                  Text('Cloud Stream Syncing'),
+                  SizedBox(width: AppSpacing.xs),
+                  Flexible(child: Text('Cloud Stream Syncing')),
                 ],
               ),
             ],

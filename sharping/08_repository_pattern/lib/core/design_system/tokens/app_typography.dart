@@ -1,5 +1,4 @@
-import 'dart:io' show Platform;
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 abstract class AppTypography {
@@ -65,7 +64,14 @@ abstract class AppTypography {
     height: 1.4,
   );
 
-  static AppTypographyData forLocale(Locale locale) {
+  static AppTypographyData forLocale(
+    Locale locale, {
+    TargetPlatform? platform,
+  }) {
+    final effectivePlatform = platform ?? defaultTargetPlatform;
+    final isAndroid = effectivePlatform == TargetPlatform.android;
+    final double bodyNudge = isAndroid ? 1.0 : 0.0;
+
     final lang = locale.languageCode.toLowerCase();
     if (lang == 'km') {
       const kmFallback = [
@@ -75,10 +81,10 @@ abstract class AppTypography {
         'Roboto',
         'sans-serif',
       ];
-      return const AppTypographyData(
+      return AppTypographyData(
         fontFamily: 'KantumruyPro',
         fontFamilyFallback: kmFallback,
-        displayLarge: TextStyle(
+        displayLarge: const TextStyle(
           fontFamily: 'KantumruyPro',
           fontFamilyFallback: kmFallback,
           fontSize: 32.0,
@@ -86,7 +92,7 @@ abstract class AppTypography {
           letterSpacing: 0.0,
           height: 1.55,
         ),
-        titleLarge: TextStyle(
+        titleLarge: const TextStyle(
           fontFamily: 'KantumruyPro',
           fontFamilyFallback: kmFallback,
           fontSize: 20.0,
@@ -94,7 +100,7 @@ abstract class AppTypography {
           letterSpacing: 0.0,
           height: 1.55,
         ),
-        titleMedium: TextStyle(
+        titleMedium: const TextStyle(
           fontFamily: 'KantumruyPro',
           fontFamilyFallback: kmFallback,
           fontSize: 16.0,
@@ -105,7 +111,7 @@ abstract class AppTypography {
         bodyLarge: TextStyle(
           fontFamily: 'KantumruyPro',
           fontFamilyFallback: kmFallback,
-          fontSize: 16.0,
+          fontSize: 16.0 + bodyNudge,
           fontWeight: FontWeight.w400,
           letterSpacing: 0.0,
           height: 1.6,
@@ -113,7 +119,7 @@ abstract class AppTypography {
         bodyMedium: TextStyle(
           fontFamily: 'KantumruyPro',
           fontFamilyFallback: kmFallback,
-          fontSize: 14.0,
+          fontSize: 14.0 + bodyNudge,
           fontWeight: FontWeight.w400,
           letterSpacing: 0.0,
           height: 1.6,
@@ -121,7 +127,7 @@ abstract class AppTypography {
         bodySmall: TextStyle(
           fontFamily: 'KantumruyPro',
           fontFamilyFallback: kmFallback,
-          fontSize: 12.0,
+          fontSize: 12.0 + bodyNudge,
           fontWeight: FontWeight.w400,
           letterSpacing: 0.0,
           height: 1.55,
@@ -135,10 +141,10 @@ abstract class AppTypography {
         'Roboto',
         'sans-serif',
       ];
-      return const AppTypographyData(
+      return AppTypographyData(
         fontFamily: 'NotoSansSC',
         fontFamilyFallback: zhFallback,
-        displayLarge: TextStyle(
+        displayLarge: const TextStyle(
           fontFamily: 'NotoSansSC',
           fontFamilyFallback: zhFallback,
           fontSize: 32.0,
@@ -146,7 +152,7 @@ abstract class AppTypography {
           letterSpacing: 0.0,
           height: 1.35,
         ),
-        titleLarge: TextStyle(
+        titleLarge: const TextStyle(
           fontFamily: 'NotoSansSC',
           fontFamilyFallback: zhFallback,
           fontSize: 20.0,
@@ -154,7 +160,7 @@ abstract class AppTypography {
           letterSpacing: 0.0,
           height: 1.45,
         ),
-        titleMedium: TextStyle(
+        titleMedium: const TextStyle(
           fontFamily: 'NotoSansSC',
           fontFamilyFallback: zhFallback,
           fontSize: 16.0,
@@ -165,7 +171,7 @@ abstract class AppTypography {
         bodyLarge: TextStyle(
           fontFamily: 'NotoSansSC',
           fontFamilyFallback: zhFallback,
-          fontSize: 16.0,
+          fontSize: 16.0 + bodyNudge,
           fontWeight: FontWeight.w400,
           letterSpacing: 0.0,
           height: 1.5,
@@ -173,7 +179,7 @@ abstract class AppTypography {
         bodyMedium: TextStyle(
           fontFamily: 'NotoSansSC',
           fontFamilyFallback: zhFallback,
-          fontSize: 14.0,
+          fontSize: 14.0 + bodyNudge,
           fontWeight: FontWeight.w400,
           letterSpacing: 0.0,
           height: 1.5,
@@ -181,11 +187,24 @@ abstract class AppTypography {
         bodySmall: TextStyle(
           fontFamily: 'NotoSansSC',
           fontFamilyFallback: zhFallback,
-          fontSize: 12.0,
+          fontSize: 12.0 + bodyNudge,
           fontWeight: FontWeight.w400,
           letterSpacing: 0.0,
           height: 1.4,
         ),
+      );
+    }
+
+    if (bodyNudge == 0.0) {
+      return const AppTypographyData(
+        fontFamily: 'Inter',
+        fontFamilyFallback: fallbackChain,
+        displayLarge: displayLarge,
+        titleLarge: titleLarge,
+        titleMedium: titleMedium,
+        bodyLarge: bodyLarge,
+        bodyMedium: bodyMedium,
+        bodySmall: bodySmall,
       );
     }
 
@@ -195,55 +214,33 @@ abstract class AppTypography {
       displayLarge: displayLarge,
       titleLarge: titleLarge,
       titleMedium: titleMedium,
-      bodyLarge: bodyLarge,
-      bodyMedium: bodyMedium,
-      bodySmall: bodySmall,
-    );
-  }
-  /// Android renders the same `sp` value ~1pt smaller visually than iOS `pt`.
-  /// Apply a +1 sp nudge to body/label styles on Android to visually equalise.
-  static const double androidBodyNudge = 1.0;
-
-  /// Returns locale-adaptive + platform-adaptive [AppTypographyData].
-  ///
-  /// Composes:
-  /// 1. Locale-specific line-heights (KM → 1.55+, ZH → 1.45+, EN → baseline).
-  /// 2. Platform nudge on Android: body styles get +[androidBodyNudge] sp to
-  ///    compensate for Android's slightly smaller rendered text at the same sp.
-  ///
-  /// **Usage** (from BuildContext):
-  /// ```dart
-  /// AppTypography.forLocaleAndPlatform(context.locale)
-  /// ```
-  static AppTypographyData forLocaleAndPlatform(
-    Locale locale, {
-    bool? isAndroid,
-  }) {
-    final base = forLocale(locale);
-    final onAndroid = isAndroid ?? Platform.isAndroid;
-    if (!onAndroid) return base;
-    return _applyAndroidNudge(base);
-  }
-
-  /// Applies the Android +1sp body nudge to an [AppTypographyData] instance.
-  static AppTypographyData _applyAndroidNudge(AppTypographyData data) {
-    return AppTypographyData(
-      fontFamily: data.fontFamily,
-      fontFamilyFallback: data.fontFamilyFallback,
-      displayLarge: data.displayLarge, // display: no nudge, large sizes are fine
-      titleLarge: data.titleLarge,     // title: no nudge needed
-      titleMedium: data.titleMedium,   // title: no nudge needed
-      bodyLarge: data.bodyLarge.copyWith(
-        fontSize: (data.bodyLarge.fontSize ?? 16.0) + androidBodyNudge,
+      bodyLarge: TextStyle(
+        fontFamily: 'Inter',
+        fontFamilyFallback: fallbackChain,
+        fontSize: 17.0,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0.15,
+        height: 1.5,
       ),
-      bodyMedium: data.bodyMedium.copyWith(
-        fontSize: (data.bodyMedium.fontSize ?? 14.0) + androidBodyNudge,
+      bodyMedium: TextStyle(
+        fontFamily: 'Inter',
+        fontFamilyFallback: fallbackChain,
+        fontSize: 15.0,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0.25,
+        height: 1.5,
       ),
-      bodySmall: data.bodySmall.copyWith(
-        fontSize: (data.bodySmall.fontSize ?? 12.0) + androidBodyNudge,
+      bodySmall: TextStyle(
+        fontFamily: 'Inter',
+        fontFamilyFallback: fallbackChain,
+        fontSize: 13.0,
+        fontWeight: FontWeight.w400,
+        letterSpacing: 0.4,
+        height: 1.4,
       ),
     );
   }
+
 }
 
 class AppTypographyData {

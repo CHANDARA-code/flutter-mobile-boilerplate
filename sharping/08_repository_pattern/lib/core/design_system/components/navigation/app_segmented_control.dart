@@ -78,14 +78,16 @@ class AppSegmentedControl extends StatelessWidget {
                           ),
                           const SizedBox(width: AppSpacing.xs),
                         ],
-                        Text(
-                          seg.label,
-                          style: AppTypography.bodySmall.copyWith(
-                            color: isSelected ? AppColors.white : appTheme.subtleText,
-                            fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                        Flexible(
+                          child: Text(
+                            seg.label,
+                            style: AppTypography.bodySmall.copyWith(
+                              color: isSelected ? AppColors.white : appTheme.subtleText,
+                              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                         ),
                       ],
                     ),

@@ -458,4 +458,79 @@ void main() {
       expect(postVm.posts.length, equals(1));
     });
   });
+
+  group('Tier 5: Responsive Spacing Context Extension Unit & Widget Tests', () {
+    testWidgets('context.responsiveSpacing resolves compact tier (<768px)', (
+      WidgetTester tester,
+    ) async {
+      late ResponsiveSpacing resolved;
+
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(size: Size(390.0, 844.0)),
+          child: Builder(
+            builder: (BuildContext context) {
+              resolved = context.responsiveSpacing;
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+
+      expect(resolved, equals(ResponsiveSpacing.compact));
+      expect(resolved.tier, equals(ResponsiveSpacingTier.compact));
+      expect(resolved.gutter, equals(12.0));
+      expect(resolved.pagePadding, equals(const EdgeInsets.all(16.0)));
+      expect(resolved.cardPadding, equals(const EdgeInsets.all(12.0)));
+    });
+
+    testWidgets('context.responsiveSpacing resolves regular tier (768–1200px)', (
+      WidgetTester tester,
+    ) async {
+      late ResponsiveSpacing resolved;
+
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(size: Size(1024.0, 768.0)),
+          child: Builder(
+            builder: (BuildContext context) {
+              resolved = context.responsiveSpacing;
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+
+      expect(resolved, equals(ResponsiveSpacing.regular));
+      expect(resolved.tier, equals(ResponsiveSpacingTier.regular));
+      expect(resolved.gutter, equals(16.0));
+      expect(resolved.pagePadding, equals(const EdgeInsets.all(24.0)));
+      expect(resolved.cardPadding, equals(const EdgeInsets.all(16.0)));
+    });
+
+    testWidgets('context.responsiveSpacing resolves expanded tier (>1200px)', (
+      WidgetTester tester,
+    ) async {
+      late ResponsiveSpacing resolved;
+
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(size: Size(1440.0, 900.0)),
+          child: Builder(
+            builder: (BuildContext context) {
+              resolved = context.responsiveSpacing;
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+
+      expect(resolved, equals(ResponsiveSpacing.expanded));
+      expect(resolved.tier, equals(ResponsiveSpacingTier.expanded));
+      expect(resolved.gutter, equals(24.0));
+      expect(resolved.pagePadding, equals(const EdgeInsets.all(32.0)));
+      expect(resolved.cardPadding, equals(const EdgeInsets.all(24.0)));
+    });
+  });
 }
+

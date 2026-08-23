@@ -91,9 +91,13 @@ class PostCardWidget extends StatelessWidget {
                 children: [
                   const Icon(Icons.account_circle_outlined, size: 16, color: AppColors.gray400),
                   const SizedBox(width: AppSpacing.xs),
-                  Text(
-                    post.author,
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.gray500),
+                  Flexible(
+                    child: Text(
+                      post.author,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.gray500),
+                    ),
                   ),
                 ],
               ),

@@ -12,8 +12,7 @@ import '../services/app_toast_service.dart';
 export '../design_system/theme/app_theme_extension.dart'
     show AppThemeContext, AppThemeExtension;
 export '../design_system/tokens/app_responsive_spacing.dart'
-    show ResponsiveSpacing, ResponsiveSpacingData, SpacingTier;
-
+    show ResponsiveSpacing, ResponsiveSpacingTier;
 
 /// Extension methods on [BuildContext] providing clean 1-line syntax for Localization.
 extension LocalizationContextExtensions on BuildContext {
@@ -24,7 +23,8 @@ extension LocalizationContextExtensions on BuildContext {
   Locale get locale => watch<LocaleViewModel>().locale;
 
   /// Watched active ISO language code (e.g. 'en', 'km', 'zh') from [LocaleViewModel].
-  String get currentLanguageCode => watch<LocaleViewModel>().currentLanguageCode;
+  String get currentLanguageCode =>
+      watch<LocaleViewModel>().currentLanguageCode;
 
   /// Action callback to cycle through supported locales (EN -> KM -> ZH -> EN).
   void cycleLocale() => read<LocaleViewModel>().cycleLocale();
@@ -42,9 +42,9 @@ extension ThemeContextExtensions on BuildContext {
   void toggleTheme() => read<ThemeViewModel>().toggleTheme();
 
   /// Action callback to set an explicit [ThemeMode].
-  void setThemeMode(ThemeMode mode) => read<ThemeViewModel>().setThemeMode(mode);
+  void setThemeMode(ThemeMode mode) =>
+      read<ThemeViewModel>().setThemeMode(mode);
 }
-
 
 /// Extension methods on [BuildContext] providing clean 1-line syntax for Global Toasts and Feedback.
 extension ToastContextExtensions on BuildContext {
@@ -112,39 +112,14 @@ extension PostContextExtensions on BuildContext {
       read<PostViewModel>().fetchPosts(forceRefresh: true);
 }
 
-/// Extension methods on [BuildContext] for clamped text scale factor.
-///
-/// These read directly from [MediaQuery] (no Provider subscription) — they
-/// rebuild only when [MediaQueryData] changes, which happens at most once
-/// per OS-level accessibility font-size change.
-extension TextScaleContextExtensions on BuildContext {
-  /// Returns the device text scale factor clamped to [AppTextScaler.minScale]–
-  /// [AppTextScaler.maxScale] (0.85–1.4). Use for custom painters or manual
-  /// size calculations where [TextScaler] cannot be applied automatically.
-  ///
-  /// ```dart
-  /// final iconSize = 24.0 * context.textScaleFactor;
-  /// ```
-  double get textScaleFactor => AppTextScaler.clampedValue(this);
-
-  /// Whether the device has accessibility large-font enabled (raw scale > 1.0).
-  bool get isLargeFont => AppTextScaler.isLargeFont(this);
+/// Extension methods on [BuildContext] providing clean 1-line syntax for Typography and Font Scaling.
+extension TypographyContextExtensions on BuildContext {
+  /// Clamped text scale factor (min: 0.85x, max: 1.40x) for custom painters and manual layout sizing.
+  double get textScaleFactor => AppTextScaler.scaleFactorOf(this);
 }
 
-/// Extension methods on [BuildContext] for responsive spacing tokens.
-///
-/// Returns a [ResponsiveSpacingData] with breakpoint-adaptive gutter,
-/// contentPadding, cardGap, and sectionGap values.
-///
-/// ```dart
-/// final spacing = context.responsiveSpacing;
-/// SizedBox(height: spacing.cardGap)
-/// Padding(padding: spacing.horizontalInsets, child: ...)
-/// ```
-extension ResponsiveSpacingContextExtensions on BuildContext {
-  /// Returns the [ResponsiveSpacingData] matching the current viewport:
-  /// - compact  (< 768 px): gutter 8, pad 12
-  /// - regular  (768–1200 px): gutter 16, pad 24
-  /// - expanded (> 1200 px): gutter 24, pad 32
-  ResponsiveSpacingData get responsiveSpacing => ResponsiveSpacing.of(this);
+/// Extension methods on [BuildContext] providing clean 1-line syntax for Responsive Spacing.
+extension ResponsiveSpacingContextExtension on BuildContext {
+  /// Resolves the ambient [ResponsiveSpacing] token set (compact, regular, expanded) based on viewport width.
+  ResponsiveSpacing get responsiveSpacing => ResponsiveSpacing.of(this);
 }

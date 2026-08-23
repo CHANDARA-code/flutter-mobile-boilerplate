@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../../core/design_system/components/surfaces/surfaces.dart';
-import '../../../../core/design_system/theme/app_theme_extension.dart';
 import '../../../../core/design_system/tokens/app_colors.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../../../../core/extensions/extensions.dart';
 import '../data/component_snippets.dart';
 import '../widgets/component_preview_card.dart';
 
@@ -26,11 +26,11 @@ class _SurfacesSectionState extends State<SurfacesSection> {
     final theme = context.appTheme;
 
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      padding: context.responsiveSpacing.pagePadding,
       children: [
         // Header
         Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+          padding: EdgeInsets.only(bottom: context.responsiveSpacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -44,7 +44,8 @@ class _SurfacesSectionState extends State<SurfacesSection> {
               const SizedBox(height: AppSpacing.xs),
               Text(
                 '7 container and overlay elements: styled cards, modal popups, draggable bottom sheets, accordions, popovers, slide drawers, and sticky headers.',
-                style: AppTypography.bodyMedium.copyWith(color: theme.subtleText),
+                style:
+                    AppTypography.bodyMedium.copyWith(color: theme.subtleText),
               ),
             ],
           ),
@@ -54,7 +55,10 @@ class _SurfacesSectionState extends State<SurfacesSection> {
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.md),
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.xs,
+            ),
             decoration: BoxDecoration(
               color: theme.inputBackground,
               borderRadius: AppRadius.radiusSm,
@@ -62,7 +66,8 @@ class _SurfacesSectionState extends State<SurfacesSection> {
             ),
             child: Text(
               'Last Overlay Interaction: $_lastSurfaceEvent',
-              style: AppTypography.bodySmall.copyWith(color: theme.primary, fontWeight: FontWeight.w600),
+              style: AppTypography.bodySmall
+                  .copyWith(color: theme.primary, fontWeight: FontWeight.w600),
             ),
           ),
         ),
@@ -71,18 +76,23 @@ class _SurfacesSectionState extends State<SurfacesSection> {
         ComponentPreviewCard(
           title: 'AppCard',
           badgeText: 'Card Surface',
-          description: 'Themed surface container with optional header, footer, custom elevation shadows, and ink tap effect.',
+          description:
+              'Themed surface container with optional header, footer, custom elevation shadows, and ink tap effect.',
           codeSnippet: ComponentSnippets.appCard,
-          actions: Row(
-            mainAxisSize: MainAxisSize.min,
+          actions: Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.xs,
             children: [
               Text('Elevation: ${_cardElevation.toInt()}'),
-              Slider(
-                value: _cardElevation,
-                min: 0,
-                max: 8,
-                divisions: 4,
-                onChanged: (val) => setState(() => _cardElevation = val),
+              SizedBox(
+                width: 90,
+                child: Slider(
+                  value: _cardElevation,
+                  min: 0,
+                  max: 8,
+                  divisions: 4,
+                  onChanged: (val) => setState(() => _cardElevation = val),
+                ),
               ),
             ],
           ),
@@ -91,21 +101,34 @@ class _SurfacesSectionState extends State<SurfacesSection> {
             header: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  'Repository Cache Card Header',
-                  style: AppTypography.titleMedium.copyWith(color: theme.text, fontWeight: FontWeight.w700),
+                Expanded(
+                  child: Text(
+                    'Repository Cache Card Header',
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.titleMedium.copyWith(
+                      color: theme.text,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                 ),
                 Icon(Icons.more_horiz, color: theme.subtleText),
               ],
             ),
-            footer: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+            footer: Wrap(
+              alignment: WrapAlignment.end,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
               children: [
                 TextButton(onPressed: () {}, child: const Text('Dismiss')),
-                const SizedBox(width: AppSpacing.sm),
                 ElevatedButton(
-                  onPressed: () => setState(() => _lastSurfaceEvent = 'Card action confirmed'),
-                  style: ElevatedButton.styleFrom(backgroundColor: theme.primary, foregroundColor: Colors.white),
+                  onPressed: () => setState(
+                    () => _lastSurfaceEvent = 'Card action confirmed',
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: theme.primary,
+                    foregroundColor: Colors.white,
+                  ),
                   child: const Text('Confirm'),
                 ),
               ],
@@ -121,11 +144,15 @@ class _SurfacesSectionState extends State<SurfacesSection> {
         ComponentPreviewCard(
           title: 'AppModalDialog',
           badgeText: 'Modal Popup',
-          description: 'Constrained dialog popup with header, scrollable content area, divider lines, close button, and action buttons.',
+          description:
+              'Constrained dialog popup with header, scrollable content area, divider lines, close button, and action buttons.',
           codeSnippet: ComponentSnippets.appModalDialog,
           child: ElevatedButton.icon(
             key: const Key('btn_open_modal_dialog'),
-            style: ElevatedButton.styleFrom(backgroundColor: theme.primary, foregroundColor: Colors.white),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: theme.primary,
+              foregroundColor: Colors.white,
+            ),
             icon: const Icon(Icons.open_in_new),
             label: const Text('Open Modal Dialog'),
             onPressed: () {
@@ -138,7 +165,8 @@ class _SurfacesSectionState extends State<SurfacesSection> {
                   children: [
                     Text(
                       'This will evict all 50 active post entities currently stored in transient memory. Subsequent reads will cascade to the local L2 SQLite database.',
-                      style: AppTypography.bodyMedium.copyWith(color: theme.text),
+                      style:
+                          AppTypography.bodyMedium.copyWith(color: theme.text),
                     ),
                   ],
                 ),
@@ -153,9 +181,15 @@ class _SurfacesSectionState extends State<SurfacesSection> {
                   ElevatedButton(
                     onPressed: () {
                       Navigator.of(context).pop();
-                      setState(() => _lastSurfaceEvent = 'Modal Confirmed (Cache Cleared)');
+                      setState(
+                        () => _lastSurfaceEvent =
+                            'Modal Confirmed (Cache Cleared)',
+                      );
                     },
-                    style: ElevatedButton.styleFrom(backgroundColor: AppColors.error, foregroundColor: Colors.white),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.error,
+                      foregroundColor: Colors.white,
+                    ),
                     child: const Text('Evict Cache'),
                   ),
                 ],
@@ -168,11 +202,15 @@ class _SurfacesSectionState extends State<SurfacesSection> {
         ComponentPreviewCard(
           title: 'AppBottomSheet',
           badgeText: 'Draggable Sheet',
-          description: 'Draggable scrollable bottom sheet with top drag handle, header title, and scrollable content view.',
+          description:
+              'Draggable scrollable bottom sheet with top drag handle, header title, and scrollable content view.',
           codeSnippet: ComponentSnippets.appBottomSheet,
           child: ElevatedButton.icon(
             key: const Key('btn_open_bottom_sheet'),
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.secondary500, foregroundColor: Colors.white),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.secondary500,
+              foregroundColor: Colors.white,
+            ),
             icon: const Icon(Icons.vertical_align_bottom_rounded),
             label: const Text('Open Bottom Sheet'),
             onPressed: () {
@@ -184,19 +222,32 @@ class _SurfacesSectionState extends State<SurfacesSection> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     ListTile(
-                      leading: Icon(Icons.memory_rounded, color: AppColors.ramCacheColor),
+                      leading: Icon(
+                        Icons.memory_rounded,
+                        color: AppColors.ramCacheColor,
+                      ),
                       title: Text('RAM Cache TTL (Seconds)'),
                       subtitle: Text('Default 30 seconds'),
-                      trailing: Text('30s', style: TextStyle(fontWeight: FontWeight.bold)),
+                      trailing: Text(
+                        '30s',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
                     ),
                     ListTile(
-                      leading: Icon(Icons.storage_rounded, color: AppColors.diskDbColor),
+                      leading: Icon(
+                        Icons.storage_rounded,
+                        color: AppColors.diskDbColor,
+                      ),
                       title: Text('SQLite Persistence Engine'),
                       subtitle: Text('Active database table: posts_v1'),
-                      trailing: Icon(Icons.check_circle, color: AppColors.success),
+                      trailing:
+                          Icon(Icons.check_circle, color: AppColors.success),
                     ),
                     ListTile(
-                      leading: Icon(Icons.cloud_sync_outlined, color: AppColors.cloudApiColor),
+                      leading: Icon(
+                        Icons.cloud_sync_outlined,
+                        color: AppColors.cloudApiColor,
+                      ),
                       title: Text('Dio REST Interceptor'),
                       subtitle: Text('Logging & token telemetry enabled'),
                     ),
@@ -211,16 +262,24 @@ class _SurfacesSectionState extends State<SurfacesSection> {
         ComponentPreviewCard(
           title: 'AppDrawerModal',
           badgeText: 'Slide Drawer',
-          description: 'Side-entry drawer modal supporting left (start) and right (end) slide-in transitions with backdrop scrim.',
+          description:
+              'Side-entry drawer modal supporting left (start) and right (end) slide-in transitions with backdrop scrim.',
           codeSnippet: ComponentSnippets.appDrawerModal,
           child: Wrap(
             spacing: AppSpacing.md,
+            runSpacing: AppSpacing.sm,
             children: [
               ElevatedButton.icon(
                 key: const Key('btn_open_start_drawer'),
-                style: ElevatedButton.styleFrom(backgroundColor: theme.inputBackground, foregroundColor: theme.text),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: theme.inputBackground,
+                  foregroundColor: theme.text,
+                ),
                 icon: const Icon(Icons.menu_open_rounded),
-                label: const Text('Open Left Drawer (Start)'),
+                label: const Text(
+                  'Open Left Drawer',
+                  overflow: TextOverflow.ellipsis,
+                ),
                 onPressed: () {
                   setState(() => _lastSurfaceEvent = 'Left Drawer Opened');
                   AppDrawerModal.show(
@@ -230,9 +289,18 @@ class _SurfacesSectionState extends State<SurfacesSection> {
                     child: ListView(
                       shrinkWrap: true,
                       children: const [
-                        ListTile(leading: Icon(Icons.dashboard_outlined), title: Text('Dashboard')),
-                        ListTile(leading: Icon(Icons.sync_outlined), title: Text('Sync Center')),
-                        ListTile(leading: Icon(Icons.history_outlined), title: Text('Audit Trail')),
+                        ListTile(
+                          leading: Icon(Icons.dashboard_outlined),
+                          title: Text('Dashboard'),
+                        ),
+                        ListTile(
+                          leading: Icon(Icons.sync_outlined),
+                          title: Text('Sync Center'),
+                        ),
+                        ListTile(
+                          leading: Icon(Icons.history_outlined),
+                          title: Text('Audit Trail'),
+                        ),
                       ],
                     ),
                   );
@@ -240,9 +308,15 @@ class _SurfacesSectionState extends State<SurfacesSection> {
               ),
               ElevatedButton.icon(
                 key: const Key('btn_open_end_drawer'),
-                style: ElevatedButton.styleFrom(backgroundColor: theme.inputBackground, foregroundColor: theme.text),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: theme.inputBackground,
+                  foregroundColor: theme.text,
+                ),
                 icon: const Icon(Icons.settings_outlined),
-                label: const Text('Open Right Drawer (End)'),
+                label: const Text(
+                  'Open Right Drawer',
+                  overflow: TextOverflow.ellipsis,
+                ),
                 onPressed: () {
                   setState(() => _lastSurfaceEvent = 'Right Drawer Opened');
                   AppDrawerModal.show(
@@ -252,8 +326,14 @@ class _SurfacesSectionState extends State<SurfacesSection> {
                     child: ListView(
                       shrinkWrap: true,
                       children: const [
-                        ListTile(leading: Icon(Icons.palette_outlined), title: Text('Theme Customizer')),
-                        ListTile(leading: Icon(Icons.security_outlined), title: Text('Security Policies')),
+                        ListTile(
+                          leading: Icon(Icons.palette_outlined),
+                          title: Text('Theme Customizer'),
+                        ),
+                        ListTile(
+                          leading: Icon(Icons.security_outlined),
+                          title: Text('Security Policies'),
+                        ),
                       ],
                     ),
                   );
@@ -267,7 +347,8 @@ class _SurfacesSectionState extends State<SurfacesSection> {
         ComponentPreviewCard(
           title: 'AppAccordionCollapse',
           badgeText: 'Collapsible FAQ',
-          description: 'Expandable/collapsible card with animated rotating chevron and smooth height factor transition.',
+          description:
+              'Expandable/collapsible card with animated rotating chevron and smooth height factor transition.',
           codeSnippet: ComponentSnippets.appAccordionCollapse,
           child: AppAccordionCollapse(
             title: 'How does the multi-tier caching cascade operate?',
@@ -276,7 +357,8 @@ class _SurfacesSectionState extends State<SurfacesSection> {
             onExpansionChanged: (expanded) {
               setState(() {
                 _accordionExpanded = expanded;
-                _lastSurfaceEvent = 'Accordion ${expanded ? "Expanded" : "Collapsed"}';
+                _lastSurfaceEvent =
+                    'Accordion ${expanded ? "Expanded" : "Collapsed"}';
               });
             },
             child: Text(
@@ -292,48 +374,63 @@ class _SurfacesSectionState extends State<SurfacesSection> {
         ComponentPreviewCard(
           title: 'AppPopoverMenu',
           badgeText: 'Context Menu',
-          description: 'Context popup menu with custom anchor child, destructive styling, icons, and item actions.',
+          description:
+              'Context popup menu with custom anchor child, destructive styling, icons, and item actions.',
           codeSnippet: ComponentSnippets.appPopoverMenu,
-          child: Row(
-            children: [
-              AppPopoverMenu(
-                tooltip: 'Post Entity Actions',
-                items: [
-                  AppPopoverMenuItem(
-                    label: 'Edit Post',
-                    icon: Icons.edit_outlined,
-                    onTap: () => setState(() => _lastSurfaceEvent = 'Popover: Edit tapped'),
-                  ),
-                  AppPopoverMenuItem(
-                    label: 'Duplicate Entity',
-                    icon: Icons.copy_outlined,
-                    onTap: () => setState(() => _lastSurfaceEvent = 'Popover: Duplicate tapped'),
-                  ),
-                  AppPopoverMenuItem(
-                    label: 'Delete Entity',
-                    icon: Icons.delete_outline,
-                    isDestructive: true,
-                    onTap: () => setState(() => _lastSurfaceEvent = 'Popover: Delete tapped'),
-                  ),
-                ],
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
-                  decoration: BoxDecoration(
-                    color: theme.inputBackground,
-                    borderRadius: AppRadius.radiusMd,
-                    border: Border.all(color: theme.inputBorder),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text('Context Options', style: AppTypography.bodyMedium.copyWith(color: theme.text)),
-                      const SizedBox(width: AppSpacing.xs),
-                      Icon(Icons.more_vert, size: 18, color: theme.subtleText),
-                    ],
+          child: FittedBox(
+            alignment: Alignment.centerLeft,
+            fit: BoxFit.scaleDown,
+            child: AppPopoverMenu(
+              tooltip: 'Post Entity Actions',
+              items: [
+                AppPopoverMenuItem(
+                  label: 'Edit Post',
+                  icon: Icons.edit_outlined,
+                  onTap: () => setState(
+                    () => _lastSurfaceEvent = 'Popover: Edit tapped',
                   ),
                 ),
+                AppPopoverMenuItem(
+                  label: 'Duplicate Entity',
+                  icon: Icons.copy_outlined,
+                  onTap: () => setState(
+                    () => _lastSurfaceEvent = 'Popover: Duplicate tapped',
+                  ),
+                ),
+                AppPopoverMenuItem(
+                  label: 'Delete Entity',
+                  icon: Icons.delete_outline,
+                  isDestructive: true,
+                  onTap: () => setState(
+                    () => _lastSurfaceEvent = 'Popover: Delete tapped',
+                  ),
+                ),
+              ],
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.md,
+                  vertical: AppSpacing.sm,
+                ),
+                decoration: BoxDecoration(
+                  color: theme.inputBackground,
+                  borderRadius: AppRadius.radiusMd,
+                  border: Border.all(color: theme.inputBorder),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Context Options',
+                      overflow: TextOverflow.ellipsis,
+                      style:
+                          AppTypography.bodyMedium.copyWith(color: theme.text),
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    Icon(Icons.more_vert, size: 18, color: theme.subtleText),
+                  ],
+                ),
               ),
-            ],
+            ),
           ),
         ),
 
@@ -341,7 +438,8 @@ class _SurfacesSectionState extends State<SurfacesSection> {
         ComponentPreviewCard(
           title: 'AppStickyHeader',
           badgeText: 'Sticky Sliver',
-          description: 'Scroll view pinning a custom header sliver at top with elevation shadow during scroll.',
+          description:
+              'Scroll view pinning a custom header sliver at top with elevation shadow during scroll.',
           codeSnippet: ComponentSnippets.appStickyHeader,
           child: Container(
             height: 180,
@@ -352,16 +450,29 @@ class _SurfacesSectionState extends State<SurfacesSection> {
             clipBehavior: Clip.antiAlias,
             child: AppStickyHeader(
               header: Container(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.md,
+                  vertical: AppSpacing.sm,
+                ),
                 color: theme.surface,
                 alignment: Alignment.centerLeft,
                 child: Row(
                   children: [
-                    Icon(Icons.push_pin_rounded, size: 18, color: theme.primary),
+                    Icon(
+                      Icons.push_pin_rounded,
+                      size: 18,
+                      color: theme.primary,
+                    ),
                     const SizedBox(width: AppSpacing.xs),
-                    Text(
-                      'Pinned Sticky Header',
-                      style: AppTypography.titleMedium.copyWith(color: theme.text, fontWeight: FontWeight.bold),
+                    Flexible(
+                      child: Text(
+                        'Pinned Sticky Header',
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.titleMedium.copyWith(
+                          color: theme.text,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -370,7 +481,13 @@ class _SurfacesSectionState extends State<SurfacesSection> {
                 children: List.generate(8, (idx) {
                   return ListTile(
                     dense: true,
-                    title: Text('Scrollable Content Item #${idx + 1}', style: AppTypography.bodySmall.copyWith(color: theme.text)),
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+                    title: Text(
+                      'Item #${idx + 1}',
+                      style:
+                          AppTypography.bodySmall.copyWith(color: theme.text),
+                    ),
                   );
                 }),
               ),

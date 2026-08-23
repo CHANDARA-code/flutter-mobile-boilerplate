@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../../../core/design_system/components/navigation/navigation.dart';
-import '../../../../core/design_system/theme/app_theme_extension.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
+import '../../../../core/extensions/extensions.dart';
 import '../data/component_snippets.dart';
 import '../widgets/component_preview_card.dart';
 
@@ -61,11 +61,11 @@ class _NavigationSectionState extends State<NavigationSection>
     ];
 
     return ListView(
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      padding: context.responsiveSpacing.pagePadding,
       children: [
         // Header
         Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+          padding: EdgeInsets.only(bottom: context.responsiveSpacing.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

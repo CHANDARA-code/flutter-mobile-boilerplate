@@ -1,51 +1,27 @@
 import 'package:flutter/material.dart';
 
-/// Central font-scale clamping for the design system.
+/// Immutable utility class encapsulating font-scaling clamping rules and context helpers.
 ///
-/// Respects the user's device accessibility font-size preference while
-/// preventing component overflow by clamping to a safe range.
-///
-/// ### Safe range
-/// | Bound | Value | Rationale |
-/// |-------|-------|-----------|
-/// | min   | 0.85× | Prevents text becoming unreadably small |
-/// | max   | 1.4×  | Keeps all 54 DS components overflow-free |
-abstract class AppTextScaler {
-  /// Minimum allowed text scale factor.
-  static const double minScale = 0.85;
+/// Ensures accessibility font scaling preferences are respected while preventing
+/// UI breakages and layout overflows by bounding scale factors within [minScaleFactor] (0.85x)
+/// and [maxScaleFactor] (1.40x).
+abstract final class AppTextScaler {
+  /// Minimum safe font scale factor (0.85x).
+  static const double minScaleFactor = 0.85;
 
-  /// Maximum allowed text scale factor. All DS components are stress-tested
-  /// at this value and verified overflow-free at ≥ 320 px viewport width.
-  static const double maxScale = 1.40;
+  /// Maximum safe font scale factor (1.40x).
+  static const double maxScaleFactor = 1.40;
 
-  /// Returns a [TextScaler] that clamps [source] to [[minScale], [maxScale]].
-  ///
-  /// Use this in the `MaterialApp.builder` to apply globally:
-  /// ```dart
-  /// builder: (context, child) {
-  ///   final clamped = AppTextScaler.clamp(
-  ///     MediaQuery.textScalerOf(context),
-  ///   );
-  ///   return MediaQuery(
-  ///     data: MediaQuery.of(context).copyWith(textScaler: clamped),
-  ///     child: child!,
-  ///   );
-  /// },
-  /// ```
-  static TextScaler clamp(TextScaler source) {
-    return source.clamp(minScaleFactor: minScale, maxScaleFactor: maxScale);
-  }
+  /// Clamps the given [baseScaler] to ensure it scales within [[minScaleFactor], [maxScaleFactor]].
+  static TextScaler clamp(TextScaler baseScaler) =>
+      baseScaler.clamp(minScaleFactor: minScaleFactor, maxScaleFactor: maxScaleFactor);
 
-  /// Returns the clamped double scale factor from [context].
-  ///
-  /// Convenience for custom painters or manual size calculations.
-  /// Equivalent to `context.textScaleFactor`.
-  static double clampedValue(BuildContext context) {
-    final raw = MediaQuery.textScalerOf(context).scale(1.0);
-    return raw.clamp(minScale, maxScale);
-  }
+  /// Clamps a raw numeric [scale] factor to [[minScaleFactor], [maxScaleFactor]].
+  static double clampScale(double scale) =>
+      scale.clamp(minScaleFactor, maxScaleFactor);
 
-  /// Whether the device has accessibility large-font enabled (scale > 1.0).
-  static bool isLargeFont(BuildContext context) =>
-      MediaQuery.textScalerOf(context).scale(1.0) > 1.0;
+  /// Resolves and returns the ambient [TextScaler] scale factor for the given [context],
+  /// clamped between [minScaleFactor] and [maxScaleFactor].
+  static double scaleFactorOf(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(1.0).clamp(minScaleFactor, maxScaleFactor);
 }

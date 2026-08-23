@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../../core/design_system/components/atoms/app_badge.dart';
 import '../../../../core/design_system/tokens/app_radius.dart';
 import '../../../../core/design_system/tokens/app_spacing.dart';
 import '../../../../core/design_system/tokens/app_typography.dart';
@@ -21,12 +20,11 @@ class ShowcaseHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = context.appTheme;
     final showcaseVm = context.watch<ShowcaseViewModel>();
-    final spacing = context.responsiveSpacing;
 
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: spacing.contentPadding,
-        vertical: AppSpacing.sm,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
       ),
       decoration: BoxDecoration(
         color: theme.surface,
@@ -35,6 +33,7 @@ class ShowcaseHeader extends StatelessWidget {
         ),
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
@@ -44,37 +43,37 @@ class ShowcaseHeader extends StatelessWidget {
                   key: const Key('btn_showcase_back'),
                   icon: Icon(Icons.arrow_back, color: theme.text),
                   tooltip: 'Back to Application',
+                  visualDensity: VisualDensity.compact,
+                  padding: EdgeInsets.zero,
+                  constraints:
+                      const BoxConstraints(minWidth: 32, minHeight: 32),
                   onPressed: onBack,
                 ),
-                const SizedBox(width: AppSpacing.xs),
+                const SizedBox(width: AppSpacing.xxs),
               ],
-              Icon(Icons.palette_rounded, color: theme.primary, size: 28),
-              const SizedBox(width: AppSpacing.sm),
+              Icon(Icons.palette_rounded, color: theme.primary, size: 24),
+              const SizedBox(width: AppSpacing.xs),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Wrap(
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: AppSpacing.sm,
-                      children: [
-                        Text(
-                          'Design System Showcase',
-                          style: AppTypography.titleLarge.copyWith(
-                            color: theme.text,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        const AppBadge(
-                          label: '54 Components',
-                          variant: AppBadgeVariant.info,
-                        ),
-                      ],
+                    Text(
+                      'Design System Showcase',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTypography.titleMedium.copyWith(
+                        color: theme.text,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
                     Text(
-                      '7 Architectural Layers • Dynamic Themes • Viewport Simulation',
+                      '54 Components • 7 Layers',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: AppTypography.bodySmall.copyWith(
                         color: theme.subtleText,
+                        fontSize: 11,
                       ),
                     ),
                   ],
@@ -85,35 +84,44 @@ class ShowcaseHeader extends StatelessWidget {
               // Theme Toggle Button
               IconButton(
                 key: const Key('btn_theme_toggle'),
-                padding: const EdgeInsets.all(AppSpacing.xs),
-                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                visualDensity: VisualDensity.compact,
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                 icon: Icon(
-                  context.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                  context.isDarkMode
+                      ? Icons.light_mode_rounded
+                      : Icons.dark_mode_rounded,
                   color: theme.text,
                 ),
-                tooltip: context.isDarkMode ? 'Switch to Light Theme' : 'Switch to Dark Theme',
+                tooltip: context.isDarkMode
+                    ? 'Switch to Light Theme'
+                    : 'Switch to Dark Theme',
                 onPressed: context.toggleTheme,
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.xs),
           // Controls Row: Search Input & Viewport Mode Switcher
           Wrap(
-            spacing: AppSpacing.md,
-            runSpacing: AppSpacing.sm,
+            spacing: AppSpacing.xs,
+            runSpacing: AppSpacing.xs,
             crossAxisAlignment: WrapCrossAlignment.center,
-            alignment: WrapAlignment.spaceBetween,
             children: [
               // Search input
-              SizedBox(
-                width: 260,
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 200),
                 child: TextField(
                   key: const Key('input_showcase_search'),
                   style: AppTypography.bodyMedium.copyWith(color: theme.text),
                   decoration: InputDecoration(
                     hintText: 'Filter components...',
-                    hintStyle: AppTypography.bodyMedium.copyWith(color: theme.subtleText),
-                    prefixIcon: Icon(Icons.search_rounded, size: 20, color: theme.subtleText),
+                    hintStyle: AppTypography.bodyMedium
+                        .copyWith(color: theme.subtleText),
+                    prefixIcon: Icon(
+                      Icons.search_rounded,
+                      size: 20,
+                      color: theme.subtleText,
+                    ),
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(
                       horizontal: AppSpacing.md,
@@ -138,51 +146,60 @@ class ShowcaseHeader extends StatelessWidget {
                 ),
               ),
               // Viewport Simulator Selector Chips
-              Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: AppSpacing.xs,
-                runSpacing: AppSpacing.xs,
-                children: [
-                  Text(
-                    'Viewport:',
-                    style: AppTypography.bodySmall.copyWith(
-                      color: theme.subtleText,
-                      fontWeight: FontWeight.w600,
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    Text(
+                      'Viewport:',
+                      style: AppTypography.bodySmall.copyWith(
+                        color: theme.subtleText,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
-                  ),
-                  ...ViewportMode.values.map((mode) {
-                    final isSelected = showcaseVm.viewportMode == mode;
-                    return ChoiceChip(
-                      key: Key('btn_viewport_${mode.name}'),
-                      label: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            mode.icon,
-                            size: 16,
-                            color: isSelected ? Colors.white : theme.subtleText,
+                    const SizedBox(width: AppSpacing.xs),
+                    ...ViewportMode.values.map((mode) {
+                      final isSelected = showcaseVm.viewportMode == mode;
+                      return Padding(
+                        padding: const EdgeInsets.only(right: AppSpacing.xs),
+                        child: ChoiceChip(
+                          key: Key('btn_viewport_${mode.name}'),
+                          label: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                mode.icon,
+                                size: 16,
+                                color: isSelected
+                                    ? Colors.white
+                                    : theme.subtleText,
+                              ),
+                              const SizedBox(width: AppSpacing.xs),
+                              Text(mode.shortLabel),
+                            ],
                           ),
-                          const SizedBox(width: AppSpacing.xs),
-                          Text(mode.shortLabel),
-                        ],
-                      ),
-                      selected: isSelected,
-                      selectedColor: theme.primary,
-                      backgroundColor: theme.inputBackground,
-                      labelStyle: AppTypography.bodySmall.copyWith(
-                        color: isSelected ? Colors.white : theme.text,
-                        fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: AppRadius.radiusSm,
-                        side: BorderSide(
-                          color: isSelected ? theme.primary : theme.inputBorder,
+                          selected: isSelected,
+                          selectedColor: theme.primary,
+                          backgroundColor: theme.inputBackground,
+                          labelStyle: AppTypography.bodySmall.copyWith(
+                            color: isSelected ? Colors.white : theme.text,
+                            fontWeight:
+                                isSelected ? FontWeight.w700 : FontWeight.w500,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: AppRadius.radiusSm,
+                            side: BorderSide(
+                              color: isSelected
+                                  ? theme.primary
+                                  : theme.inputBorder,
+                            ),
+                          ),
+                          onSelected: (_) => showcaseVm.setViewportMode(mode),
                         ),
-                      ),
-                      onSelected: (_) => showcaseVm.setViewportMode(mode),
-                    );
-                  }),
-                ],
+                      );
+                    }),
+                  ],
+                ),
               ),
             ],
           ),

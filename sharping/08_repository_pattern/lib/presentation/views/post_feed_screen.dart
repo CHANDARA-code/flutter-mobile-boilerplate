@@ -61,14 +61,21 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
 
     return Scaffold(
       appBar: AppBar(
+        titleSpacing: AppSpacing.sm,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(l10n.postsFeedTitle),
+            Text(
+              l10n.postsFeedTitle,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
+            ),
             const Text(
               'Organization Boilerplate',
               style: TextStyle(fontSize: 10, color: AppColors.gray500),
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
             ),
           ],
         ),
@@ -78,6 +85,9 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
             key: const Key('btn_open_showcase'),
             icon: const Icon(Icons.palette_outlined),
             tooltip: 'Design System Showcase',
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
             onPressed: () {
               Navigator.push<void>(
                 context,
@@ -91,28 +101,40 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
           IconButton(
             icon: Icon(isDarkMode ? Icons.light_mode : Icons.dark_mode),
             tooltip: l10n.toggleTheme,
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
             onPressed: context.toggleTheme,
           ),
           IconButton(
             icon: const Icon(Icons.cleaning_services_outlined),
             tooltip: l10n.clearCache,
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
             onPressed: () => context.read<PostViewModel>().clearMemoryCache(),
           ),
           IconButton(
             icon: const Icon(Icons.refresh),
             tooltip: l10n.refresh,
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
             onPressed: () => context.refreshPosts(),
           ),
+          const SizedBox(width: AppSpacing.xs),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => CreatePostDialog.show(
-          context,
-          onSubmit: context.read<PostViewModel>().createPost,
-        ),
-        icon: const Icon(Icons.add),
-        label: Text(l10n.newPost),
-      ),
+      floatingActionButton: context.postError != null
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => CreatePostDialog.show(
+                context,
+                onSubmit: context.read<PostViewModel>().createPost,
+              ),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.newPost),
+            ),
       body: Column(
         children: [
           Container(
@@ -194,6 +216,7 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
       return AppErrorView(
         title: 'Repository Fetch Failed',
         message: postError,
+        retryLabel: context.l10n.retry,
         onRetry: () => context.refreshPosts(),
       );
     }
@@ -231,14 +254,20 @@ class _PostFeedScreenState extends State<PostFeedScreen> {
 
     return ResponsiveLayout(
       mobile: ListView.separated(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+        cacheExtent: 1000.0,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: AppSpacing.sm,
+        ),
         itemCount: posts.length,
         separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.md),
         itemBuilder: (context, index) {
           final post = posts[index];
           return PostCardWidget(
+            key: ValueKey(post.id),
             post: post,
-            onToggleFavorite: () => context.read<PostViewModel>().toggleFavorite(post.id),
+            onToggleFavorite: () =>
+                context.read<PostViewModel>().toggleFavorite(post.id),
             onDelete: () => context.read<PostViewModel>().deletePost(post.id),
           );
         },

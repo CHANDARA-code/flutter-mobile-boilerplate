@@ -125,17 +125,15 @@ class AppModalDialog extends StatelessWidget {
                 Divider(height: 1, color: appTheme.cardBorder),
                 Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.xl,
-                    vertical: AppSpacing.md,
+                    horizontal: AppSpacing.lg,
+                    vertical: AppSpacing.sm,
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: actions!
-                        .map((a) => Padding(
-                              padding: const EdgeInsets.only(left: AppSpacing.sm),
-                              child: a,
-                            ),)
-                        .toList(),
+                  child: Wrap(
+                    alignment: WrapAlignment.end,
+                    spacing: AppSpacing.sm,
+                    runSpacing: AppSpacing.xs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: actions!,
                   ),
                 ),
               ],

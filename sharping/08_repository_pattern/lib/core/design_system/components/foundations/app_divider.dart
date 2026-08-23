@@ -110,10 +110,12 @@ class AppDivider extends StatelessWidget {
                   color: effectiveColor,
                 ),
               ),
-              Text(
-                label!,
-                style: effectiveLabelStyle,
-                overflow: TextOverflow.ellipsis,
+              Flexible(
+                child: Text(
+                  label!,
+                  style: effectiveLabelStyle,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
               Expanded(
                 child: Divider(

@@ -20,7 +20,6 @@ import 'package:repository_pattern/repositories/post_repository_impl.dart';
 
 /// Root enterprise application widget wired with Provider & Design System
 class RepositoryApp extends StatelessWidget {
-
   const RepositoryApp({
     super.key,
     this.flavorConfig,
@@ -80,21 +79,13 @@ class RepositoryApp extends StatelessWidget {
             scaffoldMessengerKey: AppToastService.messengerKey,
             title: title,
             debugShowCheckedModeBanner: false,
-            // Compose: (1) clamp textScaler globally, (2) apply FlavorBanner
             builder: (context, child) {
-              // R1: Clamp device accessibility text scale to safe range [0.85×–1.4×].
-              // This respects the user's accessibility preference while preventing
-              // component overflow at extreme scale factors.
-              final clampedScaler = AppTextScaler.clamp(
-                MediaQuery.textScalerOf(context),
+              final banner = FlavorBanner.builder()(context, child);
+              return MediaQuery.withClampedTextScaling(
+                minScaleFactor: AppTextScaler.minScaleFactor,
+                maxScaleFactor: AppTextScaler.maxScaleFactor,
+                child: banner,
               );
-              final scaledChild = MediaQuery(
-                data: MediaQuery.of(context).copyWith(textScaler: clampedScaler),
-                child: child ?? const SizedBox.shrink(),
-              );
-              // Chain FlavorBanner on top
-              final flavorBuilder = FlavorBanner.builder();
-              return flavorBuilder(context, scaledChild);
             },
             locale: localeVm.locale,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -104,7 +95,8 @@ class RepositoryApp extends StatelessWidget {
             themeMode: themeVm.themeMode,
             home: home ?? const PostFeedScreen(),
             routes: {
-              DesignSystemShowcaseScreen.routeName: (context) => const DesignSystemShowcaseScreen(),
+              DesignSystemShowcaseScreen.routeName: (context) =>
+                  const DesignSystemShowcaseScreen(),
             },
           );
         },
