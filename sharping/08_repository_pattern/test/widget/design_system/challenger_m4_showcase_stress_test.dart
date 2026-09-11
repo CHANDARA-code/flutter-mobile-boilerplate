@@ -104,13 +104,11 @@ void main() {
                 await tester.pump(const Duration(milliseconds: 50));
                 final err = tester.takeException();
                 if (err != null) {
-                  debugPrint('ERROR AT SCROLL STEP $step:\n${err.toString()}');
+                  print('ERROR AT SCROLL STEP $step:\n${err.toString()}');
                   for (final ro in tester.renderObjectList(find.byType(Flex))) {
                     if (ro is RenderFlex &&
                         ro.toString().contains('OVERFLOWING')) {
-                      debugPrint(
-                        'OVERFLOWING RENDERFLEX: ${ro.toStringDeep()}',
-                      );
+                      print('OVERFLOWING RENDERFLEX: ${ro.toStringDeep()}');
                     }
                   }
                 }
